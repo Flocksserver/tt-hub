@@ -1,7 +1,7 @@
 // Links that open a tool result in the web app (deep links of Match Generator and Drill Designer).
 
-export const MATCH_GENERATOR = 'https://ttc-match-generator.flocksserver.de/';
-export const DRILL_DESIGNER = 'https://flocksserver.github.io/tt-exercises-vis/';
+export const MATCH_GENERATOR = 'https://tt.flocksserver.de/turnier/';
+export const DRILL_DESIGNER = 'https://tt.flocksserver.de/training/';
 
 /**
  * The Match Generator with the same setup. Player names are not part of the link (the web app

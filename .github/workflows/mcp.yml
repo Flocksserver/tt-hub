@@ -54,6 +54,9 @@ jobs:
       - name: Start Caddy and MCP server
         run: |
           docker compose config --quiet
+          mkdir -p tools/training tools/turnier
+          echo '<title>training</title>' > tools/training/index.html
+          echo '<title>turnier</title>' > tools/turnier/index.html
           docker compose up -d --build --wait --wait-timeout 120 || { docker compose logs; exit 1; }
       - name: Smoke test through Caddy
         run: |
@@ -78,6 +81,11 @@ jobs:
           curl -fsS -H 'Host: homepage.localhost' http://localhost/ | grep -q 'HOMEPAGE_DIR'
           curl -fsS -H 'Host: homepage.localhost' http://localhost/.well-known/poppy.json | grep -q '"type": "mcp"'
           curl -fsS -H 'Host: homepage.localhost' http://localhost/llms.txt >/dev/null
+          curl -fsS http://localhost/training/ | grep -q '<title>training</title>'
+          curl -fsS http://localhost/turnier/some/route | grep -q '<title>turnier</title>'
+          test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://localhost/turnier)" = "308 http://localhost/turnier/"
+          cmp <(curl -fsS http://localhost/training/shell/tt-shell.js) ../site/shell/tt-shell.js
+          cmp <(curl -fsS http://localhost/turnier/shell/tokens.css) ../site/shell/tokens.css
           curl -fsS -H 'Host: homepage.localhost' http://localhost/mcp/server-card | grep -q '"name"'
           test "$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: www.homepage.localhost' http://localhost/x)" = https://flocksserver.de/x
       - name: Logs

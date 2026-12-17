@@ -20,6 +20,7 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../site:/srv/site:ro
       - ${HOMEPAGE_DIR:-./homepage}:/srv/homepage:ro
+      - ${TOOLS_DIR:-./tools}:/srv/tools:ro
       - ${CERTS_DIR:-./certs}:/certs:ro
       - caddy_data:/data
       - caddy_config:/config
