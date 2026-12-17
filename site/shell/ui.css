@@ -98,7 +98,7 @@ textarea.tt-input { resize: vertical; }
 .tt-details > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: var(--tt-s2) 0; }
 
 /* Main content area of a tool page */
-.tt-main { padding: 0 0 var(--tt-s7); }
+.tt-main { padding-bottom: var(--tt-s7); }
 
 @media (prefers-reduced-motion: reduce) {
   .tt-btn, .tt-chip, .tt-input { transition: none; }

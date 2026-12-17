@@ -32,7 +32,7 @@ const SITE = HUB || "https://tt.flocksserver.de/";
 const NAV = [
   { id: "training", href: `${SITE}training/`, de: "Training", en: "Training" },
   { id: "turnier", href: `${SITE}turnier/`, de: "Turnier", en: "Tournament" },
-  { id: "regeln", href: HUB && `${HUB}#spielbetrieb`, de: "Spielbetrieb", en: "Leagues" },
+  { id: "regeln", href: `${SITE}spielbetrieb/`, de: "Spielbetrieb", en: "Leagues" },
 ].filter(n => n.href);
 
 const FOOTER = [

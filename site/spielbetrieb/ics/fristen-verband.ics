@@ -1,0 +1,76 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TT-Hub//Fristen TTVN Niedersachsen//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TTVN-Fristen Niedersachsen – Verband
+X-WR-TIMEZONE:Europe/Berlin
+BEGIN:VEVENT
+UID:4b4e4a9d7d3456ca@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+RRULE:FREQ=YEARLY
+SUMMARY:Verband: Dürfen früheren Start- und/oder Endtermin für die Vorru
+ ndenmeldung festlegen\, jedoch nicht vor dem 4. Juni. (frühestens)
+DESCRIPTION:Dürfen früheren Start- und/oder Endtermin für die Vorrundenm
+ eldung festlegen\, jedoch nicht vor dem 4. Juni.\nFrist laut Text: nicht v
+ or dem 4. Juni\nZuständig: Deutscher Tischtennis-Bund (DTTB)\, Verband\nF
+ undstelle: WO H 2.1.2\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18)
+  – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verband: Dürfen früheren Start- und/oder Endtermin für die V
+ orrundenmeldung festlegen\, jedoch nicht vor dem 4. Juni. (frühestens)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:59868a3288bee205@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+RRULE:FREQ=YEARLY
+SUMMARY:Verband: DTTB\, Verbände und ggf. Gliederungen müssen die Reihenf
+ olge zur Vergabe freier Plätze für die nächste Spielzeit veröffentlich
+ en
+DESCRIPTION:DTTB\, Verbände und ggf. Gliederungen müssen die Reihenfolge 
+ zur Vergabe freier Plätze für die nächste Spielzeit veröffentlichen\nF
+ rist laut Text: spätestens am 30. Juni\nFundstelle: WO F 3.4.8\nAutomatis
+ ch aus WO/AB extrahiert (Stand 2026-11-18) – verbindlich ist allein der 
+ Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verband: DTTB\, Verbände und ggf. Gliederungen müssen die Rei
+ henfolge zur Vergabe freier Plätze für die nächste Spielzeit veröffent
+ lichen
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:eb3f9128e5f55836@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+RRULE:FREQ=YEARLY
+SUMMARY:Verband: veröffentlichen ihre Auf- und Abstiegsregelungen für die
+  nachfolgende Spielzeit
+DESCRIPTION:veröffentlichen ihre Auf- und Abstiegsregelungen für die nach
+ folgende Spielzeit\nFrist laut Text: spätestens am 30. Juni\nZuständig: 
+ Deutscher Tischtennis-Bund (DTTB)\, Verband\, Gliederung\nFundstelle: WO F
+  3.4.1\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18) – verbindlic
+ h ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verband: veröffentlichen ihre Auf- und Abstiegsregelungen für
+  die nachfolgende Spielzeit
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

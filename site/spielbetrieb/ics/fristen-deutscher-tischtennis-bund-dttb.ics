@@ -1,0 +1,96 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TT-Hub//Fristen TTVN Niedersachsen//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TTVN-Fristen Niedersachsen – Deutscher Tischtennis-Bund (DTTB)
+X-WR-TIMEZONE:Europe/Berlin
+BEGIN:VEVENT
+UID:6cd1c542c1ebfdf4@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+RRULE:FREQ=YEARLY
+SUMMARY:Deutscher Tischtennis-Bund (DTTB): Veröffentlicht viermal jährlic
+ h die Q-TTRL mit Q-TTR-Werten als offizielle Referenz-Rangliste.
+DESCRIPTION:Veröffentlicht viermal jährlich die Q-TTRL mit Q-TTR-Werten a
+ ls offizielle Referenz-Rangliste.\nFrist laut Text: 11. Februar\, 11. Mai\
+ , 11. August und 11. Dezember\nFundstelle: WO A 17.2\nAutomatisch aus WO/A
+ B extrahiert (Stand 2026-11-18) – verbindlich ist allein der Originaltex
+ t.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deutscher Tischtennis-Bund (DTTB): Veröffentlicht viermal jäh
+ rlich die Q-TTRL mit Q-TTR-Werten als offizielle Referenz-Rangliste.
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c1c7df7100bc5fed@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+RRULE:FREQ=YEARLY
+SUMMARY:Deutscher Tischtennis-Bund (DTTB): Veröffentlicht viermal jährlic
+ h die Q-TTRL mit Q-TTR-Werten als offizielle Referenz-Rangliste.
+DESCRIPTION:Veröffentlicht viermal jährlich die Q-TTRL mit Q-TTR-Werten a
+ ls offizielle Referenz-Rangliste.\nFrist laut Text: 11. Februar\, 11. Mai\
+ , 11. August und 11. Dezember\nFundstelle: WO A 17.2\nAutomatisch aus WO/A
+ B extrahiert (Stand 2026-11-18) – verbindlich ist allein der Originaltex
+ t.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deutscher Tischtennis-Bund (DTTB): Veröffentlicht viermal jäh
+ rlich die Q-TTRL mit Q-TTR-Werten als offizielle Referenz-Rangliste.
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:530e19e2f41c586c@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270812
+RRULE:FREQ=YEARLY
+SUMMARY:Deutscher Tischtennis-Bund (DTTB): Veröffentlicht viermal jährlic
+ h die Q-TTRL mit Q-TTR-Werten als offizielle Referenz-Rangliste.
+DESCRIPTION:Veröffentlicht viermal jährlich die Q-TTRL mit Q-TTR-Werten a
+ ls offizielle Referenz-Rangliste.\nFrist laut Text: 11. Februar\, 11. Mai\
+ , 11. August und 11. Dezember\nFundstelle: WO A 17.2\nAutomatisch aus WO/A
+ B extrahiert (Stand 2026-11-18) – verbindlich ist allein der Originaltex
+ t.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deutscher Tischtennis-Bund (DTTB): Veröffentlicht viermal jäh
+ rlich die Q-TTRL mit Q-TTR-Werten als offizielle Referenz-Rangliste.
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0396e8ddbe61bd58@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+RRULE:FREQ=YEARLY
+SUMMARY:Deutscher Tischtennis-Bund (DTTB): Veröffentlicht viermal jährlic
+ h die Q-TTRL mit Q-TTR-Werten als offizielle Referenz-Rangliste.
+DESCRIPTION:Veröffentlicht viermal jährlich die Q-TTRL mit Q-TTR-Werten a
+ ls offizielle Referenz-Rangliste.\nFrist laut Text: 11. Februar\, 11. Mai\
+ , 11. August und 11. Dezember\nFundstelle: WO A 17.2\nAutomatisch aus WO/A
+ B extrahiert (Stand 2026-11-18) – verbindlich ist allein der Originaltex
+ t.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deutscher Tischtennis-Bund (DTTB): Veröffentlicht viermal jäh
+ rlich die Q-TTRL mit Q-TTR-Werten als offizielle Referenz-Rangliste.
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

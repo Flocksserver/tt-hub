@@ -29,6 +29,12 @@
 	}
 	@llms path /llms.txt
 	header @llms Content-Type "text/markdown; charset=utf-8"
+	# Deadline calendars of /spielbetrieb/, subscribable (webcal) and re-fetched daily by calendar apps
+	@ics path /spielbetrieb/ics/*.ics
+	header @ics {
+		Content-Type "text/calendar; charset=utf-8"
+		Cache-Control "public, max-age=3600"
+	}
 
 	# The tools, copied into TOOLS_DIR by their own CI. They take the shell (header, footer,
 	# design tokens) from the hub, so every page shows the same, current version.
