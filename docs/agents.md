@@ -65,6 +65,8 @@ Alle Tools haben `readOnlyHint: true`, weil sie nichts verändern.
 | `tournament_sheets` | wie `tournament_plan`, zusätzlich `sheet` (`route_cards`/`referee_sheets`) | PDF als eingebettete Ressource (`application/pdf`) |
 | `drill_render` | `rows` (`[{a, b?}]`) **oder** `sequence` (`{a, b?}`), `multiball`, `language` | SVG-Grafik (`image/svg+xml`) plus Hinweise (z. B. Plausibilität) |
 | `drill_check` | wie `drill_render` | Fehler je Zeile mit Vorschlag („meinten Sie ‚Mitte‘?“), ohne Grafik |
+| `rules_glossary` | `query` (Begriff, Alias oder Fundstelle), optional `origin` (`WO`/`AB`), `limit` | Kurze Erklärung, Aliase, Fundstellen, verwandte Begriffe, Link ins Glossar; AB-Begriffe als „nur Niedersachsen“ markiert |
+| `league_deadlines` | optional `group` (`verein`/`verband`/`veranstalter`/`hinweis`), `from` (Datum), `days` | Fristen im Zeitraum mit Fundstelle und den Kalender-Abos; gilt nur für Niedersachsen |
 
 **Ressourcen** (zum Nachlesen für den Agenten):
 - `tt-hub://drills/notation/de` und `…/en`: die Grammatik der Kurzschreibweise

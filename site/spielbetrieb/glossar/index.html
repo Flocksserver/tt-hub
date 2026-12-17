@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossar Spielbetrieb: Begriffe aus WO und AB (Niedersachsen) – TT-Hub</title>
+  <meta name="description" content="Über 500 Begriffe aus der Wettspielordnung des DTTB und den Ausführungsbestimmungen des TTVN (Niedersachsen) – kurz erklärt, mit Fundstellen und Zusammenhängen.">
+  <meta name="theme-color" content="#b86a00">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shell/tokens.css">
+  <link rel="stylesheet" href="../../shell/ui.css">
+  <link rel="stylesheet" href="../spielbetrieb.css">
+  <link rel="stylesheet" href="glossar.css">
+  <script type="module" src="../../shell/tt-shell.js"></script>
+</head>
+<body data-pillar="regeln">
+  <tt-header active="regeln"></tt-header>
+
+  <section class="tt-hero">
+    <div class="tt-wrap tt-wrap--tool">
+      <nav class="subnav" aria-label="Spielbetrieb">
+        <a href="../"><span data-l="de">Fristen</span><span data-l="en">Deadlines</span></a>
+        <a href="./" aria-current="page"><span data-l="de">Glossar</span><span data-l="en">Glossary</span></a>
+      </nav>
+      <h1><span data-l="de">Begriffe aus WO und AB</span><span data-l="en">Terms of the WO and AB</span></h1>
+      <p><span data-l="de">Was ist ein Sperrvermerk, wer ist zuständige Stelle, was folgt aus einem Nichtantreten? Jeder Begriff kurz erklärt, mit Fundstellen und den Begriffen, die damit zusammenhängen.</span><span data-l="en">What is a Sperrvermerk, who is the zuständige Stelle, what follows from a no-show? Every term briefly explained, with its sources and the terms it connects to. The glossary is in German only.</span></p>
+      <div class="tt-notice tt-notice--warn region" role="note">
+        <strong><span data-l="de">WO bundesweit, AB nur Niedersachsen.</span><span data-l="en">WO nationwide, AB Lower Saxony only.</span></strong>
+        <span data-l="de">Die Wettspielordnung (WO) des DTTB gilt überall. Begriffe aus den Ausführungsbestimmungen (AB) sind die des Tischtennis-Verbands Niedersachsen (TTVN) und als „nur Niedersachsen“ markiert – andere Landesverbände regeln das anders.</span>
+        <span data-l="en">The DTTB's Wettspielordnung (WO) applies everywhere. Terms from the Ausführungsbestimmungen (AB) are those of the Tischtennis-Verband Niedersachsen (TTVN) and marked "Lower Saxony only" – other regional associations have other rules.</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="tt-main tt-wrap tt-wrap--tool">
+    <div class="controls">
+      <label class="search">
+        <span class="sr-only"><span data-l="de">Begriff suchen</span><span data-l="en">Search terms</span></span>
+        <input id="q" class="tt-input" type="search" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="filters" role="group" aria-label="Herkunft" id="origins"></div>
+      <div class="filters kinds" role="group" aria-label="Art" id="kinds"></div>
+    </div>
+    <p class="tt-muted small" id="count" aria-live="polite"></p>
+    <nav class="az" id="az" aria-label="A–Z"></nav>
+    <div id="list"></div>
+
+    <section class="tt-notice source" role="note">
+      <p id="stand"></p>
+      <p><span data-l="de">Die Erklärungen sind eigene Kurzfassungen, kein Regeltext. Verbindlich ist allein der Originaltext – zum Beispiel in der App</span><span data-l="en">The explanations are our own summaries, not the rule text. Only the original text is binding – for example in the app</span>
+        <strong>WO/AB(C)</strong>:
+        <a href="https://apps.apple.com/de/app/wo-ab-c/id1517831094">App Store</a> ·
+        <a href="https://play.google.com/store/apps/details?id=ttvn.flocksserver.de.ttvn_jahrbuch_app">Google Play</a></p>
+    </section>
+  </main>
+
+  <tt-footer></tt-footer>
+  <script type="module" src="glossar.js"></script>
+</body>
+</html>
