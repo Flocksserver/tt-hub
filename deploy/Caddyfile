@@ -1,6 +1,4 @@
-{$SITE_ADDRESS} {
-	encode zstd gzip
-
+(security) {
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
@@ -8,6 +6,12 @@
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		-Server
 	}
+}
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	import security
 
 	# MCP server (Streamable HTTP) and its server card
 	@mcp path /mcp /mcp/*
@@ -30,4 +34,32 @@
 		root * /srv/site
 		file_server
 	}
+}
+
+# Certificate of flocksserver.de: auto (ACME) or files (HOMEPAGE_TLS=files, an existing
+# certificate in CERTS_DIR/flocksserver.de, to move servers without a gap in HTTPS)
+(homepage-tls-auto) {
+}
+
+(homepage-tls-files) {
+	tls /certs/flocksserver.de/fullchain.pem /certs/flocksserver.de/privkey.pem
+}
+
+# flocksserver.de: the old personal homepage, static files outside of this repo
+# (HOMEPAGE_DIR in .env). Keep ytplayer.html reachable: the WO/AB(C) app embeds it.
+{$HOMEPAGE_ADDRESS:flocksserver.de} {
+	encode zstd gzip
+	import security
+	import homepage-tls-{$HOMEPAGE_TLS:auto}
+	root * /srv/homepage
+	file_server
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+{$HOMEPAGE_WWW:www.flocksserver.de} {
+	import security
+	redir https://flocksserver.de{uri} permanent
 }
