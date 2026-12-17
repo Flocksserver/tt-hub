@@ -53,6 +53,14 @@ function relative({ start, end }) {
   return t(`in ${days} Tagen`, `in ${days} days`);
 }
 
+/** Link to a paragraph of the rules page: "WO H 2.1.2" -> regelwerk/#WO-H-2.1.2 */
+const ruleLink = (ref, cls) => {
+  const a = document.createElement("a");
+  a.className = cls ?? "";
+  a.href = `regelwerk/#${ref.trim().replace(/\s*\((\d+)\)$/, "--$1").replace(/\s+/g, "-")}`;
+  a.textContent = ref;
+  return a;
+};
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 function details(f) {
@@ -60,7 +68,9 @@ function details(f) {
   for (const [key, de, en] of [["frist", "Frist laut Text", "Deadline as written"], ["wenn", "Wenn", "When"],
     ["folge", "Folge bei Verstoß", "If missed"], ["zustaendig", "Zuständig", "Responsible"], ["fundstelle", "Fundstelle", "Source"]]) {
     if (!f[key]) continue;
-    dl.append(el("dt", null, t(de, en)), el("dd", null, f[key]));
+    const dd = el("dd", null, key === "fundstelle" ? null : f[key]);
+    if (key === "fundstelle") dd.append(ruleLink(f[key]));
+    dl.append(el("dt", null, t(de, en)), dd);
   }
   return dl;
 }
@@ -72,7 +82,7 @@ function item(f, occ) {
   const body = el("details", "d-body");
   const sum = el("summary");
   sum.append(el("span", "d-role", f.rolle === "Hinweis" ? t("Hinweis", "Note") : SHORT[f.rolle] ?? f.rolle), el("span", "d-title", f.titel));
-  if (f.fundstelle) sum.append(el("span", "d-src", f.fundstelle));
+  if (f.fundstelle) sum.append(ruleLink(f.fundstelle, "d-src"));
   body.append(sum, details(f));
   li.append(date, body);
   return li;

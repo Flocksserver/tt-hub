@@ -16,6 +16,7 @@ It is public, needs no sign-in and stores nothing. The engines are the same code
 | `tournament_sheets` | Route cards or referee sheets as PDF (embedded resource) |
 | `drill_render` | Drill in shorthand → SVG diagram, plus hints |
 | `drill_check` | Validates a drill; returns errors with suggestions (structured output) |
+| `rules_text` | Wording of a paragraph ("WO H 2.1.2", "AB A 14 j") with its sub-units and the AB of the TTVN on it, with links (structured output) |
 | `rules_glossary` | Explains a term of the WO (DTTB) / AB of the TTVN with paragraphs and related terms; AB terms apply in Lower Saxony only (structured output) |
 | `league_deadlines` | Deadlines of league play in Lower Saxony in a period, with the calendar feeds (structured output) |
 

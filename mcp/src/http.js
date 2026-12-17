@@ -24,7 +24,7 @@ export function serverCard(publicUrl) {
     name: 'de.flocksserver/tt-hub',
     title: SERVER_INFO.title,
     version: SERVER_INFO.version,
-    description: 'Table tennis tools: fair social tournament schedules with PDF sheets, drill diagrams from shorthand, glossary and deadlines of the league rules (Lower Saxony).',
+    description: 'Table tennis tools: fair social tournament schedules with PDF sheets, drill diagrams from shorthand, league rules WO/AB with glossary and deadlines (Lower Saxony).',
     websiteUrl: site,
     icons: [{ src: new URL('assets/favicon.svg', site).href, mimeType: 'image/svg+xml' }],
     remotes: [{ type: 'streamable-http', url: publicUrl, supportedProtocolVersions: PROTOCOL_VERSIONS }],

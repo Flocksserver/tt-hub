@@ -40,7 +40,8 @@ h2 { font-size: var(--tt-h2); margin: 0 0 var(--tt-s3); }
 .d-title { flex: 1 1 260px; }
 .d-role { font-size: var(--tt-text-xs); font-weight: 600; padding: 2px 8px; border-radius: var(--tt-radius-pill); background: var(--tt-surface-2); color: var(--tt-muted); }
 .g-verein .d-role { background: var(--accent-soft); color: var(--accent); }
-.d-src { font-size: var(--tt-text-xs); color: var(--tt-muted); font-family: var(--tt-mono); }
+.d-src { font-size: var(--tt-text-xs); color: var(--tt-muted); font-family: var(--tt-mono); text-decoration: none; }
+a.d-src:hover { color: var(--accent); text-decoration: underline; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px var(--tt-s3); margin: var(--tt-s2) 0 0; font-size: var(--tt-text-sm); }
 .facts dt { color: var(--tt-muted); }
 .facts dd { margin: 0; }

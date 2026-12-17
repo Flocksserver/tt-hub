@@ -65,6 +65,7 @@ Alle Tools haben `readOnlyHint: true`, weil sie nichts verändern.
 | `tournament_sheets` | wie `tournament_plan`, zusätzlich `sheet` (`route_cards`/`referee_sheets`) | PDF als eingebettete Ressource (`application/pdf`) |
 | `drill_render` | `rows` (`[{a, b?}]`) **oder** `sequence` (`{a, b?}`), `multiball`, `language` | SVG-Grafik (`image/svg+xml`) plus Hinweise (z. B. Plausibilität) |
 | `drill_check` | wie `drill_render` | Fehler je Zeile mit Vorschlag („meinten Sie ‚Mitte‘?“), ohne Grafik |
+| `rules_text` | `ref` (Fundstelle, z. B. `WO H 2.1.2`, `H 2.1.2`, `AB A 14 j`) | Wortlaut der Ziffer mit Unterziffern und den AB des TTVN dazu, je Block mit Link ins Regelwerk; AB als „nur Niedersachsen“ markiert, bei unbekannter Ziffer die übergeordnete |
 | `rules_glossary` | `query` (Begriff, Alias oder Fundstelle), optional `origin` (`WO`/`AB`), `limit` | Kurze Erklärung, Aliase, Fundstellen, verwandte Begriffe, Link ins Glossar; AB-Begriffe als „nur Niedersachsen“ markiert |
 | `league_deadlines` | optional `group` (`verein`/`verband`/`veranstalter`/`hinweis`), `from` (Datum), `days` | Fristen im Zeitraum mit Fundstelle und den Kalender-Abos; gilt nur für Niedersachsen |
 

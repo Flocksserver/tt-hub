@@ -86,6 +86,7 @@ jobs:
           curl -fsS http://localhost/training/ | grep -q '<title>training</title>'
           curl -fsS http://localhost/spielbetrieb/ | grep -q 'nur Niedersachsen'
           curl -fsS http://localhost/spielbetrieb/glossar/ | grep -q 'nur Niedersachsen'
+          curl -fsS http://localhost/spielbetrieb/regelwerk/ | grep -q 'id="WO-H-2.1.2"'
           curl -fsS http://localhost/spielbetrieb/glossar.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["terms"]) > 100'
           test "$(curl -fsS -o /dev/null -w '%{content_type}' http://localhost/spielbetrieb/ics/fristen-verein.ics)" = 'text/calendar; charset=utf-8'
           curl -fsS http://localhost/spielbetrieb/fristen.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["fristen"]) > 0'

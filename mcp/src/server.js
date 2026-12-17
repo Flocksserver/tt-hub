@@ -5,14 +5,14 @@ import { z } from 'zod';
 import { checkDrill, drillExamples, drillNotation, renderDrill } from './engines/drill.js';
 import { LIMITS, TournamentError, plan, sheets } from './engines/tournament.js';
 import { drillDesignerUrl, matchGeneratorUrl } from './links.js';
-import { GLOSSARY_URL, SCOPE, SPIELBETRIEB_URL, lookupTerms, upcomingDeadlines } from './spielbetrieb.js';
+import { GLOSSARY_URL, RULES_URL, SCOPE, SPIELBETRIEB_URL, lookupTerms, rulesText, upcomingDeadlines } from './spielbetrieb.js';
 
 export const SERVER_INFO = { name: 'tt-hub', title: 'TT-Hub', version: '0.1.0' };
 
 const INSTRUCTIONS = `Table tennis tools for clubs (TT-Hub by flocksserver).
 - Social tournaments (club championships, fun tournaments): tournament_plan builds rounds where partners and opponents change every round and nobody meets anybody twice where possible; tournament_sheets prints route cards (one per player) or referee sheets as PDF. Both use the same engine as https://tt.flocksserver.de/turnier/.
 - Training drills: drill_render draws a drill written in the coaching shorthand of the Drill Designer (https://tt.flocksserver.de/training/) as an SVG table diagram, drill_check only validates it. Read tt-hub://drills/notation/en (or /de) for the grammar before writing drills.
-- League play rules (German WO/AB, Lower Saxony): rules_glossary explains terms of the Wettspielordnung and the Ausführungsbestimmungen of the TTVN, league_deadlines lists the deadlines of the season. The AB and all deadlines apply only in Lower Saxony (Niedersachsen); say so when you answer. Point to the original text in the WO/AB(C) app for anything binding.
+- League play rules (German WO/AB, Lower Saxony): rules_text returns the wording of a paragraph (e.g. WO H 2.1.2) together with the AB of the TTVN on it, rules_glossary explains terms, league_deadlines lists the deadlines of the season. Quote paragraphs with their reference and link. The AB and all deadlines apply only in Lower Saxony (Niedersachsen); say so when you answer. Point to the original text in the WO/AB(C) app for anything binding.
 Everything is computed on request and nothing is stored.`;
 
 const language = z.enum(['de', 'en']).default('de').describe('Language of names, labels and messages');
@@ -212,6 +212,22 @@ export function createServer() {
     return { content: [{ type: 'text', text }], structuredContent: result };
   });
 
+  server.registerTool('rules_text', {
+    title: 'Read a paragraph of the league rules',
+    description: `Returns the wording of a paragraph of the Wettspielordnung (WO) of the DTTB, e.g. "WO H 2.1.2" or "H 2.1.2", together with its sub-units and the Ausführungsbestimmungen (AB) of the TTVN on it, or of an AB paragraph such as "AB A 14 j". The text is German. ${SCOPE.replace('Explanations are summaries, not the rule text; only', 'Only')}`,
+    inputSchema: z.object({
+      ref: z.string().trim().min(3).max(40).describe('Paragraph reference: "WO H 2.1.2", "H 2.1.2", "AB A 14 j", "WO D 1.4 (2)"'),
+    }),
+    annotations: readOnly,
+  }, async (p) => guarded(async () => {
+    const result = rulesText(p);
+    if (!result) return fail(`No paragraph "${p.ref}". References look like "WO H 2.1.2" or "AB A 14 j"; browse ${RULES_URL}`);
+    const head = result.exact ? '' : `"${p.ref}" not found as such; showing ${result.found}.\n\n`;
+    const body = result.blocks.map((b) => `${b.ref} (${b.origin === 'AB' ? 'AB of the TTVN, Lower Saxony only' : 'WO, nationwide'})\n${b.text}`).join('\n\n');
+    const text = `${head}${body}${result.truncated ? '\n\n[shortened – ask for a sub-paragraph]' : ''}\n\n${result.url}\n${result.stand}`;
+    return { content: [{ type: 'text', text }], structuredContent: { scope: SCOPE, ...result } };
+  }));
+
   server.registerTool('rules_glossary', {
     title: 'Explain a term of the league rules',
     description: `Looks up terms of German league play (WO of the DTTB, AB of the TTVN for Lower Saxony) such as Sperrvermerk, Ersatzspieler, Stammspieler or a paragraph like "WO H 4": short explanation in German, aliases, source paragraphs and related terms. ${SCOPE}`,
@@ -224,7 +240,7 @@ export function createServer() {
   }, async (p) => guarded(async () => {
     const result = lookupTerms(p);
     const lines = result.terms.length
-      ? result.terms.map((t) => `**${t.term}** (${t.kind}; ${t.origin}, ${t.scope})\n${t.explanation}\nParagraphs: ${t.paragraphs.join(', ') || '–'}\n${t.url}`)
+      ? result.terms.map((t) => `**${t.term}** (${t.kind}; ${t.origin}, ${t.scope})\n${t.explanation}\nParagraphs: ${t.paragraphs.map((x) => x.ref).join(', ') || '–'}\n${t.url}`)
       : [`No term found for "${p.query}". Browse ${GLOSSARY_URL}`];
     const text = `${lines.join('\n\n')}\n\n${SCOPE} As of ${result.stand}.`;
     return { content: [{ type: 'text', text }], structuredContent: { scope: SCOPE, ...result } };
