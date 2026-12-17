@@ -13,6 +13,8 @@ code { font-family: var(--tt-mono); font-size: .92em; background: var(--tt-surfa
 .tt-wrap { max-width: var(--tt-max); margin: 0 auto; padding: 0 20px; }
 .tt-wrap--tool { max-width: var(--tt-max-tool); }
 .tt-muted { color: var(--tt-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+           clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Page hero: eyebrow tag, title, lead. Same in every tool, below <tt-header>. */
 .tt-hero { padding: var(--tt-s7) 0 var(--tt-s6);
