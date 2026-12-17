@@ -199,11 +199,11 @@ class TTFooter extends HTMLElement {
         .coffee:hover { border-color: #e0b800; background: #fff6c2; color: #1a1f24; text-decoration: none; }
         :host([compact]) .row { padding: 8px 20px; gap: 6px 18px; font-size: 13px; }
         :host([compact]) .coffee { padding: 2px 10px; }
-        @media (max-width: 720px) { :host([compact]) .claim { display: none; } :host([compact]) nav { margin-left: auto; } }
+        @media (max-width: 560px) { :host([compact]) .claim { display: none; } :host([compact]) nav { margin-left: auto; } }
       </style>
       <footer>
         <div class="wrap row">
-          <span class="claim">© ${new Date().getFullYear()} Marcel Kaufmann · ${claim}</span>
+          <span class="claim">© ${new Date().getFullYear()} Marcel Kaufmann${this.hasAttribute("compact") ? "" : ` · ${claim}`}</span>
           <nav aria-label="${lang === "de" ? "Rechtliches" : "Legal"}">${links}
             <a class="coffee" href="${SUPPORT}" rel="noopener">${COFFEE}<span>Buy me a coffee</span></a></nav>
         </div>
