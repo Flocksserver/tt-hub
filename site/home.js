@@ -1,8 +1,10 @@
 // TT-Hub start page: live tournament planner, drill composer, command palette.
 // Everything runs in the browser; links open the tools set up, without any names in them.
 
-const MATCH_GENERATOR = "https://ttc-match-generator.flocksserver.de/";
-const DRILL_DESIGNER = "https://flocksserver.github.io/tt-exercises-vis/";
+// The tools live on the hub under /turnier/ and /training/; a local preview links to the live hub.
+const TOOLS = ["localhost", "127.0.0.1"].includes(location.hostname) ? "https://tt.flocksserver.de/" : `${location.origin}/`;
+const MATCH_GENERATOR = `${TOOLS}turnier/`;
+const DRILL_DESIGNER = `${TOOLS}training/`;
 
 const lang = () => window.TTShell?.getLang() ?? (document.documentElement.lang === "en" ? "en" : "de");
 const t = (de, en) => (lang() === "en" ? en : de);
@@ -13,11 +15,11 @@ const TITLES = {
 };
 
 // ---- Links into the tools carry the language -------------------------------
-const appLinks = [...document.querySelectorAll("a[data-app]")].map((a) => ({ a, de: a.href }));
+const appLinks = [...document.querySelectorAll("a[data-app]")].map((a) => ({ a, de: a.getAttribute("href") }));
 function syncLinks() {
   document.title = TITLES[lang()];
   for (const { a, de } of appLinks) {
-    const url = new URL(lang() === "en" && a.dataset.hrefEn ? a.dataset.hrefEn : de);
+    const url = new URL(lang() === "en" && a.dataset.hrefEn ? a.dataset.hrefEn : de, TOOLS);
     url.searchParams.set("lang", lang());
     a.href = url.href;
   }
@@ -171,9 +173,9 @@ function entries() {
     { pillar: "turnier", label: t("Doppel-Vereinsmeisterschaft, 22 Leute", "Club doubles, 22 players"), hint: "Match Generator", href: mg({ type: "doubles", players: 22, rounds: 6, tables: 6, sheet: "route_cards" }), kw: "vereinsmeisterschaft doppel championship" },
     { pillar: "turnier", label: t("Schleifchenturnier, 16 Leute", "Fun tournament, 16 players"), hint: "Match Generator", href: mg({ type: "doubles", players: 16, rounds: 5, tables: 4, sheet: "route_cards" }), kw: "weihnachten schleifchen spaß fun holiday" },
     { pillar: "turnier", label: t("Schiedsrichterzettel drucken", "Print referee sheets"), hint: "Match Generator", href: mg({ sheet: "referee_sheets" }), kw: "schiedsrichter referee zettel pdf" },
-    { pillar: "training", label: t("Übung zeichnen", "Draw a drill"), hint: "Drill Designer", href: dd({}), kw: "training übung drill zeichnen grafik" },
-    { pillar: "training", label: t("Falkenberg-Übung", "Falkenberg drill"), hint: "Drill Designer", href: dd({ seq: EXAMPLES[0][lang()][1] }), kw: "falkenberg topspin" },
-    { pillar: "training", label: t("Trainingskarte drucken", "Print a training card"), hint: "Drill Designer", href: dd({}), kw: "karte card drucken print a4" },
+    { pillar: "training", label: t("Übung zeichnen", "Draw a drill"), hint: t("Übungsdesigner", "Drill Designer"), href: dd({}), kw: "training übung drill zeichnen grafik" },
+    { pillar: "training", label: t("Falkenberg-Übung", "Falkenberg drill"), hint: t("Übungsdesigner", "Drill Designer"), href: dd({ seq: EXAMPLES[0][lang()][1] }), kw: "falkenberg topspin" },
+    { pillar: "training", label: t("Trainingskarte drucken", "Print a training card"), hint: t("Übungsdesigner", "Drill Designer"), href: dd({}), kw: "karte card drucken print a4" },
     { pillar: "regeln", label: t("WO/AB(C) im App Store", "WO/AB(C) on the App Store"), hint: t("Spielbetrieb", "League play"), href: "https://apps.apple.com/de/app/wo-ab-c/id1517831094", kw: "wo ab regeln rules ios iphone wettspielordnung" },
     { pillar: "regeln", label: t("WO/AB(C) bei Google Play", "WO/AB(C) on Google Play"), hint: t("Spielbetrieb", "League play"), href: "https://play.google.com/store/apps/details?id=ttvn.flocksserver.de.ttvn_jahrbuch_app", kw: "wo ab regeln rules android wettspielordnung" },
     { pillar: "", label: t("MCP-Server für KI-Assistenten", "MCP server for AI assistants"), hint: "MCP", href: "#start", kw: "mcp ki ai agent claude chatgpt" },

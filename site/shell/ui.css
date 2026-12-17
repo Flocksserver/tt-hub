@@ -104,3 +104,10 @@ textarea.tt-input { resize: vertical; }
   .tt-btn, .tt-chip, .tt-input { transition: none; }
   .tt-btn--primary:hover { transform: none; }
 }
+
+/* App frame for tools: header and compact footer fixed, the content scrolls in between.
+   <body class="tt-app"> <tt-header> <div class="tt-app-content">…</div> <tt-footer compact> */
+body.tt-app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+body.tt-app > tt-header, body.tt-app > tt-footer { flex: none; }
+.tt-app-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+@media print { body.tt-app { display: block; height: auto; overflow: visible; } .tt-app-content { overflow: visible; } }

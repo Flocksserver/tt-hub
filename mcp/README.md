@@ -5,8 +5,8 @@ It is public, needs no sign-in and stores nothing. The engines are the same code
 
 - **Tournaments:** [social_tournament](https://crates.io/crates/social_tournament), compiled to WASM from
   [tournament_cards_client/wasm](https://github.com/Flocksserver/tournament_cards_client/tree/master/wasm).
-  It is the engine of the [Match Generator](https://ttc-match-generator.flocksserver.de/).
-- **Drills:** the modules of the [Drill Designer](https://flocksserver.github.io/tt-exercises-vis/).
+  It is the engine of the [Match Generator](https://tt.flocksserver.de/turnier/).
+- **Drills:** the modules of the [Drill Designer](https://tt.flocksserver.de/training/).
 
 ## Tools, resources, prompts
 

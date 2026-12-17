@@ -30,6 +30,34 @@
 	@llms path /llms.txt
 	header @llms Content-Type "text/markdown; charset=utf-8"
 
+	# The tools, copied into TOOLS_DIR by their own CI. They take the shell (header, footer,
+	# design tokens) from the hub, so every page shows the same, current version.
+	redir /training /training/ 308
+	redir /turnier /turnier/ 308
+	handle /training/shell/* {
+		uri strip_prefix /training
+		root * /srv/site
+		file_server
+	}
+	handle /turnier/shell/* {
+		uri strip_prefix /turnier
+		root * /srv/site
+		file_server
+	}
+	handle /training/* {
+		uri strip_prefix /training
+		header Cache-Control "no-cache"
+		root * /srv/tools/training
+		file_server
+	}
+	handle /turnier/* {
+		uri strip_prefix /turnier
+		header Cache-Control "no-cache"
+		root * /srv/tools/turnier
+		try_files {path} /index.html
+		file_server
+	}
+
 	handle {
 		root * /srv/site
 		file_server
