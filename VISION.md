@@ -95,6 +95,19 @@ Bis dahin verlinkt die Startseite auf die bestehenden Adressen.
 - **Regeln:** Paragraphen werden direkt verlinkbar, z. B. „WO E 3.1“ als Deep Link in App bzw. Web.
 - **Blog → Werkzeug:** Jede Anleitung endet mit einem Knopf, der ins passende Werkzeug führt.
 
+## Für KI-Agenten
+
+Agenten sollen die Werkzeuge genauso nutzen können wie Menschen. Ein Beispiel: „Plane ein Doppelturnier für 22 Leute und druck die Laufzettel“.
+Dafür gibt es zwei Teile:
+
+- **Auffindbarkeit:** `llms.txt`, `/.well-known/ai-catalog.json` und `/.well-known/poppy.json`.
+- **Schnittstelle:** ein öffentlicher MCP-Server unter `/mcp` mit Server Card.
+  Er bietet Tools für Turnierplan, Turnier-PDFs, Drill-Grafik und Drill-Prüfung.
+  Er nutzt denselben Code wie die Web-Apps, braucht keine Anmeldung und speichert nichts.
+
+Eine A2A Agent Card kommt erst, wenn es einen eigenen Agenten gibt.
+Details, Tool-Schnittstellen und Fahrplan stehen in [docs/agents.md](docs/agents.md).
+
 ## Rechte
 
 Die WO gehört dem DTTB, die AB dem TTVN. Die App ist mit dem TTVN abgestimmt.
@@ -106,7 +119,8 @@ Sie unter eigener Marke zu verlinken ist unkritisch, die Inhalte selbst zu zeige
 2. **Hülle in die Werkzeuge einbauen:** Drill Designer (einfach, Vanilla JS) und Match Generator (`web/index.html` des Flutter-Builds).
 3. **Statistik** auf dem neuen Server.
 4. **Blog-Anleitungen** zu typischen Aufgaben.
-5. **Optionale Konten**, wenn ein konkretes Speicher-Feature ansteht.
+5. **MCP-Server + Agenten-Discovery** (siehe [docs/agents.md](docs/agents.md)), sobald der Server steht.
+6. **Optionale Konten**, wenn ein konkretes Speicher-Feature ansteht.
 
 ## Offene Entscheidungen
 
