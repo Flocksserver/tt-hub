@@ -89,6 +89,9 @@ jobs:
           curl -fsS http://localhost/spielbetrieb/regelwerk/ | grep -q 'id="WO-H-2.1.2"'
           test "$(curl -fsS -o /dev/null -w '%{content_type}' http://localhost/spielbetrieb/manifest.webmanifest)" = 'application/manifest+json'
           curl -fsSI http://localhost/spielbetrieb/sw.js | grep -qi '^cache-control: no-cache'
+          curl -fsSI http://localhost/spielbetrieb/regelwerk/ | grep -qi '^cache-control: no-cache'
+          curl -fsSI http://localhost/spielbetrieb/ics/fristen-verein.ics | grep -qi '^cache-control: public, max-age=3600'
+          curl -fsSI http://localhost/llms.txt | grep -qi '^cache-control: public, max-age=3600'
           # every file the service worker precaches must exist
           for u in $(sed -n '/^const PRECACHE/,/^];/p' ../site/spielbetrieb/sw.js | grep -o '"/[^"]*"' | tr -d '"'); do curl -fsS -o /dev/null "http://localhost$u" || { echo "missing $u"; exit 1; }; done
           curl -fsS http://localhost/spielbetrieb/glossar.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["terms"]) > 100'
