@@ -95,7 +95,7 @@ test('serves the server card, matching agents/server-card.json for the public UR
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
   assert.match((await res.json()).remotes[0].url, /\/mcp$/);
   const published = JSON.parse(fs.readFileSync(new URL('../../agents/server-card.json', import.meta.url)));
-  assert.deepEqual(serverCard('https://flocksserver.de/mcp'), published);
+  assert.deepEqual(serverCard('https://tt.flocksserver.de/mcp'), published);
 });
 
 test('rejects foreign Host headers', async () => {

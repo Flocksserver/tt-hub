@@ -3,7 +3,16 @@
 // Every call runs in its own worker thread so a hard case cannot block the server.
 import { Worker } from 'node:worker_threads';
 
-export const LIMITS = { players: 200, rounds: 50, tables: 100, nameLength: 40, timeoutMs: 20000 };
+export const LIMITS = {
+  players: 200,
+  rounds: 50,
+  tables: 100,
+  nameLength: 40,
+  timeoutMs: 20000,
+  // A public server must not start one CPU-heavy worker per request.
+  workers: Number(process.env.TOURNAMENT_WORKERS || 2),
+  queue: Number(process.env.TOURNAMENT_QUEUE || 16),
+};
 
 const TYPES = { doubles: 0, singles: 1 };
 const UNEVEN = { all_play: 0, doubles_only: 1, valid_only: 2 };
@@ -12,7 +21,34 @@ const SHEETS = { route_cards: 0, referee_sheets: 1 };
 
 export class TournamentError extends Error {}
 
-function run(fn, args, timeoutMs = LIMITS.timeoutMs) {
+let active = 0;
+const waiting = [];
+
+async function acquire() {
+  if (active < LIMITS.workers) {
+    active++;
+    return;
+  }
+  if (waiting.length >= LIMITS.queue) throw new TournamentError('The server is busy. Try again in a minute.');
+  await new Promise((resolve) => waiting.push(resolve)); // the slot is handed over by release()
+}
+
+function release() {
+  const next = waiting.shift();
+  if (next) next();
+  else active--;
+}
+
+async function run(fn, args, timeoutMs = LIMITS.timeoutMs) {
+  await acquire();
+  try {
+    return await runWorker(fn, args, timeoutMs);
+  } finally {
+    release();
+  }
+}
+
+function runWorker(fn, args, timeoutMs) {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./tournament-worker.js', import.meta.url), { workerData: { fn, args } });
     const timer = setTimeout(() => {

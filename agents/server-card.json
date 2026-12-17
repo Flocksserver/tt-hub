@@ -4,17 +4,17 @@
   "title": "TT-Hub",
   "version": "0.1.0",
   "description": "Table tennis tools: fair social tournament schedules with PDF sheets, drill diagrams from shorthand.",
-  "websiteUrl": "https://flocksserver.de/",
+  "websiteUrl": "https://tt.flocksserver.de/",
   "icons": [
     {
-      "src": "https://flocksserver.de/assets/favicon.svg",
+      "src": "https://tt.flocksserver.de/assets/favicon.svg",
       "mimeType": "image/svg+xml"
     }
   ],
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://flocksserver.de/mcp",
+      "url": "https://tt.flocksserver.de/mcp",
       "supportedProtocolVersions": [
         "2025-11-25",
         "2025-06-18",
