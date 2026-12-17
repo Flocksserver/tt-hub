@@ -1,0 +1,29 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "TT-Hub (flocksserver)"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:flocksserver.de:mcp:tt-hub",
+      "displayName": "TT-Hub MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://flocksserver.de/mcp/server-card",
+      "description": "Public, no-auth MCP server with table tennis tools: generate fair social tournament schedules and printable sheets, render training drills from shorthand notation.",
+      "tags": ["table tennis", "tischtennis", "tournament", "training", "drills"],
+      "representativeQueries": [
+        "plan a doubles tournament for 22 players with 6 rounds where nobody partners twice",
+        "print referee sheets for a club tournament",
+        "draw a table tennis drill: forehand topspin from forehand to middle, block to backhand",
+        "Schleifchenturnier mit 16 Leuten auf 4 Tischen auslosen"
+      ]
+    },
+    {
+      "identifier": "urn:air:flocksserver.de:llms-txt",
+      "displayName": "TT-Hub overview for language models",
+      "type": "text/markdown",
+      "url": "https://flocksserver.de/llms.txt",
+      "description": "Overview of the TT-Hub tools and their documentation (llms.txt)."
+    }
+  ]
+}

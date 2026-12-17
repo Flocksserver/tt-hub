@@ -10,6 +10,9 @@ Landing page and shared shell for the flocksserver table tennis tools
 - `site/shell/tt-shell.js` – `<tt-header>` / `<tt-footer>` web components with a
   language switch; embeddable in any tool with one `<script type="module">` tag
 - `site/assets/` – previews of the tools
+- `site/llms.txt` – overview for language models
+- `agents/` – prepared agent discovery files (AI Catalog, Poppy, MCP Server Card);
+  go live once the MCP server runs, see [docs/agents.md](docs/agents.md) (German)
 
 ## Run locally
 
