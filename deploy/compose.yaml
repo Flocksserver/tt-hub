@@ -16,6 +16,8 @@ services:
       HOMEPAGE_WWW: ${HOMEPAGE_WWW:-www.flocksserver.de}
       HOMEPAGE_TLS: ${HOMEPAGE_TLS:-auto}
       MCP_HOST: ${DOMAIN:-tt.flocksserver.de}
+      DOMAIN: ${DOMAIN:-tt.flocksserver.de}
+      MATCH_GENERATOR_OLD: ${MATCH_GENERATOR_OLD:-ttc-match-generator.flocksserver.de}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../site:/srv/site:ro

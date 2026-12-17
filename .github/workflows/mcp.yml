@@ -4,8 +4,8 @@ on:
   push:
     branches: [ main ]
     paths: [ 'mcp/**', 'agents/**', 'deploy/**', 'site/**', '.github/workflows/mcp.yml' ]
+  # Every pull request: test and deploy are required checks on main
   pull_request:
-    paths: [ 'mcp/**', 'agents/**', 'deploy/**', 'site/**', '.github/workflows/mcp.yml' ]
   workflow_dispatch:
 
 permissions:
@@ -47,10 +47,11 @@ jobs:
       DOMAIN: localhost
       HOMEPAGE_ADDRESS: http://homepage.localhost
       HOMEPAGE_WWW: http://www.homepage.localhost
+      MATCH_GENERATOR_OLD: http://mg.localhost
     steps:
       - uses: actions/checkout@v7
       - name: Validate Caddyfile
-        run: docker run --rm -e SITE_ADDRESS -e HOMEPAGE_ADDRESS -e HOMEPAGE_WWW -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+        run: docker run --rm -e SITE_ADDRESS -e HOMEPAGE_ADDRESS -e HOMEPAGE_WWW -e MATCH_GENERATOR_OLD -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
       - name: Start Caddy and MCP server
         run: |
           docker compose config --quiet
@@ -81,6 +82,7 @@ jobs:
           curl -fsS -H 'Host: homepage.localhost' http://localhost/ | grep -q 'HOMEPAGE_DIR'
           curl -fsS -H 'Host: homepage.localhost' http://localhost/.well-known/poppy.json | grep -q '"type": "mcp"'
           curl -fsS -H 'Host: homepage.localhost' http://localhost/llms.txt >/dev/null
+          test "$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: mg.localhost' 'http://localhost/?type=doubles&players=8')" = 'https://localhost/turnier/?type=doubles&players=8'
           curl -fsS http://localhost/training/ | grep -q '<title>training</title>'
           curl -fsS http://localhost/turnier/some/route | grep -q '<title>turnier</title>'
           test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://localhost/turnier)" = "308 http://localhost/turnier/"

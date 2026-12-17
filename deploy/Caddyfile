@@ -112,3 +112,9 @@
 	import security
 	redir https://flocksserver.de{uri} permanent
 }
+
+# Old address of the Match Generator (GitHub Pages until 2026-12): to the hub, query included
+{$MATCH_GENERATOR_OLD:ttc-match-generator.flocksserver.de} {
+	import security
+	redir https://{$DOMAIN:tt.flocksserver.de}/turnier{uri} permanent
+}
