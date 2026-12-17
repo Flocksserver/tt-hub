@@ -16,7 +16,9 @@
       "type": "streamable-http",
       "url": "https://flocksserver.de/mcp",
       "supportedProtocolVersions": [
-        "2025-11-25"
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
       ]
     }
   ]
