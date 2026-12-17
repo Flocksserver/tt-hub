@@ -1,0 +1,104 @@
+/* TT-Hub UI components, built on tokens.css. Class names start with tt- so they do not clash
+   with a tool's own styles. Reference with examples: docs/design-system.md, live: /design.html */
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--tt-font); font-size: var(--tt-text); line-height: 1.55; color: var(--tt-ink);
+       background: var(--tt-bg); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+code { font-family: var(--tt-mono); font-size: .92em; background: var(--tt-surface-2); border: 1px solid var(--tt-line);
+       padding: 1px 6px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tt-wrap { max-width: var(--tt-max); margin: 0 auto; padding: 0 20px; }
+.tt-wrap--tool { max-width: var(--tt-max-tool); }
+.tt-muted { color: var(--tt-muted); }
+
+/* Page hero: eyebrow tag, title, lead. Same in every tool, below <tt-header>. */
+.tt-hero { padding: var(--tt-s7) 0 var(--tt-s6);
+           background: radial-gradient(1000px 320px at 85% -20%, var(--accent-soft), transparent 70%), var(--tt-bg); }
+.tt-hero h1 { margin: 0; font-size: var(--tt-h1); line-height: 1.12; letter-spacing: -.02em; }
+.tt-hero p { margin: var(--tt-s3) 0 0; font-size: var(--tt-text-lg); color: var(--tt-muted); max-width: 60ch; }
+@media (max-width: 560px) { .tt-hero { padding: var(--tt-s6) 0 var(--tt-s5); } }
+
+/* Tag / eyebrow (pillar name above a title) */
+.tt-tag { display: inline-block; margin: 0 0 var(--tt-s3); padding: 3px 10px; border-radius: var(--tt-radius-pill);
+          font-size: var(--tt-text-xs); font-weight: 600; color: var(--accent); background: var(--accent-soft); }
+
+/* Card */
+.tt-card { background: var(--tt-surface); border: 1px solid var(--tt-line); border-radius: var(--tt-radius);
+           box-shadow: var(--tt-shadow); padding: var(--tt-s5); margin-bottom: var(--tt-s5); }
+.tt-card > h2:first-child, .tt-card > h3:first-child { margin-top: 0; }
+.tt-card h2 { font-size: var(--tt-h2); letter-spacing: -.015em; margin: 0 0 var(--tt-s3); }
+.tt-card h3 { font-size: var(--tt-h3); margin: var(--tt-s5) 0 var(--tt-s2); }
+@media (max-width: 560px) { .tt-card { padding: var(--tt-s4); border-radius: var(--tt-radius-sm); } }
+
+/* Buttons: primary (accent), secondary (outline), quiet (text), icon */
+.tt-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--tt-s2);
+          min-height: var(--tt-control-h); padding: 0 18px; border-radius: 10px; border: 1px solid var(--tt-line);
+          background: var(--tt-surface); color: var(--tt-ink); font: inherit; font-size: 15px; font-weight: 500;
+          text-decoration: none; cursor: pointer;
+          transition: background var(--tt-ease), border-color var(--tt-ease), transform var(--tt-ease), filter var(--tt-ease); }
+.tt-btn:hover { border-color: var(--tt-muted); }
+.tt-btn:disabled { opacity: .45; cursor: not-allowed; }
+.tt-btn--primary { background: var(--accent); border-color: var(--accent); color: var(--tt-on-accent); font-weight: 600; }
+.tt-btn--primary:hover { border-color: var(--accent); filter: brightness(1.08); transform: translateY(-1px); }
+.tt-btn--quiet { border-color: transparent; background: transparent; color: var(--tt-muted); }
+.tt-btn--quiet:hover { color: var(--tt-ink); background: var(--tt-surface-2); border-color: transparent; }
+.tt-btn--sm { min-height: 34px; padding: 0 12px; font-size: var(--tt-text-sm); border-radius: var(--tt-radius-sm); }
+.tt-btn--icon { min-width: 34px; min-height: 34px; padding: 0; border-color: transparent; background: transparent;
+                color: var(--tt-muted); border-radius: var(--tt-radius-sm); }
+.tt-btn--icon:hover:not(:disabled) { color: var(--tt-danger); background: var(--tt-danger-soft); border-color: transparent; }
+.tt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tt-s2); }
+.tt-actions .tt-spacer { flex: 1; }
+
+/* Chips (choices, examples) */
+.tt-chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--tt-radius-pill);
+           border: 1px solid var(--tt-line); background: var(--tt-surface); color: var(--tt-ink); font: inherit;
+           font-size: var(--tt-text-sm); cursor: pointer; transition: border-color var(--tt-ease), background var(--tt-ease); }
+.tt-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+.tt-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+/* Form fields */
+.tt-field { display: block; margin: var(--tt-s3) 0; }
+.tt-label { display: block; margin-bottom: var(--tt-s1); font-size: var(--tt-text-sm); font-weight: 500; color: var(--tt-ink); }
+.tt-input { width: 100%; min-height: var(--tt-control-h); padding: 9px 12px; border: 1px solid var(--tt-line-strong);
+            border-radius: var(--tt-radius-sm); background: var(--tt-surface); color: var(--tt-ink); font: inherit;
+            font-size: 15px; line-height: 1.45; transition: border-color var(--tt-ease), box-shadow var(--tt-ease); }
+textarea.tt-input { resize: vertical; }
+.tt-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.tt-input[aria-invalid="true"], .tt-input.is-invalid { border-color: var(--tt-danger); background: var(--tt-danger-soft); }
+.tt-input.is-warn { border-color: var(--tt-warn); }
+.tt-input::placeholder { color: var(--tt-muted); opacity: .8; }
+.tt-hint { display: block; margin-top: var(--tt-s1); font-size: var(--tt-text-xs); color: var(--tt-muted); }
+.tt-hint--error { color: var(--tt-danger); }
+.tt-hint--warn { color: var(--tt-warn); }
+.tt-check { display: inline-flex; align-items: center; gap: var(--tt-s2); font-size: var(--tt-text-sm); cursor: pointer; }
+.tt-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* Tabs: underline in the accent, like the navigation of <tt-header> */
+.tt-tabs { display: flex; gap: var(--tt-s1); border-bottom: 1px solid var(--tt-line); margin: var(--tt-s4) 0; }
+.tt-tab { padding: 10px 14px; border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--tt-muted);
+          cursor: pointer; border-radius: var(--tt-radius-sm) var(--tt-radius-sm) 0 0; }
+.tt-tab:hover { color: var(--tt-ink); background: var(--tt-surface-2); }
+.tt-tab[aria-selected="true"] { color: var(--tt-ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* Notices */
+.tt-notice { display: flex; gap: var(--tt-s3); padding: var(--tt-s3) var(--tt-s4); border-radius: var(--tt-radius-sm);
+             background: var(--tt-success-soft); color: var(--tt-ink); font-size: var(--tt-text-sm); }
+.tt-notice--warn { background: var(--tt-warn-soft); }
+.tt-notice--error { background: var(--tt-danger-soft); }
+
+/* Paper: diagrams stay on white, also in dark mode */
+.tt-paper { background: var(--tt-paper); color: #1a1f24; border: 1px solid var(--tt-line); border-radius: var(--tt-radius); }
+
+/* Disclosure */
+.tt-details > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: var(--tt-s2) 0; }
+
+/* Main content area of a tool page */
+.tt-main { padding: 0 0 var(--tt-s7); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-btn, .tt-chip, .tt-input { transition: none; }
+  .tt-btn--primary:hover { transform: none; }
+}
