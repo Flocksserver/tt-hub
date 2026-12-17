@@ -158,7 +158,14 @@ html[lang="en"] .prompts q { quotes: "“" "”"; }
 .standards .tt-chip { min-height: 30px; padding: 4px 10px; font-size: var(--tt-text-xs); text-decoration: none; }
 .copy-row { display: flex; align-items: center; gap: var(--tt-s2); margin-top: auto; flex-wrap: wrap; }
 .copy-row code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 8px 10px; }
-.tile-feedback .tt-actions { margin-top: auto; }
+.links { list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: var(--tt-s2); }
+.links a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--tt-line); border-radius: var(--tt-radius-sm);
+  color: var(--tt-ink); text-decoration: none; transition: border-color .2s var(--tt-ease), transform .2s var(--tt-ease), background .2s var(--tt-ease); }
+.links a:hover { border-color: var(--accent, var(--tt-brand)); background: var(--tt-surface-2); transform: translateX(2px); }
+.links a::after { content: "→"; margin-left: auto; color: var(--tt-muted); }
+.links strong { display: block; font-weight: 600; font-size: var(--tt-text-sm); }
+.links small { display: block; color: var(--tt-muted); font-size: var(--tt-text-xs); }
+.links-icon { font-size: 20px; line-height: 1; }
 .coffee:hover { border-color: #e0b800; background: #fff6c2; color: #1a1f24; }
 
 /* ---- Story -------------------------------------------------------------- */
