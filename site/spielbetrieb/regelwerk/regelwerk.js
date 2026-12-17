@@ -7,6 +7,9 @@ const doc = document.getElementById("doc");
 const q = document.getElementById("q");
 const hits = document.getElementById("hits");
 
+// rows of the AB: the band marks them, the tooltip says what it means
+for (const row of doc.querySelectorAll(".row.ab")) row.title = "AB des TTVN – gilt nur in Niedersachsen";
+
 // ---- anchors -------------------------------------------------------------------------------
 /** "WO H 2.1.2", "AB A 19.1 a.c", "WO D 1.4 (2)" -> element id */
 export const anchorOf = (ref) => ref.trim().replace(/\s*\((\d+)\)$/, "--$1").replace(/\s+/g, "-");
