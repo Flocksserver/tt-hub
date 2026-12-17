@@ -89,7 +89,7 @@
             <li><span data-l="de">Spracheingabe, die lokal im Browser läuft</span><span data-l="en">Voice input that runs locally in the browser</span></li>
           </ul>
           <div class="actions">
-            <a class="btn primary" href="https://flocksserver.github.io/tt-exercises-vis/">
+            <a class="btn primary" data-app href="https://flocksserver.github.io/tt-exercises-vis/">
               <span data-l="de">Drill Designer öffnen</span><span data-l="en">Open Drill Designer</span>
             </a>
             <a class="btn ghost" href="https://github.com/Flocksserver/tt-exercises-vis">GitHub</a>
@@ -118,7 +118,7 @@
             <li><span data-l="de">Vorschau zeigt, wie fair die Auslosung ist</span><span data-l="en">Preview shows how fair the draw is</span></li>
           </ul>
           <div class="actions">
-            <a class="btn primary" href="https://ttc-match-generator.flocksserver.de">
+            <a class="btn primary" data-app href="https://ttc-match-generator.flocksserver.de/">
               <span data-l="de">Match Generator öffnen</span><span data-l="en">Open Match Generator</span>
             </a>
             <a class="btn ghost" href="https://github.com/Flocksserver/tournament_cards_client">GitHub</a>
@@ -172,19 +172,19 @@
           <span data-l="en">Common tasks</span>
         </h2>
         <div class="task-grid">
-          <a class="task" data-pillar="turnier" href="https://ttc-match-generator.flocksserver.de">
+          <a class="task" data-pillar="turnier" data-app href="https://ttc-match-generator.flocksserver.de/?type=doubles&amp;players=22&amp;rounds=6&amp;tables=6&amp;sheet=route_cards">
             <strong><span data-l="de">Vereinsmeisterschaft im Doppel mit 22 Leuten</span><span data-l="en">Club doubles championship with 22 players</span></strong>
             <span><span data-l="de">6 Runden, jede mit neuem Partner – ein Tisch spielt Einzel.</span><span data-l="en">6 rounds, a new partner each time – one table plays singles.</span></span>
             <em>Match Generator →</em>
           </a>
-          <a class="task" data-pillar="turnier" href="https://ttc-match-generator.flocksserver.de">
+          <a class="task" data-pillar="turnier" data-app href="https://ttc-match-generator.flocksserver.de/?type=doubles&amp;players=16&amp;rounds=5&amp;tables=4&amp;sheet=route_cards">
             <strong><span data-l="de">Schleifchenturnier vor Weihnachten</span><span data-l="en">Holiday fun tournament</span></strong>
-            <span><span data-l="de">Laufzettel mit Spielkarten drucken, Karten mischen, los geht's.</span><span data-l="en">Print route cards with playing cards, shuffle, go.</span></span>
+            <span><span data-l="de">16 Leute, 4 Tische: Laufzettel mit Spielkarten drucken, Karten mischen, los geht's.</span><span data-l="en">16 players, 4 tables: print route cards with playing cards, shuffle, go.</span></span>
             <em>Match Generator →</em>
           </a>
-          <a class="task" data-pillar="training" href="https://flocksserver.github.io/tt-exercises-vis/">
+          <a class="task" data-pillar="training" data-app href="https://flocksserver.github.io/tt-exercises-vis/?a=RHT+aus+RH+in+RH&amp;b=Block+in+RH&amp;a=VHT+aus+RH+in+RH&amp;b=Block+in+VH&amp;a=VHT+aus+VH+in+RH&amp;b=Block+in+RH" data-href-en="https://flocksserver.github.io/tt-exercises-vis/?a=BHT+from+BH+to+BH&amp;b=Block+to+BH&amp;a=FHT+from+BH+to+BH&amp;b=Block+to+FH&amp;a=FHT+from+FH+to+BH&amp;b=Block+to+BH">
             <strong><span data-l="de">Übung fürs Dienstagstraining aufmalen</span><span data-l="en">Sketch a drill for Tuesday practice</span></strong>
-            <span><span data-l="de">Kurzform tippen, als Bild in die Vereins-Gruppe schicken.</span><span data-l="en">Type the shorthand, share the image with your group.</span></span>
+            <span><span data-l="de">Zum Beispiel Falkenberg: Kurzform tippen, als Bild oder Link in die Vereins-Gruppe schicken.</span><span data-l="en">Falkenberg, for example: type the shorthand, share it as image or link with your group.</span></span>
             <em>Drill Designer →</em>
           </a>
           <a class="task" data-pillar="regeln" href="#regeln">
@@ -223,7 +223,17 @@
       de: "TT-Hub – Werkzeuge für Tischtennis-Vereine",
       en: "TT-Hub – Tools for table tennis clubs",
     };
-    const sync = () => { document.title = titles[window.TTShell?.getLang() ?? "de"]; };
+    // Links into the tools carry the language; the drill example also has an English notation.
+    const apps = [...document.querySelectorAll("a[data-app]")].map((a) => ({ a, de: a.href }));
+    const sync = () => {
+      const lang = window.TTShell?.getLang() ?? "de";
+      document.title = titles[lang];
+      for (const { a, de } of apps) {
+        const url = new URL(lang === "en" && a.dataset.hrefEn ? a.dataset.hrefEn : de);
+        url.searchParams.set("lang", lang);
+        a.href = url.href;
+      }
+    };
     window.addEventListener("tt-lang", sync);
     sync();
   </script>
