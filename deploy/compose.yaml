@@ -15,6 +15,7 @@ services:
       HOMEPAGE_ADDRESS: ${HOMEPAGE_ADDRESS:-flocksserver.de}
       HOMEPAGE_WWW: ${HOMEPAGE_WWW:-www.flocksserver.de}
       HOMEPAGE_TLS: ${HOMEPAGE_TLS:-auto}
+      MCP_HOST: ${DOMAIN:-tt.flocksserver.de}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../site:/srv/site:ro
