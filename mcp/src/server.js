@@ -5,12 +5,14 @@ import { z } from 'zod';
 import { checkDrill, drillExamples, drillNotation, renderDrill } from './engines/drill.js';
 import { LIMITS, TournamentError, plan, sheets } from './engines/tournament.js';
 import { drillDesignerUrl, matchGeneratorUrl } from './links.js';
+import { GLOSSARY_URL, SCOPE, SPIELBETRIEB_URL, lookupTerms, upcomingDeadlines } from './spielbetrieb.js';
 
 export const SERVER_INFO = { name: 'tt-hub', title: 'TT-Hub', version: '0.1.0' };
 
 const INSTRUCTIONS = `Table tennis tools for clubs (TT-Hub by flocksserver).
 - Social tournaments (club championships, fun tournaments): tournament_plan builds rounds where partners and opponents change every round and nobody meets anybody twice where possible; tournament_sheets prints route cards (one per player) or referee sheets as PDF. Both use the same engine as https://tt.flocksserver.de/turnier/.
 - Training drills: drill_render draws a drill written in the coaching shorthand of the Drill Designer (https://tt.flocksserver.de/training/) as an SVG table diagram, drill_check only validates it. Read tt-hub://drills/notation/en (or /de) for the grammar before writing drills.
+- League play rules (German WO/AB, Lower Saxony): rules_glossary explains terms of the Wettspielordnung and the Ausführungsbestimmungen of the TTVN, league_deadlines lists the deadlines of the season. The AB and all deadlines apply only in Lower Saxony (Niedersachsen); say so when you answer. Point to the original text in the WO/AB(C) app for anything binding.
 Everything is computed on request and nothing is stored.`;
 
 const language = z.enum(['de', 'en']).default('de').describe('Language of names, labels and messages');
@@ -209,6 +211,41 @@ export function createServer() {
     const text = result.valid ? 'The drill is valid.' : drillText({ ...result, warnings: [] }, p.language);
     return { content: [{ type: 'text', text }], structuredContent: result };
   });
+
+  server.registerTool('rules_glossary', {
+    title: 'Explain a term of the league rules',
+    description: `Looks up terms of German league play (WO of the DTTB, AB of the TTVN for Lower Saxony) such as Sperrvermerk, Ersatzspieler, Stammspieler or a paragraph like "WO H 4": short explanation in German, aliases, source paragraphs and related terms. ${SCOPE}`,
+    inputSchema: z.object({
+      query: z.string().trim().min(2).max(80).describe('Term, alias or paragraph, in German (e.g. "Sperrvermerk", "WO H 4")'),
+      origin: z.enum(['WO', 'AB']).optional().describe('Only WO terms (nationwide) or only AB terms (Lower Saxony)'),
+      limit: z.number().int().min(1).max(20).default(5).describe('Maximum number of terms'),
+    }),
+    annotations: readOnly,
+  }, async (p) => guarded(async () => {
+    const result = lookupTerms(p);
+    const lines = result.terms.length
+      ? result.terms.map((t) => `**${t.term}** (${t.kind}; ${t.origin}, ${t.scope})\n${t.explanation}\nParagraphs: ${t.paragraphs.join(', ') || '–'}\n${t.url}`)
+      : [`No term found for "${p.query}". Browse ${GLOSSARY_URL}`];
+    const text = `${lines.join('\n\n')}\n\n${SCOPE} As of ${result.stand}.`;
+    return { content: [{ type: 'text', text }], structuredContent: { scope: SCOPE, ...result } };
+  }));
+
+  server.registerTool('league_deadlines', {
+    title: 'List league deadlines (Lower Saxony)',
+    description: `Lists the deadlines of league play in Lower Saxony (WO of the DTTB and AB of the TTVN) that run or start in the given period, with the paragraph and the subscribable calendars. ${SCOPE}`,
+    inputSchema: z.object({
+      group: z.enum(['verein', 'verband', 'veranstalter', 'hinweis']).optional()
+        .describe('Addressee: verein = clubs, verband = associations, veranstalter = organisers, hinweis = notes; all when omitted'),
+      from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe('Start date (YYYY-MM-DD), default today'),
+      days: z.number().int().min(1).max(366).default(60).describe('Length of the period in days'),
+    }),
+    annotations: readOnly,
+  }, async (p) => guarded(async () => {
+    const result = upcomingDeadlines(p);
+    const lines = result.deadlines.map((d) => `${d.start === d.end ? d.start : `${d.start} – ${d.end}`} · ${d.addressee}: ${d.title} (${d.paragraph})`);
+    const text = `Deadlines in Lower Saxony from ${result.from} to ${result.until}:\n${lines.join('\n') || 'none'}\n\nAll deadlines and calendars: ${SPIELBETRIEB_URL}\n${SCOPE} As of ${result.stand}.`;
+    return { content: [{ type: 'text', text }], structuredContent: { scope: SCOPE, ...result } };
+  }));
 
   for (const lang of ['de', 'en']) {
     server.registerResource(`drill-notation-${lang}`, `tt-hub://drills/notation/${lang}`, {

@@ -28,7 +28,7 @@ test('negotiates a protocol version the server card lists', () => {
 
 test('lists the tools, resources and prompts', async () => {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ['drill_check', 'drill_render', 'tournament_plan', 'tournament_sheets']);
+  assert.deepEqual(tools, ['drill_check', 'drill_render', 'league_deadlines', 'rules_glossary', 'tournament_plan', 'tournament_sheets']);
   const resources = (await client.listResources()).resources.map((r) => r.uri).sort();
   assert.deepEqual(resources, [
     'tt-hub://drills/examples/de', 'tt-hub://drills/examples/en',
@@ -107,4 +107,23 @@ test('rejects foreign Host headers', async () => {
     http.get(`${base}/mcp/server-card`, { headers: { Host: 'evil.example' } }, (res) => { res.resume(); resolve(res.statusCode); }).on('error', reject);
   });
   assert.equal(status, 403);
+});
+
+test('rules_glossary explains a term and marks AB terms as Lower Saxony only', async () => {
+  const r = await client.callTool({ name: 'rules_glossary', arguments: { query: 'Sperrvermerk' } });
+  assert.ok(!r.isError, JSON.stringify(r.content));
+  assert.equal(r.structuredContent.terms[0].term, 'Sperrvermerk');
+  assert.match(r.structuredContent.terms[0].url, /\/spielbetrieb\/glossar\/#b-sperrvermerk$/);
+  assert.match(r.content[0].text, /Lower Saxony/);
+  const ab = await client.callTool({ name: 'rules_glossary', arguments: { query: 'a', origin: 'AB', limit: 3 } });
+  assert.ok(ab.isError || ab.structuredContent.terms.every((t) => t.origin === 'AB' && /Lower Saxony/.test(t.scope)));
+});
+
+test('league_deadlines lists the deadlines of a period', async () => {
+  const r = await client.callTool({ name: 'league_deadlines', arguments: { group: 'verein', from: '2026-12-01', days: 31 } });
+  assert.ok(!r.isError, JSON.stringify(r.content));
+  const d = r.structuredContent.deadlines;
+  assert.ok(d.length > 0 && d.every((x) => x.group === 'verein' && x.end >= '2026-12-01' && x.start <= '2027-01-01'));
+  assert.ok(d.some((x) => x.paragraph === 'WO H 2.1.2'), JSON.stringify(d.map((x) => x.paragraph)));
+  assert.ok(r.structuredContent.calendars.some((c) => c.url.endsWith('/ics/fristen-verein.ics')));
 });

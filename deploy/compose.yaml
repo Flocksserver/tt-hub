@@ -41,6 +41,10 @@ services:
       PUBLIC_URL: https://${DOMAIN:-tt.flocksserver.de}/mcp
       ALLOWED_HOSTS: ${DOMAIN:-tt.flocksserver.de}
       TOURNAMENT_WORKERS: ${TOURNAMENT_WORKERS:-2}
+      SPIELBETRIEB_DIR: /srv/spielbetrieb
+    volumes:
+      # glossary and deadlines of /spielbetrieb/, also served by the MCP tools
+      - ../site/spielbetrieb:/srv/spielbetrieb:ro
     expose:
       - "8080"
     read_only: true

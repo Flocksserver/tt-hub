@@ -1,0 +1,29 @@
+/* /spielbetrieb/glossar/: glossary of league play. Shares spielbetrieb.css with the deadlines page. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.controls { display: grid; gap: var(--tt-s3); margin-bottom: var(--tt-s2); }
+.search .tt-input { font-size: var(--tt-text-lg); }
+.kinds .tt-chip { min-height: 28px; font-size: var(--tt-text-sm); }
+
+.az { position: sticky; top: var(--tt-header-h, 60px); z-index: 2; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+  padding: 6px 0; background: var(--tt-bg); border-bottom: 1px solid var(--tt-line); }
+.az[hidden] { display: none; }
+.az a { flex: none; min-width: 28px; text-align: center; padding: 2px 4px; border-radius: var(--tt-radius-sm); text-decoration: none; font-weight: 600; font-size: var(--tt-text-sm); }
+.az a:hover { background: var(--accent-soft); }
+.letter h2 { font-size: var(--tt-h3); color: var(--accent); margin: var(--tt-s5) 0 0; padding-bottom: var(--tt-s2); border-bottom: 1px solid var(--tt-line);
+  scroll-margin-top: 120px; }
+
+.term { padding: var(--tt-s3) 0; border-bottom: 1px solid var(--tt-line); scroll-margin-top: 120px; }
+.term header { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.term h3 { font-size: var(--tt-text-lg); margin: 0; }
+.term .text { margin: 4px 0 0; max-width: 72ch; }
+.term .aliases { margin: 4px 0 0; font-size: var(--tt-text-sm); color: var(--tt-muted); }
+.kind { font-size: var(--tt-text-xs); color: var(--tt-muted); }
+.badge { font-size: var(--tt-text-xs); font-weight: 600; padding: 1px 8px; border-radius: var(--tt-radius-pill); background: var(--tt-surface-2); color: var(--tt-muted); }
+.badge--ab { background: var(--tt-warn-soft); color: var(--tt-ink); }
+.more { margin-top: 6px; font-size: var(--tt-text-sm); }
+.more summary { cursor: pointer; color: var(--accent); width: max-content; }
+.more .src { font-family: var(--tt-mono); font-size: var(--tt-text-xs); }
+.more .links { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { from { background: var(--accent-soft); } to { background: transparent; } }
+
