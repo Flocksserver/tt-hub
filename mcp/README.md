@@ -27,6 +27,8 @@ Resources:
 
 Prompts: `plan_club_tournament`, `design_drill`.
 
+Tournament and drill results link to the web app with the same setup (`appUrl` in the structured output of `tournament_plan`), so a plan made by an agent can be refined and printed there. Player names are not put into links.
+
 All tools are read-only. Limits:
 
 | Parameter | Limit |
