@@ -5,7 +5,8 @@ Landing page and shared shell for the flocksserver table tennis tools
 
 ## Layout
 
-- `site/index.html` – landing page, German and English in one file (`data-l="de|en"`)
+- `site/index.html` + `site/home.js` – start page (dashboard with tournament planner, drill composer,
+  command palette ⌘K), German and English in one file (`data-l="de|en"`)
 - `site/shell/tokens.css` – shared design tokens (colors, type, spacing, dark mode, pillar accents)
 - `site/shell/ui.css` – shared components (`tt-` prefix); live reference at `site/design.html`,
   rules in [docs/design-system.md](docs/design-system.md) (German)
