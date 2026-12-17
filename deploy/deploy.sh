@@ -11,7 +11,8 @@ DIR=tt-hub
 
 (cd "$ROOT/mcp" && npm run --silent engines)
 
-rsync -az --delete -e "ssh $*" \
+# --inplace keeps the inode of the bind-mounted Caddyfile, so Caddy sees the new version
+rsync -az --inplace --delete -e "ssh $*" \
   --exclude node_modules --exclude .cache --exclude .env --exclude .git \
   "$ROOT/deploy" "$ROOT/site" "$ROOT/mcp" "$TARGET:$DIR/"
 
@@ -19,5 +20,6 @@ ssh "$@" "$TARGET" "set -e
 cd $DIR/deploy
 [ -f .env ] || cp .env.example .env
 docker compose up -d --build --wait --wait-timeout 120
+docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
 docker image prune -f >/dev/null
 docker compose ps --format 'table {{.Service}}\t{{.Status}}'"
