@@ -45,11 +45,13 @@
 	redir /turnier /turnier/ 308
 	handle /training/shell/* {
 		uri strip_prefix /training
+		header Cache-Control "no-cache"
 		root * /srv/site
 		file_server
 	}
 	handle /turnier/shell/* {
 		uri strip_prefix /turnier
+		header Cache-Control "no-cache"
 		root * /srv/site
 		file_server
 	}
@@ -67,7 +69,10 @@
 		file_server
 	}
 
+	# Hub pages and the shell: revalidate (ETag, cheap 304) instead of heuristic caching, so a deploy
+	# shows at once; headers set above (discovery, calendars) are kept.
 	handle {
+		header ?Cache-Control "no-cache"
 		root * /srv/site
 		file_server
 	}
