@@ -6,7 +6,10 @@ Landing page and shared shell for the flocksserver table tennis tools
 ## Layout
 
 - `site/index.html` – landing page, German and English in one file (`data-l="de|en"`)
-- `site/shell/tokens.css` – shared design tokens (colors, radius, fonts, dark mode)
+- `site/shell/tokens.css` – shared design tokens (colors, type, spacing, dark mode, pillar accents)
+- `site/shell/ui.css` – shared components (`tt-` prefix); live reference at `site/design.html`,
+  rules in [docs/design-system.md](docs/design-system.md) (German)
+- `site/shell/fonts/` – self-hosted Roboto (Latin subset, Apache 2.0)
 - `site/shell/tt-shell.js` – `<tt-header>` / `<tt-footer>` web components with a
   language switch; embeddable in any tool with one `<script type="module">` tag
 - `site/assets/` – previews of the tools
