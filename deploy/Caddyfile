@@ -51,6 +51,18 @@
 	encode zstd gzip
 	import security
 	import homepage-tls-{$HOMEPAGE_TLS:auto}
+
+	# Agents told to "look at flocksserver.de" find TT-Hub's discovery files here too
+	@hubdiscovery path /.well-known/ai-catalog.json /.well-known/poppy.json /llms.txt
+	handle @hubdiscovery {
+		header Access-Control-Allow-Origin "*"
+		header Cache-Control "public, max-age=3600"
+		header /.well-known/ai-catalog.json Content-Type "application/ai-catalog+json"
+		header /llms.txt Content-Type "text/markdown; charset=utf-8"
+		root * /srv/site
+		file_server
+	}
+
 	root * /srv/homepage
 	file_server
 	handle_errors 404 {
