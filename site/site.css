@@ -95,8 +95,8 @@ kbd { font-family: var(--tt-mono); font-size: 11px; padding: 1px 5px; border: 1p
 .tile-regeln { grid-column: span 3; }
 .tile-promise { grid-column: span 3; justify-content: center; background: #15191d; border-color: #15191d; }
 @media (prefers-color-scheme: dark) { .tile-promise { border-color: var(--tt-line); } }
-.tile-agents { grid-column: span 3; }
-.tile-feedback { grid-column: span 3; }
+.tile-agents { grid-column: span 4; }
+.tile-feedback { grid-column: span 2; }
 
 /* Planner */
 .seg { display: inline-flex; align-self: flex-start; padding: 4px; margin: 0; border: 1px solid var(--tt-line);
@@ -152,7 +152,10 @@ kbd { font-family: var(--tt-mono); font-size: 11px; padding: 1px 5px; border: 1p
 .prompts q { flex: 1; font-size: var(--tt-text-sm); line-height: 1.45; quotes: "„" "“"; }
 html[lang="en"] .prompts q { quotes: "“" "”"; }
 .prompts .tt-btn { flex: none; }
-.tile-agents .small { font-size: var(--tt-text-xs); margin-bottom: var(--tt-s2); }
+.tile-agents .copy-row { margin-top: 0; margin-bottom: var(--tt-s3); }
+.standards { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--tt-text-xs); margin-bottom: var(--tt-s4); }
+.standards .tt-muted { margin-right: 4px; }
+.standards .tt-chip { min-height: 30px; padding: 4px 10px; font-size: var(--tt-text-xs); text-decoration: none; }
 .copy-row { display: flex; align-items: center; gap: var(--tt-s2); margin-top: auto; flex-wrap: wrap; }
 .copy-row code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 8px 10px; }
 .tile-feedback .tt-actions { margin-top: auto; }
