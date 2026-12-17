@@ -1,0 +1,24 @@
+# TT-Hub
+
+> Free table tennis tools by flocksserver (Marcel Kaufmann): draw training drills from a short text notation, generate fair social tournament schedules (doubles and singles, new partners and opponents every round) with printable route cards and referee sheets, and read the German competition rules (WO/AB) in an app. No account needed. Interfaces are German and English.
+
+The tools run in the browser. Everything is computed client-side; nothing is stored on a server.
+
+## Tools
+
+- [Drill Designer](https://flocksserver.github.io/tt-exercises-vis/): Turns a drill in coaching shorthand (e.g. `VHT aus VH in Mitte`, `FHT from FH to middle`) into table diagrams with ball-path arrows; exports PNG or SVG.
+- [Match Generator](https://ttc-match-generator.flocksserver.de/): Builds social tournaments (doubles or singles) where nobody meets anybody twice where possible; prints route cards with playing cards and referee sheets as PDF.
+- [WO/AB(C) app for iOS](https://apps.apple.com/de/app/wo-ab-c/id1517831094): The DTTB competition rules (WO) merged with the TTVN regulations (AB), searchable.
+- [WO/AB(C) app for Android](https://play.google.com/store/apps/details?id=ttvn.flocksserver.de.ttvn_jahrbuch_app): Same app for Android.
+
+## Docs
+
+- [Drill notation (English)](https://raw.githubusercontent.com/Flocksserver/tt-exercises-vis/main/README.md): Grammar of the drill shorthand: techniques, positions, depths, directions, alternatives, repetitions, multiball.
+- [Drill notation (German)](https://raw.githubusercontent.com/Flocksserver/tt-exercises-vis/main/README.de.md): Same in German.
+- [Match Generator](https://raw.githubusercontent.com/Flocksserver/tournament_cards_client/master/README.md): Options of the generator (players, rounds, tables, uneven player counts, sheets).
+- [social_tournament crate](https://docs.rs/social_tournament): The Rust library behind the Match Generator (social golfer style scheduling for groups of four).
+
+## Optional
+
+- [Source code on GitHub](https://github.com/Flocksserver): All tools are open source.
+- [Imprint](https://flocksserver.de/impressum.html)
