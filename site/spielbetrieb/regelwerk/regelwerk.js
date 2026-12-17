@@ -7,8 +7,50 @@ const doc = document.getElementById("doc");
 const q = document.getElementById("q");
 const hits = document.getElementById("hits");
 
-// rows of the AB: the band marks them, the tooltip says what it means
-for (const row of doc.querySelectorAll(".row.ab")) row.title = "AB des TTVN – gilt nur in Niedersachsen";
+// ---- blocks of the AB: the band marks them, an info button on the first row explains it ----------
+const pop = document.createElement("div");
+pop.id = "ab-pop";
+pop.className = "ab-pop";
+if ("popover" in HTMLElement.prototype) pop.popover = "auto";
+document.body.append(pop);
+let popFor = null;
+let popY = 0;
+
+function abText() {
+  pop.replaceChildren();
+  const strong = document.createElement("strong");
+  strong.textContent = t("Ausführungsbestimmungen (AB) des TTVN", "Ausführungsbestimmungen (AB) of the TTVN");
+  const p = document.createElement("span");
+  p.textContent = t("Gilt nur in Niedersachsen. Die Wettspielordnung (WO) darum herum gilt bundesweit; andere Landesverbände haben eigene AB.",
+    "Applies only in Lower Saxony. The surrounding Wettspielordnung (WO) applies nationwide; other regional associations have their own AB.");
+  pop.append(strong, p);
+}
+
+function showPop(btn) {
+  if (popFor === btn && pop.matches?.(":popover-open")) { pop.hidePopover(); return; }
+  abText();
+  popFor = btn;
+  popY = scrollY;
+  if (pop.showPopover) pop.showPopover(); else pop.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const w = pop.offsetWidth;
+  pop.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, r.right - w))}px`;
+  pop.style.top = `${r.bottom + 6}px`;
+}
+addEventListener("scroll", () => { if (pop.matches?.(":popover-open") && Math.abs(scrollY - popY) > 40) pop.hidePopover(); }, { passive: true });
+
+for (const row of doc.querySelectorAll(".row.ab")) {
+  if (row.previousElementSibling?.classList.contains("ab")) continue;
+  row.classList.add("ab-start");
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "ab-info";
+  b.textContent = "i";
+  b.setAttribute("aria-label", "AB des TTVN – gilt nur in Niedersachsen");
+  b.title = "AB des TTVN – gilt nur in Niedersachsen";
+  b.addEventListener("click", (e) => { e.stopPropagation(); showPop(b); });
+  row.append(b);
+}
 
 // ---- anchors -------------------------------------------------------------------------------
 /** "WO H 2.1.2", "AB A 19.1 a.c", "WO D 1.4 (2)" -> element id */
