@@ -1,0 +1,14 @@
+# TT-Hub MCP server with engines built beforehand (npm run engines), for small servers
+# without a Rust toolchain. The WASM and JS engines are platform independent.
+#   npm run engines && docker build -f Dockerfile.prebuilt -t tt-hub-mcp .
+FROM node:22-alpine
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=8080
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+COPY src src
+COPY engines engines
+USER node
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --start-interval=2s CMD wget -qO- http://127.0.0.1:8080/health || exit 1
+CMD ["node", "src/http.js"]

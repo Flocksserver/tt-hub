@@ -12,9 +12,14 @@ services:
       - "443:443/udp"
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-tt.flocksserver.de}
+      HOMEPAGE_ADDRESS: ${HOMEPAGE_ADDRESS:-flocksserver.de}
+      HOMEPAGE_WWW: ${HOMEPAGE_WWW:-www.flocksserver.de}
+      HOMEPAGE_TLS: ${HOMEPAGE_TLS:-auto}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../site:/srv/site:ro
+      - ${HOMEPAGE_DIR:-./homepage}:/srv/homepage:ro
+      - ${CERTS_DIR:-./certs}:/certs:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
@@ -23,7 +28,10 @@ services:
       - no-new-privileges:true
 
   mcp:
-    build: ../mcp
+    build:
+      context: ../mcp
+      # Dockerfile.prebuilt: engines built beforehand (deploy.sh), no Rust on the server
+      dockerfile: ${MCP_DOCKERFILE:-Dockerfile}
     restart: unless-stopped
     environment:
       PUBLIC_URL: https://${DOMAIN:-tt.flocksserver.de}/mcp
@@ -38,8 +46,8 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    mem_limit: 768m
-    cpus: 2
+    mem_limit: ${MCP_MEM_LIMIT:-768m}
+    cpus: ${MCP_CPUS:-2}
 
 volumes:
   caddy_data:
