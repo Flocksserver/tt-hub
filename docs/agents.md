@@ -86,7 +86,7 @@ Dafür müssen Match Generator und Drill Designer Parameter in der URL verstehen
    (Server Card gegen `schema.json` der MCP-Erweiterung, Katalog-Einträge gegen das ARD-Schema).
 2. **Neuer Server steht:** TT-Hub auf `flocksserver.de`, damit `llms.txt` live ist.
 3. **MCP-Server v0.1** in `mcp/`: **erledigt.** Turnier- und Drill-Tools, Ressourcen, Prompts,
-   20 Tests (Engines und End-to-End mit dem MCP-Client des SDK), Docker-Image.
+   20 Tests (Engines und End-to-End mit dem MCP-Client des SDK), Docker-Image, CI-Workflow (Tests plus Docker-Build mit Smoke-Test).
 4. **Live schalten:** `ai-catalog.json` und `poppy.json` nach `site/.well-known/`, Server Card unter `/mcp/server-card`.
    Optional Eintrag in der offiziellen MCP-Registry (`server.json`).
 5. **Danach:** Deep-Links in die Web-Apps, WebMCP beobachten, A2A nur mit eigenem Agenten,

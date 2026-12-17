@@ -1,0 +1,53 @@
+name: MCP server
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'mcp/**', 'agents/**', '.github/workflows/mcp.yml' ]
+  pull_request:
+    paths: [ 'mcp/**', 'agents/**', '.github/workflows/mcp.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack@0.13.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+
+      - name: Build engines
+        run: npm run engines
+      - run: npm ci
+      - run: npm test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build image
+        run: docker build -t tt-hub-mcp mcp
+      - name: Smoke test
+        run: |
+          docker run -d --name mcp -p 8080:8080 tt-hub-mcp
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8080/health && break; sleep 1; done
+          curl -fs http://localhost:8080/mcp/server-card
+          curl -fs http://localhost:8080/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' | grep -q '"serverInfo"'
+          docker logs mcp
