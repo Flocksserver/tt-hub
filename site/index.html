@@ -16,227 +16,243 @@
   <tt-header></tt-header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero: the product itself, a drill being played -->
     <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span data-l="de">Kostenlos · ohne Konto · im Browser</span>
+            <span data-l="en">Free · no account · in your browser</span>
+          </p>
+          <h1>
+            <span data-l="de">Alles für deinen <em>Tischtennis</em>-Verein.</span>
+            <span data-l="en">Everything for your <em>table tennis</em> club.</span>
+          </h1>
+          <p class="lead">
+            <span data-l="de">Übungen zeichnen, Turniere fair auslosen, Regeln nachschlagen – Werkzeuge für Trainer, Turnierleiter und Mannschaftsführer.</span>
+            <span data-l="en">Draw drills, run fair tournaments, look up the rules – tools for coaches, tournament directors and team captains.</span>
+          </p>
+          <div class="hero-actions">
+            <a class="tt-btn tt-btn--primary" href="#start" data-pillar="turnier">
+              <span data-l="de">Loslegen</span><span data-l="en">Get started</span>
+            </a>
+            <button class="tt-btn search-btn" type="button" data-open-palette>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span data-l="de">Was willst du tun?</span><span data-l="en">What do you want to do?</span>
+              <kbd>⌘K</kbd>
+            </button>
+          </div>
+        </div>
+
+        <figure class="hero-demo">
+          <div class="demo-input" aria-hidden="true">
+            <span class="who a">A</span><span class="typed" data-l="de">VHT aus VH in RH</span><span class="typed" data-l="en">FHT from FH to BH</span>
+            <span class="who b">B</span><span class="typed late" data-l="de">Block in Mitte</span><span class="typed late" data-l="en">Block to middle</span>
+          </div>
+          <svg class="demo-table" viewBox="0 0 300 470" role="img" aria-labelledby="demoTitle">
+            <title id="demoTitle">Tisch von oben: A spielt Vorhand-Topspin diagonal, B blockt in die Mitte</title>
+            <rect x="40" y="20" width="220" height="430" rx="4" fill="#0b7a3b"/>
+            <rect x="40" y="20" width="220" height="430" rx="4" fill="none" stroke="#fff" stroke-width="3"/>
+            <path d="M150 20v430" stroke="#fff" stroke-width="1.5"/>
+            <path d="M26 235h248" stroke="#d6dbe0" stroke-width="5" stroke-linecap="round"/>
+            <path class="shot shot-a" d="M222 438 L82 52" pathLength="1"/>
+            <path class="shot shot-b" d="M82 52 L150 385" pathLength="1"/>
+            <circle class="ball" r="7"/>
+            <text x="232" y="464" class="lbl a">A</text>
+            <text x="58" y="15" class="lbl b">B</text>
+          </svg>
+          <figcaption>
+            <span data-l="de">So sieht eine Übung im Drill Designer aus.</span>
+            <span data-l="en">This is what a drill looks like in the Drill Designer.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Dashboard: start every task right here -->
+    <section id="start" class="dash">
       <div class="wrap">
-        <p class="eyebrow">
-          <span data-l="de">Kostenlose Werkzeuge für Tischtennis-Vereine</span>
-          <span data-l="en">Free tools for table tennis clubs</span>
-        </p>
-        <h1>
-          <span data-l="de">Training planen. Turniere auslosen. Regeln nachschlagen.</span>
-          <span data-l="en">Plan training. Draw tournaments. Look up the rules.</span>
-        </h1>
-        <p class="lead">
-          <span data-l="de">Drei Werkzeuge für Trainer, Turnierleiter und Mannschaftsführer – sofort nutzbar, ohne Konto, ohne Installation.</span>
-          <span data-l="en">Three tools for coaches, tournament directors and team captains – ready to use, no account, no install.</span>
-        </p>
-
-        <div class="pillars">
-          <a class="pillar" data-pillar="training" href="#training">
-            <span class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 12h18" /><path class="ball" d="M7 16c2-5 7-8 11-9"/></svg>
-            </span>
-            <span class="pillar-text">
-              <strong><span data-l="de">Training</span><span data-l="en">Training</span></strong>
-              <small><span data-l="de">Übungen als Grafik zeichnen</span><span data-l="en">Turn drills into diagrams</span></small>
-            </span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="pillar" data-pillar="turnier" href="#turnier">
-            <span class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 5h5v4H4zM4 15h5v4H4zM15 10h5v4h-5z"/><path d="M9 7h3v10H9M12 12h3"/></svg>
-            </span>
-            <span class="pillar-text">
-              <strong><span data-l="de">Turnier</span><span data-l="en">Tournament</span></strong>
-              <small><span data-l="de">Faire Doppel- und Einzelrunden</span><span data-l="en">Fair doubles and singles rounds</span></small>
-            </span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="pillar" data-pillar="regeln" href="#regeln">
-            <span class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 15h8M8 18h5"/></svg>
-            </span>
-            <span class="pillar-text">
-              <strong><span data-l="de">Regeln</span><span data-l="en">Rules</span></strong>
-              <small><span data-l="de">WO/AB(C) als App</span><span data-l="en">WO/AB(C) as an app</span></small>
-            </span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
+        <div class="section-head">
+          <h2><span data-l="de">Was steht an?</span><span data-l="en">What's up next?</span></h2>
+          <p><span data-l="de">Direkt hier anfangen – das Werkzeug öffnet sich fertig eingestellt.</span><span data-l="en">Start right here – the tool opens set up and ready.</span></p>
         </div>
 
-        <ul class="trust">
-          <li><span data-l="de">Kostenlos</span><span data-l="en">Free</span></li>
-          <li><span data-l="de">Ohne Anmeldung</span><span data-l="en">No sign-up</span></li>
-          <li><span data-l="de">Läuft im Browser</span><span data-l="en">Runs in your browser</span></li>
-          <li><span data-l="de">Open Source</span><span data-l="en">Open source</span></li>
-        </ul>
+        <div class="bento">
+          <!-- Turnier: live planner -->
+          <article class="tile tile-turnier reveal" data-pillar="turnier" id="turnier">
+            <header class="tile-head">
+              <span class="tt-tag"><span data-l="de">Turnier</span><span data-l="en">Tournament</span></span>
+              <h3><span data-l="de">Turnier auslosen</span><span data-l="en">Draw a tournament</span></h3>
+              <p><span data-l="de">Jede Runde neue Partner und Gegner – möglichst niemand trifft jemanden zweimal.</span><span data-l="en">New partners and opponents every round – nobody meets anybody twice where possible.</span></p>
+            </header>
+            <form class="planner" id="planner">
+              <fieldset class="seg">
+                <legend class="sr-only"><span data-l="de">Spielform</span><span data-l="en">Format</span></legend>
+                <label><input type="radio" name="type" value="doubles" checked><span><span data-l="de">Doppel</span><span data-l="en">Doubles</span></span></label>
+                <label><input type="radio" name="type" value="singles"><span><span data-l="de">Einzel</span><span data-l="en">Singles</span></span></label>
+              </fieldset>
+              <div class="steppers">
+                <div class="stepper"><label class="tt-label" for="pPlayers"><span data-l="de">Leute</span><span data-l="en">Players</span></label>
+                  <span class="stepper-row"><button type="button" data-step="-1" aria-label="−1">−</button><input id="pPlayers" name="players" type="number" inputmode="numeric" min="2" max="200" value="22"><button type="button" data-step="1" aria-label="+1">+</button></span></div>
+                <div class="stepper"><label class="tt-label" for="pTables"><span data-l="de">Tische</span><span data-l="en">Tables</span></label>
+                  <span class="stepper-row"><button type="button" data-step="-1" aria-label="−1">−</button><input id="pTables" name="tables" type="number" inputmode="numeric" min="1" max="100" value="6"><button type="button" data-step="1" aria-label="+1">+</button></span></div>
+                <div class="stepper"><label class="tt-label" for="pRounds"><span data-l="de">Runden</span><span data-l="en">Rounds</span></label>
+                  <span class="stepper-row"><button type="button" data-step="-1" aria-label="−1">−</button><input id="pRounds" name="rounds" type="number" inputmode="numeric" min="1" max="50" value="6"><button type="button" data-step="1" aria-label="+1">+</button></span></div>
+              </div>
+              <div class="round-viz" id="roundViz" aria-hidden="true"></div>
+              <p class="readout" id="readout" aria-live="polite"></p>
+              <button class="tt-btn tt-btn--primary" type="submit">
+                <span data-l="de">Im Match Generator öffnen</span><span data-l="en">Open in Match Generator</span> →
+              </button>
+            </form>
+          </article>
+
+          <!-- Training: drill composer -->
+          <article class="tile tile-training reveal" data-pillar="training" id="training">
+            <header class="tile-head">
+              <span class="tt-tag">Training</span>
+              <h3><span data-l="de">Übung zeichnen</span><span data-l="en">Draw a drill</span></h3>
+              <p><span data-l="de">Kurzform tippen, Grafik bekommen – als Bild, Link oder Trainingskarte.</span><span data-l="en">Type the shorthand, get the diagram – as image, link or training card.</span></p>
+            </header>
+            <form class="composer" id="composer">
+              <label class="tt-field"><span class="tt-label"><span data-l="de">Schläge von Spieler A, mit Komma getrennt</span><span data-l="en">Player A's strokes, separated by commas</span></span>
+                <textarea class="tt-input" name="seq" rows="3" autocomplete="off" spellcheck="false" required></textarea></label>
+              <p class="tt-hint"><span data-l="de">Spieler B wird automatisch ergänzt (Topspin → Block …).</span><span data-l="en">Player B is filled in automatically (topspin → block …).</span></p>
+              <div class="chips" id="drillChips"></div>
+              <button class="tt-btn tt-btn--primary" type="submit">
+                <span data-l="de">Im Drill Designer zeichnen</span><span data-l="en">Draw in Drill Designer</span> →
+              </button>
+            </form>
+          </article>
+
+          <!-- Spielbetrieb -->
+          <article class="tile tile-regeln reveal" data-pillar="regeln" id="spielbetrieb">
+            <header class="tile-head">
+              <span class="tt-tag"><span data-l="de">Spielbetrieb</span><span data-l="en">League play</span></span>
+              <h3>WO/AB(C)</h3>
+              <p><span data-l="de">Wettspielordnung des DTTB mit den Ausführungsbestimmungen des TTVN – durchsuchbar in einer App.</span><span data-l="en">The DTTB competition rules with the TTVN regulations – searchable, in one app.</span></p>
+            </header>
+            <img class="tile-shot" src="assets/woab-app.jpg?v=2" width="700" height="482" loading="lazy" alt="WO/AB(C)-App: Präambel der Wettspielordnung">
+            <div class="tt-actions">
+              <a class="tt-btn tt-btn--primary" href="https://apps.apple.com/de/app/wo-ab-c/id1517831094">App Store</a>
+              <a class="tt-btn" href="https://play.google.com/store/apps/details?id=ttvn.flocksserver.de.ttvn_jahrbuch_app">Google Play</a>
+            </div>
+          </article>
+
+          <!-- Promise -->
+          <article class="tile tile-promise reveal">
+            <ul class="promise">
+              <li><strong>0 €</strong><span><span data-l="de">kostet alles</span><span data-l="en">for everything</span></span></li>
+              <li><strong>0</strong><span><span data-l="de">Konten nötig</span><span data-l="en">accounts needed</span></span></li>
+              <li><strong>0</strong><span><span data-l="de">Tracking-Cookies</span><span data-l="en">tracking cookies</span></span></li>
+              <li><strong>100 %</strong><span>Open Source</span></li>
+            </ul>
+          </article>
+
+          <!-- Agents -->
+          <article class="tile tile-agents reveal">
+            <span class="tt-tag"><span data-l="de">Für KI-Assistenten</span><span data-l="en">For AI assistants</span></span>
+            <h3><span data-l="de">Auch per Chat</span><span data-l="en">Also by chat</span></h3>
+            <p><span data-l="de">KI-Assistenten können Turniere planen und Übungen zeichnen – über den MCP-Server.</span><span data-l="en">AI assistants can plan tournaments and draw drills – via the MCP server.</span></p>
+            <div class="copy-row">
+              <code id="mcpUrl">https://tt.flocksserver.de/mcp</code>
+              <button class="tt-btn tt-btn--sm" type="button" data-copy="mcpUrl"><span data-l="de">Kopieren</span><span data-l="en">Copy</span></button>
+            </div>
+          </article>
+
+          <!-- Feedback -->
+          <article class="tile tile-feedback reveal">
+            <h3><span data-l="de">Gemacht für Vereine</span><span data-l="en">Made for clubs</span></h3>
+            <p><span data-l="de">In der Freizeit gebaut. Ideen, Fehler, Wünsche? Jedes Werkzeug wird mit Rückmeldungen besser.</span><span data-l="en">Built in spare time. Ideas, bugs, wishes? Every tool gets better with feedback.</span></p>
+            <div class="tt-actions">
+              <a class="tt-btn" href="mailto:flocksserver@gmail.com?subject=Feedback%20TT-Hub"><span data-l="de">Feedback geben</span><span data-l="en">Send feedback</span></a>
+              <a class="tt-btn coffee" href="https://www.buymeacoffee.com/flocksservK" rel="noopener">☕ Buy me a coffee</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Training -->
-    <section id="training" class="tool" data-pillar="training">
-      <div class="wrap tool-grid">
-        <div class="tool-copy">
-          <p class="tt-tag"><span data-l="de">Training</span><span data-l="en">Training</span></p>
-          <h2>Drill Designer</h2>
-          <p class="tool-lead">
-            <span data-l="de">Übung in Kurzform tippen – zum Beispiel <code>VHT aus VH in Mitte</code> – und sofort die Tisch-Grafik sehen.</span>
-            <span data-l="en">Type a drill in shorthand – e.g. <code>FHT from FH to middle</code> – and see the table diagram instantly.</span>
-          </p>
-          <ul class="features">
-            <li><span data-l="de">Ballwege beider Spieler als farbige Pfeile, ein Tisch pro Schritt</span><span data-l="en">Ball paths of both players as coloured arrows, one table per step</span></li>
-            <li><span data-l="de">Export als PNG oder SVG für den Trainingsplan</span><span data-l="en">Export as PNG or SVG for your training plan</span></li>
-            <li><span data-l="de">Spracheingabe, die lokal im Browser läuft</span><span data-l="en">Voice input that runs locally in the browser</span></li>
-          </ul>
-          <div class="actions">
-            <a class="tt-btn tt-btn--primary" data-app href="https://flocksserver.github.io/tt-exercises-vis/">
-              <span data-l="de">Drill Designer öffnen</span><span data-l="en">Open Drill Designer</span>
-            </a>
-            <a class="tt-btn" href="https://github.com/Flocksserver/tt-exercises-vis">GitHub</a>
-          </div>
+    <!-- Story: a tournament evening in three steps -->
+    <section class="story" data-pillar="turnier">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tt-tag"><span data-l="de">Turnier</span><span data-l="en">Tournament</span></span>
+          <h2><span data-l="de">Ein Turnierabend in drei Schritten</span><span data-l="en">A tournament night in three steps</span></h2>
         </div>
-        <figure class="tool-shot shot-svg">
-          <img src="assets/drill-preview.svg" width="700" height="386" loading="lazy"
-               alt="Drei Tische mit Vorhand- und Rückhand-Topspin-Pfeilen">
-        </figure>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-n">1</span>
+            <h3><span data-l="de">Auslosen</span><span data-l="en">Draw</span></h3>
+            <p><span data-l="de">Leute, Tische, Runden eingeben. Die Vorschau zeigt sofort, wie fair es wird – auch wenn die Zahlen nicht aufgehen.</span><span data-l="en">Enter players, tables, rounds. The preview shows right away how fair it gets – even when the numbers don't add up.</span></p>
+            <img src="assets/match-generator.jpg" width="900" height="587" loading="lazy" alt="Match Generator: Vorschau einer perfekten Auslosung">
+          </li>
+          <li class="step reveal">
+            <span class="step-n">2</span>
+            <h3><span data-l="de">Drucken</span><span data-l="en">Print</span></h3>
+            <p><span data-l="de">Laufzettel mit Spielkarten oder ein Schiedsrichterzettel pro Spiel – fertig als PDF.</span><span data-l="en">Route cards with playing cards or one referee sheet per match – ready as PDF.</span></p>
+            <img src="assets/referee-sheet.jpg" width="600" height="848" loading="lazy" alt="Schiedsrichterzettel als PDF">
+          </li>
+          <li class="step reveal">
+            <span class="step-n">3</span>
+            <h3><span data-l="de">Spielen</span><span data-l="en">Play</span></h3>
+            <p><span data-l="de">Karten mischen, verteilen, los. Jede Runde neue Partner und Gegner, Pausen fair verteilt.</span><span data-l="en">Shuffle the cards, hand them out, go. New partners and opponents every round, byes shared fairly.</span></p>
+            <div class="cards-fan" aria-hidden="true"><span>♠ 7</span><span class="red">♥ Q</span><span>♣ 3</span></div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Turnier -->
-    <section id="turnier" class="tool alt" data-pillar="turnier">
-      <div class="wrap tool-grid reverse">
-        <div class="tool-copy">
-          <p class="tt-tag"><span data-l="de">Turnier</span><span data-l="en">Tournament</span></p>
-          <h2>Match Generator</h2>
-          <p class="tool-lead">
-            <span data-l="de">Vereinsmeisterschaft, Weihnachtsturnier, Schleifchenturnier: Jede Runde neue Partner und Gegner, möglichst niemand trifft jemanden zweimal.</span>
-            <span data-l="en">Club championship, holiday or fun tournament: new partners and opponents every round, nobody meets anybody twice where possible.</span>
-          </p>
-          <ul class="features">
-            <li><span data-l="de">Einzel oder Doppel, auch bei Spielerzahlen, die nicht aufgehen</span><span data-l="en">Singles or doubles, even with odd player counts</span></li>
-            <li><span data-l="de">Laufzettel mit Spielkarten und Schiedsrichterzettel als PDF</span><span data-l="en">Route cards with playing cards and referee sheets as PDF</span></li>
-            <li><span data-l="de">Vorschau zeigt, wie fair die Auslosung ist</span><span data-l="en">Preview shows how fair the draw is</span></li>
-          </ul>
-          <div class="actions">
-            <a class="tt-btn tt-btn--primary" data-app href="https://ttc-match-generator.flocksserver.de/">
-              <span data-l="de">Match Generator öffnen</span><span data-l="en">Open Match Generator</span>
-            </a>
-            <a class="tt-btn" href="https://github.com/Flocksserver/tournament_cards_client">GitHub</a>
-          </div>
-        </div>
-        <figure class="tool-shot stack">
-          <img class="main" src="assets/match-generator.jpg" width="900" height="587" loading="lazy"
-               alt="Match Generator: Vorschau einer perfekten Auslosung">
-          <img class="sub" src="assets/referee-sheet.jpg" width="600" height="848" loading="lazy"
-               alt="Schiedsrichterzettel als PDF">
-        </figure>
-      </div>
-    </section>
-
-    <!-- Regeln -->
-    <section id="regeln" class="tool" data-pillar="regeln">
-      <div class="wrap tool-grid">
-        <div class="tool-copy">
-          <p class="tt-tag"><span data-l="de">Regeln</span><span data-l="en">Rules</span></p>
-          <h2>WO/AB(C)</h2>
-          <p class="tool-lead">
-            <span data-l="de">Wettspielordnung des DTTB mit den Ausführungsbestimmungen des TTVN in einer App – durchsuchbar und immer aktuell.</span>
-            <span data-l="en">The German competition rules (DTTB) with the TTVN regulations in one app – searchable and always up to date.</span>
-          </p>
-          <ul class="features">
-            <li><span data-l="de">WO und AB ineinander, AB grau hinterlegt</span><span data-l="en">WO and AB merged, AB highlighted</span></li>
-            <li><span data-l="de">Volltextsuche, Inhaltsverzeichnis, Schriftgröße</span><span data-l="en">Full-text search, table of contents, font size</span></li>
-            <li><span data-l="de">Dazu Videos und Termine des Verbands</span><span data-l="en">Plus videos and dates from the association</span></li>
-          </ul>
-          <div class="actions">
-            <a class="tt-btn tt-btn--primary" href="https://apps.apple.com/de/app/wo-ab-c/id1517831094">App Store</a>
-            <a class="tt-btn tt-btn--primary" href="https://play.google.com/store/apps/details?id=ttvn.flocksserver.de.ttvn_jahrbuch_app">Google Play</a>
-          </div>
-          <p class="note">
-            <span data-l="de">In Zusammenarbeit mit dem Tischtennis-Verband Niedersachsen (TTVN).</span>
-            <span data-l="en">In cooperation with the Lower Saxony table tennis association (TTVN).</span>
-          </p>
-        </div>
-        <figure class="tool-shot phone">
-          <img src="assets/woab-app.jpg?v=2" width="700" height="482" loading="lazy"
-               alt="WO/AB(C)-App: Präambel der Wettspielordnung">
-        </figure>
-      </div>
-    </section>
-
-    <!-- Typische Aufgaben -->
+    <!-- Common tasks: snap-scrolling cards -->
     <section class="tasks">
       <div class="wrap">
-        <h2>
-          <span data-l="de">Typische Aufgaben</span>
-          <span data-l="en">Common tasks</span>
-        </h2>
-        <div class="task-grid">
-          <a class="task" data-pillar="turnier" data-app href="https://ttc-match-generator.flocksserver.de/?type=doubles&amp;players=22&amp;rounds=6&amp;tables=6&amp;sheet=route_cards">
-            <strong><span data-l="de">Vereinsmeisterschaft im Doppel mit 22 Leuten</span><span data-l="en">Club doubles championship with 22 players</span></strong>
-            <span><span data-l="de">6 Runden, jede mit neuem Partner – ein Tisch spielt Einzel.</span><span data-l="en">6 rounds, a new partner each time – one table plays singles.</span></span>
-            <em>Match Generator →</em>
-          </a>
-          <a class="task" data-pillar="turnier" data-app href="https://ttc-match-generator.flocksserver.de/?type=doubles&amp;players=16&amp;rounds=5&amp;tables=4&amp;sheet=route_cards">
-            <strong><span data-l="de">Schleifchenturnier vor Weihnachten</span><span data-l="en">Holiday fun tournament</span></strong>
-            <span><span data-l="de">16 Leute, 4 Tische: Laufzettel mit Spielkarten drucken, Karten mischen, los geht's.</span><span data-l="en">16 players, 4 tables: print route cards with playing cards, shuffle, go.</span></span>
-            <em>Match Generator →</em>
-          </a>
-          <a class="task" data-pillar="training" data-app href="https://flocksserver.github.io/tt-exercises-vis/?a=RHT+aus+RH+in+RH&amp;b=Block+in+RH&amp;a=VHT+aus+RH+in+RH&amp;b=Block+in+VH&amp;a=VHT+aus+VH+in+RH&amp;b=Block+in+RH" data-href-en="https://flocksserver.github.io/tt-exercises-vis/?a=BHT+from+BH+to+BH&amp;b=Block+to+BH&amp;a=FHT+from+BH+to+BH&amp;b=Block+to+FH&amp;a=FHT+from+FH+to+BH&amp;b=Block+to+BH">
-            <strong><span data-l="de">Übung fürs Dienstagstraining aufmalen</span><span data-l="en">Sketch a drill for Tuesday practice</span></strong>
-            <span><span data-l="de">Zum Beispiel Falkenberg: Kurzform tippen, als Bild oder Link in die Vereins-Gruppe schicken.</span><span data-l="en">Falkenberg, for example: type the shorthand, share it as image or link with your group.</span></span>
-            <em>Drill Designer →</em>
-          </a>
-          <a class="task" data-pillar="regeln" href="#regeln">
-            <strong><span data-l="de">Darf der Ersatzspieler noch eingesetzt werden?</span><span data-l="en">Can the substitute still play?</span></strong>
-            <span><span data-l="de">In der WO/AB nachschlagen, direkt in der Halle.</span><span data-l="en">Look it up in the WO/AB, right in the hall.</span></span>
-            <em>WO/AB(C) →</em>
-          </a>
+        <div class="section-head">
+          <h2><span data-l="de">Typische Aufgaben</span><span data-l="en">Common tasks</span></h2>
+          <p><span data-l="de">Ein Klick, und das Werkzeug ist fertig eingestellt.</span><span data-l="en">One click and the tool is set up.</span></p>
         </div>
       </div>
-    </section>
-
-    <!-- Über -->
-    <section class="about">
-      <div class="wrap about-box">
-        <div>
-          <h2><span data-l="de">Gemacht für Vereine</span><span data-l="en">Made for clubs</span></h2>
-          <p>
-            <span data-l="de">Gebaut von Marcel Kaufmann (flocksserver) in der Freizeit. Ideen, Fehler, Wünsche? Schreib mir – jedes Werkzeug wird mit Rückmeldungen aus den Vereinen besser.</span>
-            <span data-l="en">Built in spare time by Marcel Kaufmann (flocksserver). Ideas, bugs, wishes? Get in touch – every tool gets better with feedback from clubs.</span>
-          </p>
-        </div>
-        <div class="actions">
-          <a class="tt-btn tt-btn--primary" href="mailto:flocksserver@gmail.com?subject=Feedback%20TT-Hub">
-            <span data-l="de">Feedback geben</span><span data-l="en">Send feedback</span>
-          </a>
-          <a class="tt-btn" href="https://github.com/Flocksserver">GitHub</a>
-        </div>
+      <div class="task-rail">
+        <a class="task" data-pillar="turnier" data-app href="https://ttc-match-generator.flocksserver.de/?type=doubles&amp;players=22&amp;rounds=6&amp;tables=6&amp;sheet=route_cards">
+          <strong><span data-l="de">Vereinsmeisterschaft im Doppel mit 22 Leuten</span><span data-l="en">Club doubles championship with 22 players</span></strong>
+          <span><span data-l="de">6 Runden, jede mit neuem Partner – ein Tisch spielt Einzel.</span><span data-l="en">6 rounds, a new partner each time – one table plays singles.</span></span>
+          <em>Match Generator →</em>
+        </a>
+        <a class="task" data-pillar="turnier" data-app href="https://ttc-match-generator.flocksserver.de/?type=doubles&amp;players=16&amp;rounds=5&amp;tables=4&amp;sheet=route_cards">
+          <strong><span data-l="de">Schleifchenturnier vor Weihnachten</span><span data-l="en">Holiday fun tournament</span></strong>
+          <span><span data-l="de">16 Leute, 4 Tische: Laufzettel mit Spielkarten drucken, Karten mischen, los geht's.</span><span data-l="en">16 players, 4 tables: print route cards with playing cards, shuffle, go.</span></span>
+          <em>Match Generator →</em>
+        </a>
+        <a class="task" data-pillar="training" data-app href="https://flocksserver.github.io/tt-exercises-vis/?a=RHT+aus+RH+in+RH&amp;b=Block+in+RH&amp;a=VHT+aus+RH+in+RH&amp;b=Block+in+VH&amp;a=VHT+aus+VH+in+RH&amp;b=Block+in+RH" data-href-en="https://flocksserver.github.io/tt-exercises-vis/?a=BHT+from+BH+to+BH&amp;b=Block+to+BH&amp;a=FHT+from+BH+to+BH&amp;b=Block+to+FH&amp;a=FHT+from+FH+to+BH&amp;b=Block+to+BH">
+          <strong><span data-l="de">Übung fürs Dienstagstraining aufmalen</span><span data-l="en">Sketch a drill for Tuesday practice</span></strong>
+          <span><span data-l="de">Zum Beispiel Falkenberg: Kurzform tippen, als Bild oder Link in die Vereins-Gruppe schicken.</span><span data-l="en">Falkenberg, for example: type the shorthand, share it as image or link with your group.</span></span>
+          <em>Drill Designer →</em>
+        </a>
+        <a class="task" data-pillar="training" data-app href="https://flocksserver.github.io/tt-exercises-vis/?a=VHT+aus+VH+diagonal&amp;b=Block+in+Mitte&amp;a=VHT+aus+Mitte+in+RH&amp;b=Block+in+RH&amp;a=RHT+aus+RH+in+VH&amp;b=frei" data-href-en="https://flocksserver.github.io/tt-exercises-vis/?a=FHT+from+FH+diagonal&amp;b=Block+to+middle&amp;a=FHT+from+middle+to+BH&amp;b=Block+to+BH&amp;a=BHT+from+BH+to+FH&amp;b=free">
+          <strong><span data-l="de">Topspin-Serie mit freiem Spiel</span><span data-l="en">Topspin series into free play</span></strong>
+          <span><span data-l="de">Drei Ballwechsel vorgegeben, danach frei. Als Trainingskarte auf A4 drucken.</span><span data-l="en">Three set shots, then free play. Print it as an A4 training card.</span></span>
+          <em>Drill Designer →</em>
+        </a>
+        <a class="task" data-pillar="regeln" href="#spielbetrieb">
+          <strong><span data-l="de">Darf der Ersatzspieler noch eingesetzt werden?</span><span data-l="en">Can the substitute still play?</span></strong>
+          <span><span data-l="de">In der WO/AB nachschlagen, direkt in der Halle.</span><span data-l="en">Look it up in the WO/AB, right in the hall.</span></span>
+          <em>WO/AB(C) →</em>
+        </a>
       </div>
     </section>
   </main>
 
   <tt-footer></tt-footer>
 
-  <script type="module">
-    const titles = {
-      de: "TT-Hub – Werkzeuge für Tischtennis-Vereine",
-      en: "TT-Hub – Tools for table tennis clubs",
-    };
-    // Links into the tools carry the language; the drill example also has an English notation.
-    const apps = [...document.querySelectorAll("a[data-app]")].map((a) => ({ a, de: a.href }));
-    const sync = () => {
-      const lang = window.TTShell?.getLang() ?? "de";
-      document.title = titles[lang];
-      for (const { a, de } of apps) {
-        const url = new URL(lang === "en" && a.dataset.hrefEn ? a.dataset.hrefEn : de);
-        url.searchParams.set("lang", lang);
-        a.href = url.href;
-      }
-    };
-    window.addEventListener("tt-lang", sync);
-    sync();
-  </script>
+  <!-- Command palette: ⌘K / Ctrl+K / "/" -->
+  <dialog class="palette" id="palette">
+    <form method="dialog" class="palette-box">
+      <label class="sr-only" for="paletteInput"><span data-l="de">Suche</span><span data-l="en">Search</span></label>
+      <input id="paletteInput" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="paletteList">
+      <ul id="paletteList" role="listbox"></ul>
+      <p class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> <span data-l="de">wählen</span><span data-l="en">select</span> · <kbd>↵</kbd> <span data-l="de">öffnen</span><span data-l="en">open</span> · <kbd>Esc</kbd></p>
+    </form>
+  </dialog>
+
+  <script type="module" src="home.js"></script>
 </body>
 </html>
