@@ -1,0 +1,55 @@
+/* /spielbetrieb/: deadlines of league play in Lower Saxony. Uses shell/tokens.css + shell/ui.css. */
+.region { display: block; margin-top: var(--tt-s4); max-width: 720px; }
+.region strong { margin-right: 4px; }
+h2 { font-size: var(--tt-h2); margin: 0 0 var(--tt-s3); }
+.small { font-size: var(--tt-text-sm); }
+
+/* Coming up */
+.next { margin-bottom: var(--tt-s6); }
+.next-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--tt-s3); }
+.next-list .deadline { flex-direction: column; background: var(--tt-surface); border: 1px solid var(--tt-line);
+  border-top: 3px solid var(--accent); border-radius: var(--tt-radius); padding: var(--tt-s4); gap: var(--tt-s2); }
+.next-list .d-date strong { font-size: 20px; white-space: nowrap; }
+@media (max-width: 760px) { .next-list { grid-template-columns: 1fr; } }
+
+/* Calendars */
+.calendars { list-style: none; margin: var(--tt-s3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--tt-s3); }
+.calendar { display: flex; flex-direction: column; gap: var(--tt-s2); padding: var(--tt-s3) var(--tt-s4); border: 1px solid var(--tt-line); border-radius: var(--tt-radius-sm); }
+.calendar > div:first-child { display: flex; justify-content: space-between; gap: var(--tt-s2); align-items: baseline; }
+.calendar .tt-muted { font-size: var(--tt-text-sm); }
+.calendar .tt-actions { margin: 0; gap: 6px; }
+
+/* All deadlines */
+.list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tt-s3); margin-top: var(--tt-s7); }
+.list-head h2 { margin: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.month h3 { font-size: var(--tt-text-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--tt-muted); margin: var(--tt-s5) 0 var(--tt-s2); }
+.month-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tt-line); }
+.month-list .deadline { border-bottom: 1px solid var(--tt-line); padding: var(--tt-s3) 0; }
+
+.deadline { display: flex; gap: var(--tt-s4); align-items: flex-start; }
+.is-past { opacity: .55; }
+.d-date { flex: none; width: 150px; display: flex; flex-direction: column; }
+.d-date strong { font-weight: 600; }
+.d-date span { font-size: var(--tt-text-xs); color: var(--tt-muted); }
+.d-body { flex: 1; min-width: 0; }
+.d-body summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.d-body summary::-webkit-details-marker { display: none; }
+.d-body summary::after { content: "＋"; margin-left: auto; color: var(--tt-muted); font-size: 14px; }
+.d-body[open] summary::after { content: "－"; }
+.d-title { flex: 1 1 260px; }
+.d-role { font-size: var(--tt-text-xs); font-weight: 600; padding: 2px 8px; border-radius: var(--tt-radius-pill); background: var(--tt-surface-2); color: var(--tt-muted); }
+.g-verein .d-role { background: var(--accent-soft); color: var(--accent); }
+.d-src { font-size: var(--tt-text-xs); color: var(--tt-muted); font-family: var(--tt-mono); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px var(--tt-s3); margin: var(--tt-s2) 0 0; font-size: var(--tt-text-sm); }
+.facts dt { color: var(--tt-muted); }
+.facts dd { margin: 0; }
+@media (max-width: 560px) {
+  .deadline { flex-direction: column; gap: 4px; }
+  .d-date { width: auto; flex-direction: row; gap: 8px; align-items: baseline; }
+  .facts { grid-template-columns: 1fr; }
+  .facts dd { margin-bottom: 4px; }
+}
+
+.source { display: block; margin-top: var(--tt-s7); }
+.source p { margin: 0 0 4px; }

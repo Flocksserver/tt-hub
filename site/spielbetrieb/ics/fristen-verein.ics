@@ -1,0 +1,604 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TT-Hub//Fristen TTVN Niedersachsen//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TTVN-Fristen Niedersachsen – Verein
+X-WR-TIMEZONE:Europe/Berlin
+BEGIN:VEVENT
+UID:401ede393f0b5102@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+RDATE;VALUE=DATE:20280414,20290330
+SUMMARY:Verein: dürfen am Karfreitag im TTVN-Bereich keine Punktspiele aus
+ tragen
+DESCRIPTION:dürfen am Karfreitag im TTVN-Bereich keine Punktspiele austrag
+ en\nFrist laut Text: Karfreitag\nFolge bei Verstoß: Spielverlust – Mann
+ schaftskampf wird für beide Mannschaften als verloren gewertet\nZuständi
+ g: Spielleitende Stelle\nFundstelle: AB G 5.2 b\nAutomatisch aus WO/AB ext
+ rahiert (Stand 2026-11-18) – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: dürfen am Karfreitag im TTVN-Bereich keine Punktspiele
+  austragen
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:024833d28f397fc1@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270701
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Wechselantrag mit schriftlichem Einverständnis von Spieler
+ \, abgebendem und aufnehmendem Verein zurücknehmen (Wechsel zum 1. Juli)
+DESCRIPTION:Wechselantrag mit schriftlichem Einverständnis von Spieler\, a
+ bgebendem und aufnehmendem Verein zurücknehmen\nFrist laut Text: 1. bis 3
+ 0. Juni (Wechsel zum 1. Juli) bzw. 1. bis 31. Dezember (Wechsel zum 1. Jan
+ uar)\nWenn: Einverständnis aller Beteiligten liegt in Textform vor\nFunds
+ telle: WO B 4.2\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18) – v
+ erbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Wechselantrag mit schriftlichem Einverständnis von Spi
+ eler\, abgebendem und aufnehmendem Verein zurücknehmen (Wechsel zum 1. Ju
+ li)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b49946a946178052@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270611
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: meldet die Spielbereitschaft jeder Mannschaft für den Punk
+ tspielbetrieb des TTVN oder seiner Gliederungen
+DESCRIPTION:meldet die Spielbereitschaft jeder Mannschaft für den Punktspi
+ elbetrieb des TTVN oder seiner Gliederungen\nFrist laut Text: in der Zeit 
+ vom 1. bis zum 10. Juni vor der Spielzeit\nWenn: Mannschaft soll am Punkts
+ pielbetrieb der Spielzeit teilnehmen\nAußer: WO F 3.4.9 c\nFolge bei Vers
+ toß: Ordnungsgeld – Ordnungsgeld gemäß Gebührenordnung (AB F 2.6.2 b
+ )\nFundstelle: AB F 2.6.2 a\nAutomatisch aus WO/AB extrahiert (Stand 2026-
+ 11-18) – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: meldet die Spielbereitschaft jeder Mannschaft für den 
+ Punktspielbetrieb des TTVN oder seiner Gliederungen
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:96ac5e198cb4596d@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: muss Verfügungsplatz schriftlich beim Ressort Jugendsport 
+ auf TTVN-Meldeformular mit beigefügter Mannschaftsmeldung beantragen – 
+ bis 12:00 Uhr
+DESCRIPTION:muss Verfügungsplatz schriftlich beim Ressort Jugendsport auf 
+ TTVN-Meldeformular mit beigefügter Mannschaftsmeldung beantragen\nFrist l
+ aut Text: bis spätestens zum 1. Juni (12:00 Uhr)\nWenn: Verein bewirbt si
+ ch um einen Verfügungsplatz\nZuständig: Ressort Jugendsport\nFundstelle:
+  AB F 3.4.9 c\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18) – ver
+ bindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: muss Verfügungsplatz schriftlich beim Ressort Jugendsp
+ ort auf TTVN-Meldeformular mit beigefügter Mannschaftsmeldung beantragen 
+ – bis 12:00 Uhr
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7754c0214358f184@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: muss die Teilnahme seiner qualifizierten Mannschaft an der 
+ Niedersachsenliga schriftlich beim Ressort Jugendsport melden – bis 12:0
+ 0 Uhr
+DESCRIPTION:muss die Teilnahme seiner qualifizierten Mannschaft an der Nied
+ ersachsenliga schriftlich beim Ressort Jugendsport melden\nFrist laut Text
+ : bis zum 1. Juni (12:00 Uhr)\nWenn: Mannschaft ist für die Niedersachsen
+ liga qualifiziert\nZuständig: Ressort Jugendsport\nFundstelle: AB F 3.4.9
+  a\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18) – verbindlich is
+ t allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: muss die Teilnahme seiner qualifizierten Mannschaft an 
+ der Niedersachsenliga schriftlich beim Ressort Jugendsport melden – bis 
+ 12:00 Uhr
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f05ce7c3b8c2ed0c@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Pokalmannschaften der folgenden Spielzeit jährlich im Rahm
+ en der Vereinsmeldung in der Online-Plattform des Verbandes melden. (Ende 
+ der Vereinsmeldung)
+DESCRIPTION:Pokalmannschaften der folgenden Spielzeit jährlich im Rahmen d
+ er Vereinsmeldung in der Online-Plattform des Verbandes melden.\nFrist lau
+ t Text: Endtermin für die Vereinsmeldung (jährlich)\nWenn: Verein will a
+ m Pokalspielbetrieb teilnehmen\nZuständig: Verband\nFundstelle: WO K 3\nA
+ utomatisch aus WO/AB extrahiert (Stand 2026-11-18) – verbindlich ist all
+ ein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Pokalmannschaften der folgenden Spielzeit jährlich im 
+ Rahmen der Vereinsmeldung in der Online-Plattform des Verbandes melden. (E
+ nde der Vereinsmeldung)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0954f617abed9aff@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: darf bei Spielklassenverzicht die Mannschaft in einer tiefe
+ ren Spielklasse melden oder vom Spielbetrieb abmelden (Ende der Vereinsmel
+ dung)
+DESCRIPTION:darf bei Spielklassenverzicht die Mannschaft in einer tieferen 
+ Spielklasse melden oder vom Spielbetrieb abmelden\nFrist laut Text: im Rah
+ men der Vereinsmeldung\nWenn: Verzicht im Rahmen der Vereinsmeldung auf da
+ s sportlich erreichte Startrecht\nAußer: Einschränkung durch Verbände b
+ zw. Gliederungen möglich\nFundstelle: WO F 3.4.7\nAutomatisch aus WO/AB e
+ xtrahiert (Stand 2026-11-18) – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: darf bei Spielklassenverzicht die Mannschaft in einer t
+ ieferen Spielklasse melden oder vom Spielbetrieb abmelden (Ende der Verein
+ smeldung)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:061eb5d18d33b037@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: meldet jährlich in der Online-Plattform die Mannschaften f
+ ür den Punktspielbetrieb der folgenden Spielzeit
+DESCRIPTION:meldet jährlich in der Online-Plattform die Mannschaften für 
+ den Punktspielbetrieb der folgenden Spielzeit\nFrist laut Text: jährlich\
+ , Ende der Vereinsmeldung 10. Juni (WO F 2.6.2)\nFundstelle: WO F 2.6.1\nA
+ utomatisch aus WO/AB extrahiert (Stand 2026-11-18) – verbindlich ist all
+ ein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: meldet jährlich in der Online-Plattform die Mannschaft
+ en für den Punktspielbetrieb der folgenden Spielzeit
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d45403c1f3a87af2@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: muss der TTVN-Geschäftsstelle mitteilen\, in welcher Spiel
+ klasse er das Umstellungs-Sonderstartrecht in Anspruch nimmt (Ende der Ver
+ einsmeldung)
+DESCRIPTION:muss der TTVN-Geschäftsstelle mitteilen\, in welcher Spielklas
+ se er das Umstellungs-Sonderstartrecht in Anspruch nimmt\nFrist laut Text:
+  bis zum Termin für die Vereinsmeldung\nZuständig: Geschäftsstelle des 
+ TTVN\nFundstelle: AB F 3.4.5 b\nAutomatisch aus WO/AB extrahiert (Stand 20
+ 26-11-18) – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: muss der TTVN-Geschäftsstelle mitteilen\, in welcher S
+ pielklasse er das Umstellungs-Sonderstartrecht in Anspruch nimmt (Ende der
+  Vereinsmeldung)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:012a97a7f55f12a1@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: muss der TTVN-Geschäftsstelle mitteilen\, in welcher Spiel
+ klasse er sein Sonderstartrecht in Anspruch nimmt (Ende der Vereinsmeldung
+ )
+DESCRIPTION:muss der TTVN-Geschäftsstelle mitteilen\, in welcher Spielklas
+ se er sein Sonderstartrecht in Anspruch nimmt\nFrist laut Text: bis zum Te
+ rmin für die Vereinsmeldung\nWenn: Verein hat ein Sonderstartrecht erworb
+ en\nZuständig: Geschäftsstelle des TTVN\nFundstelle: AB F 3.4.5 a\nAutom
+ atisch aus WO/AB extrahiert (Stand 2026-11-18) – verbindlich ist allein 
+ der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: muss der TTVN-Geschäftsstelle mitteilen\, in welcher S
+ pielklasse er sein Sonderstartrecht in Anspruch nimmt (Ende der Vereinsmel
+ dung)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c8035c0074f3b0c6@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: reicht bei Übertragung die Erklärung der Hauptvorstände\
+ , bei Fusion Auflösungs-\, Gründungsprotokolle und Sportbund-Ab-/Anmeldu
+ ng bei der Geschäftsstelle ein
+DESCRIPTION:reicht bei Übertragung die Erklärung der Hauptvorstände\, be
+ i Fusion Auflösungs-\, Gründungsprotokolle und Sportbund-Ab-/Anmeldung b
+ ei der Geschäftsstelle ein\nFrist laut Text: Letzter Termin hierfür ist 
+ jeweils der 10. Juni (Poststempel)\nWenn: beabsichtigte Übertragung von S
+ pielklassenrechten oder Fusion\nFolge bei Verstoß: Sonstiges – keine An
+ erkennung der Übertragung bzw. Fusion\nZuständig: Geschäftsstelle des T
+ TVN\nFundstelle: AB F 2.2.2 a.e\nAutomatisch aus WO/AB extrahiert (Stand 2
+ 026-11-18) – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: reicht bei Übertragung die Erklärung der Hauptvorstä
+ nde\, bei Fusion Auflösungs-\, Gründungsprotokolle und Sportbund-Ab-/Anm
+ eldung bei der Geschäftsstelle ein
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d432e32840c3be02@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270702
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Mannschaftsmeldung im festgelegten Zeitfenster abgeben: Vor
+ runde 20. Juni bis 1. Juli\, Rückrunde 16. bis 22. Dezember. (Vorrunde)
+DESCRIPTION:Mannschaftsmeldung im festgelegten Zeitfenster abgeben: Vorrund
+ e 20. Juni bis 1. Juli\, Rückrunde 16. bis 22. Dezember.\nFrist laut Text
+ : Vorrunde 20.06.–01.07.\; Rückrunde 16.12.–22.12.\nAußer: DTTB und 
+ Verbände dürfen frühere Vorrundentermine festlegen\nFolge bei Verstoß:
+  Ordnungsgeld – Ordnungsgeld (GO 1.2) bzw. Meldung durch die zuständige
+  Stelle\nZuständig: Zuständige Stelle\nFundstelle: WO H 2.1.2\nAutomatis
+ ch aus WO/AB extrahiert (Stand 2026-11-18) – verbindlich ist allein der 
+ Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Mannschaftsmeldung im festgelegten Zeitfenster abgeben:
+  Vorrunde 20. Juni bis 1. Juli\, Rückrunde 16. bis 22. Dezember. (Vorrund
+ e)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:001edb7a14ecb16b@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Darf die Sollstärke einer zurückgezogenen oder gestrichen
+ en Mannschaft bis zum Spielzeitende unterschreiten. (Ende der Spielzeit)
+DESCRIPTION:Darf die Sollstärke einer zurückgezogenen oder gestrichenen M
+ annschaft bis zum Spielzeitende unterschreiten.\nFrist laut Text: bis zum 
+ Ende der Spielzeit\nWenn: Mannschaft wurde zurückgezogen oder gestrichen\
+ nFundstelle: WO H 4.4\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18)
+  – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Darf die Sollstärke einer zurückgezogenen oder gestri
+ chenen Mannschaft bis zum Spielzeitende unterschreiten. (Ende der Spielzei
+ t)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e288ea931610e079@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Gesperrte Spieler nur melden\, wenn die Sperre vor Ende der
+  betreffenden Halbserie endet.
+DESCRIPTION:Gesperrte Spieler nur melden\, wenn die Sperre vor Ende der bet
+ reffenden Halbserie endet.\nFrist laut Text: Ende der Halbserie (30. Juni 
+ bzw. 31. Dezember)\nWenn: Spieler ist gesperrt\nZuständig: Zuständige St
+ elle\nFundstelle: WO H 2.1.5\nAutomatisch aus WO/AB extrahiert (Stand 2026
+ -11-18) – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Gesperrte Spieler nur melden\, wenn die Sperre vor Ende
+  der betreffenden Halbserie endet.
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7db9ba155b9dedcb@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Übrige Mannschaften des Vereins bis zum Ende der Spielzeit
+  nicht neu nummerieren. (Ende der Spielzeit)
+DESCRIPTION:Übrige Mannschaften des Vereins bis zum Ende der Spielzeit nic
+ ht neu nummerieren.\nFrist laut Text: bis zum Ende der Spielzeit\nWenn: ei
+ ne Mannschaft des Vereins wurde zurückgezogen oder gestrichen\nFundstelle
+ : WO G 7.3.2\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18) – verb
+ indlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Übrige Mannschaften des Vereins bis zum Ende der Spiel
+ zeit nicht neu nummerieren. (Ende der Spielzeit)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c1afb056d04a074f@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Stellt den SBEM-Antrag über click-TT. (Vorrunde)
+DESCRIPTION:Stellt den SBEM-Antrag über click-TT.\nFrist laut Text: bis zu
+ m 1. Juli (Rückrunde: 22. Dezember)\nFolge bei Verstoß: Ordnungsgeld –
+  Ordnungsgeld bei Überschreiten der Antragstermine (AB B 1.4.1 c)\nZustä
+ ndig: Geschäftsstelle des TTVN\nFundstelle: AB B 1.4.1 b\nAutomatisch aus
+  WO/AB extrahiert (Stand 2026-11-18) – verbindlich ist allein der Origin
+ altext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Stellt den SBEM-Antrag über click-TT. (Vorrunde)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e168bdb5b077fe9d@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Zahlt bei Überschreiten der SBEM-Antragstermine ein Ordnun
+ gsgeld.
+DESCRIPTION:Zahlt bei Überschreiten der SBEM-Antragstermine ein Ordnungsge
+ ld.\nFrist laut Text: 1. Juli bzw. 22. Dezember\nWenn: Antrag nach dem 1. 
+ Juli bzw. 22. Dezember\nFolge bei Verstoß: Ordnungsgeld – Ordnungsgeld 
+ gemäß Gebührenordnung\nZuständig: Geschäftsstelle des TTVN\nFundstell
+ e: AB B 1.4.1 c\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18) – v
+ erbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Zahlt bei Überschreiten der SBEM-Antragstermine ein Or
+ dnungsgeld.
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:85844a27c47dde65@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: darf Schiedsrichter nur bis 1. Juli bei der TTVN-Geschäfts
+ stelle nachmelden
+DESCRIPTION:darf Schiedsrichter nur bis 1. Juli bei der TTVN-Geschäftsstel
+ le nachmelden\nFrist laut Text: ausschließlich bis zum 1. Juli\nWenn: Nac
+ hmeldung nach der Vereinsmeldung\nFolge bei Verstoß: Ordnungsgeld – Ord
+ nungsgeld gemäß Gebührenordnung für das Fristversäumnis\nZuständig: 
+ Geschäftsstelle des TTVN\nFundstelle: AB F 2.5 b\nAutomatisch aus WO/AB e
+ xtrahiert (Stand 2026-11-18) – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: darf Schiedsrichter nur bis 1. Juli bei der TTVN-Gesch
+ äftsstelle nachmelden
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:99e3fced22c87051@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: muss bei beschlossener Terminmeldung Wunschheimspieltage\, 
+ -termine und -anfangszeiten in der Online-Plattform eintragen (Endtermin M
+ annschaftsmeldung Vorrunde)
+DESCRIPTION:muss bei beschlossener Terminmeldung Wunschheimspieltage\, -ter
+ mine und -anfangszeiten in der Online-Plattform eintragen\nFrist laut Text
+ : bis zum Endtermin der Mannschaftsmeldung der Vorrunde\nWenn: DTTB\, Verb
+ and bzw. Gliederung hat die Nutzung der Terminmeldung beschlossen\nAußer:
+  Verbände können früheren Endtermin festlegen\nFundstelle: WO G 5.3\nAu
+ tomatisch aus WO/AB extrahiert (Stand 2026-11-18) – verbindlich ist alle
+ in der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: muss bei beschlossener Terminmeldung Wunschheimspieltag
+ e\, -termine und -anfangszeiten in der Online-Plattform eintragen (Endterm
+ in Mannschaftsmeldung Vorrunde)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:86b54a745bd6b2ad@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20270101
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Wechselantrag mit schriftlichem Einverständnis von Spieler
+ \, abgebendem und aufnehmendem Verein zurücknehmen (Wechsel zum 1. Januar
+ )
+DESCRIPTION:Wechselantrag mit schriftlichem Einverständnis von Spieler\, a
+ bgebendem und aufnehmendem Verein zurücknehmen\nFrist laut Text: 1. bis 3
+ 0. Juni (Wechsel zum 1. Juli) bzw. 1. bis 31. Dezember (Wechsel zum 1. Jan
+ uar)\nWenn: Einverständnis aller Beteiligten liegt in Textform vor\nFunds
+ telle: WO B 4.2\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18) – v
+ erbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Wechselantrag mit schriftlichem Einverständnis von Spi
+ eler\, abgebendem und aufnehmendem Verein zurücknehmen (Wechsel zum 1. Ja
+ nuar)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bde05ad8c3a536f9@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261223
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Mannschaftsmeldung im festgelegten Zeitfenster abgeben: Vor
+ runde 20. Juni bis 1. Juli\, Rückrunde 16. bis 22. Dezember. (Rückrunde)
+DESCRIPTION:Mannschaftsmeldung im festgelegten Zeitfenster abgeben: Vorrund
+ e 20. Juni bis 1. Juli\, Rückrunde 16. bis 22. Dezember.\nFrist laut Text
+ : Vorrunde 20.06.–01.07.\; Rückrunde 16.12.–22.12.\nAußer: DTTB und 
+ Verbände dürfen frühere Vorrundentermine festlegen\nFolge bei Verstoß:
+  Ordnungsgeld – Ordnungsgeld (GO 1.2) bzw. Meldung durch die zuständige
+  Stelle\nZuständig: Zuständige Stelle\nFundstelle: WO H 2.1.2\nAutomatis
+ ch aus WO/AB extrahiert (Stand 2026-11-18) – verbindlich ist allein der 
+ Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Mannschaftsmeldung im festgelegten Zeitfenster abgeben:
+  Vorrunde 20. Juni bis 1. Juli\, Rückrunde 16. bis 22. Dezember. (Rückru
+ nde)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3e685fdd2fb5a540@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Spieler ohne Sperrvermerk einer zurückgezogenen/gestrichen
+ en Mannschaft in der Rückrunde nur in bisheriger oder oberer Mannschaft m
+ elden. (Endtermin Mannschaftsmeldung Rückrunde)
+DESCRIPTION:Spieler ohne Sperrvermerk einer zurückgezogenen/gestrichenen M
+ annschaft in der Rückrunde nur in bisheriger oder oberer Mannschaft melde
+ n.\nFrist laut Text: bis zum Endtermin der Mannschaftsmeldung der Rückrun
+ de\nWenn: Zurückziehung/Streichung bis zum Endtermin der Mannschaftsmeldu
+ ng der Rückrunde\nFundstelle: WO H 4.3\nAutomatisch aus WO/AB extrahiert 
+ (Stand 2026-11-18) – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Spieler ohne Sperrvermerk einer zurückgezogenen/gestri
+ chenen Mannschaft in der Rückrunde nur in bisheriger oder oberer Mannscha
+ ft melden. (Endtermin Mannschaftsmeldung Rückrunde)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:38fc689d4023ee1b@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Stellt den SBEM-Antrag über click-TT. (Rückrunde)
+DESCRIPTION:Stellt den SBEM-Antrag über click-TT.\nFrist laut Text: bis zu
+ m 1. Juli (Rückrunde: 22. Dezember)\nFolge bei Verstoß: Ordnungsgeld –
+  Ordnungsgeld bei Überschreiten der Antragstermine (AB B 1.4.1 c)\nZustä
+ ndig: Geschäftsstelle des TTVN\nFundstelle: AB B 1.4.1 b\nAutomatisch aus
+  WO/AB extrahiert (Stand 2026-11-18) – verbindlich ist allein der Origin
+ altext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Stellt den SBEM-Antrag über click-TT. (Rückrunde)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f0ee838f1f4c2964@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Zahlt bei Überschreiten der SBEM-Antragstermine ein Ordnun
+ gsgeld.
+DESCRIPTION:Zahlt bei Überschreiten der SBEM-Antragstermine ein Ordnungsge
+ ld.\nFrist laut Text: 1. Juli bzw. 22. Dezember\nWenn: Antrag nach dem 1. 
+ Juli bzw. 22. Dezember\nFolge bei Verstoß: Ordnungsgeld – Ordnungsgeld 
+ gemäß Gebührenordnung\nZuständig: Geschäftsstelle des TTVN\nFundstell
+ e: AB B 1.4.1 c\nAutomatisch aus WO/AB extrahiert (Stand 2026-11-18) – v
+ erbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Zahlt bei Überschreiten der SBEM-Antragstermine ein Or
+ dnungsgeld.
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d4b3cd235777245c@woab-fristen
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+RRULE:FREQ=YEARLY
+SUMMARY:Verein: Gesperrte Spieler nur melden\, wenn die Sperre vor Ende der
+  betreffenden Halbserie endet.
+DESCRIPTION:Gesperrte Spieler nur melden\, wenn die Sperre vor Ende der bet
+ reffenden Halbserie endet.\nFrist laut Text: Ende der Halbserie (30. Juni 
+ bzw. 31. Dezember)\nWenn: Spieler ist gesperrt\nZuständig: Zuständige St
+ elle\nFundstelle: WO H 2.1.5\nAutomatisch aus WO/AB extrahiert (Stand 2026
+ -11-18) – verbindlich ist allein der Originaltext.
+CATEGORIES:WO/AB-Frist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verein: Gesperrte Spieler nur melden\, wenn die Sperre vor Ende
+  der betreffenden Halbserie endet.
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

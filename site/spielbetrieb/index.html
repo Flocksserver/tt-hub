@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fristen im Spielbetrieb Niedersachsen (TTVN) – TT-Hub</title>
+  <meta name="description" content="Alle Stichtage aus Wettspielordnung und Ausführungsbestimmungen des TTVN für den Tischtennis-Spielbetrieb in Niedersachsen – als Liste und zum Abonnieren im Kalender.">
+  <meta name="theme-color" content="#b86a00">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shell/tokens.css">
+  <link rel="stylesheet" href="../shell/ui.css">
+  <link rel="stylesheet" href="spielbetrieb.css">
+  <script type="module" src="../shell/tt-shell.js"></script>
+</head>
+<body data-pillar="regeln">
+  <tt-header active="regeln"></tt-header>
+
+  <section class="tt-hero">
+    <div class="tt-wrap tt-wrap--tool">
+      <span class="tt-tag"><span data-l="de">Spielbetrieb · nur Niedersachsen</span><span data-l="en">League play · Lower Saxony only</span></span>
+      <h1><span data-l="de">Fristen im Spielbetrieb</span><span data-l="en">League deadlines</span></h1>
+      <p><span data-l="de">Alle Stichtage aus der Wettspielordnung und den Ausführungsbestimmungen des TTVN – als Liste und zum Abonnieren in deinem Kalender.</span><span data-l="en">Every deadline from the Wettspielordnung and the TTVN's Ausführungsbestimmungen – as a list and to subscribe to in your calendar.</span></p>
+      <div class="tt-notice tt-notice--warn region" role="note">
+        <strong><span data-l="de">Gilt nur für Niedersachsen.</span><span data-l="en">Lower Saxony only.</span></strong>
+        <span data-l="de">Die Ausführungsbestimmungen sind die des Tischtennis-Verbands Niedersachsen (TTVN). In anderen Landesverbänden gelten andere Termine.</span>
+        <span data-l="en">The Ausführungsbestimmungen are those of the Tischtennis-Verband Niedersachsen (TTVN). Other regional associations have other dates.</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="tt-main tt-wrap tt-wrap--tool">
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title"><span data-l="de">Als Nächstes</span><span data-l="en">Coming up</span></h2>
+      <ol id="next" class="next-list"></ol>
+    </section>
+
+    <section class="tt-card" aria-labelledby="sub-title">
+      <h2 id="sub-title"><span data-l="de">Im Kalender abonnieren</span><span data-l="en">Subscribe in your calendar</span></h2>
+      <p class="tt-muted"><span data-l="de">Die Termine wiederholen sich jede Spielzeit, mit Erinnerung eine Woche vorher. Ein Abo bleibt aktuell, wenn sich das Regelwerk ändert.</span><span data-l="en">The dates repeat every season, with a reminder one week before. A subscription stays up to date when the rules change.</span></p>
+      <ul id="calendars" class="calendars"></ul>
+    </section>
+
+    <section aria-labelledby="all-title">
+      <div class="list-head">
+        <h2 id="all-title"><span data-l="de">Alle Fristen im Jahr</span><span data-l="en">All deadlines of the year</span></h2>
+        <div class="filters" role="group" aria-label="Filter" id="filters"></div>
+      </div>
+      <p class="tt-muted small"><span data-l="de">Ab dem aktuellen Monat, ein Jahr im Voraus.</span><span data-l="en">From this month, one year ahead. The deadlines are in German only.</span></p>
+      <div id="months"></div>
+    </section>
+
+    <section class="tt-notice source" role="note">
+      <p id="stand"></p>
+      <p><span data-l="de">Verbindlich ist allein der Originaltext – zum Beispiel in der App</span><span data-l="en">Only the original text is binding – for example in the app</span>
+        <strong>WO/AB(C)</strong>:
+        <a href="https://apps.apple.com/de/app/wo-ab-c/id1517831094">App Store</a> ·
+        <a href="https://play.google.com/store/apps/details?id=ttvn.flocksserver.de.ttvn_jahrbuch_app">Google Play</a></p>
+    </section>
+  </main>
+
+  <tt-footer></tt-footer>
+  <script type="module" src="spielbetrieb.js"></script>
+</body>
+</html>

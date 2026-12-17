@@ -1,6 +1,6 @@
 # TT-Hub
 
-> Free table tennis tools by flocksserver (Marcel Kaufmann): draw training drills from a short text notation, generate fair social tournament schedules (doubles and singles, new partners and opponents every round) with printable route cards and referee sheets, and read the German competition rules (WO/AB) in an app. No account needed. Interfaces are German and English.
+> Free table tennis tools by flocksserver (Marcel Kaufmann): draw training drills from a short text notation, generate fair social tournament schedules (doubles and singles, new partners and opponents every round) with printable route cards and referee sheets, and read the German competition rules (WO/AB, with the regulations of Lower Saxony) in an app, plus their deadlines as calendars. No account needed. Interfaces are German and English.
 
 The tools run in the browser. Everything is computed client-side; nothing is stored on a server.
 
@@ -8,6 +8,7 @@ The tools run in the browser. Everything is computed client-side; nothing is sto
 
 - [Drill Designer](https://tt.flocksserver.de/training/): Turns a drill in coaching shorthand (e.g. `VHT aus VH in Mitte`, `FHT from FH to middle`) into table diagrams with ball-path arrows; exports PNG or SVG.
 - [Match Generator](https://tt.flocksserver.de/turnier/): Builds social tournaments (doubles or singles) where nobody meets anybody twice where possible; prints route cards with playing cards and referee sheets as PDF.
+- [League deadlines, Lower Saxony only](https://tt.flocksserver.de/spielbetrieb/): Every deadline of the WO (DTTB) and the AB of the TTVN (Tischtennis-Verband Niedersachsen) as a yearly list and as subscribable iCalendar feeds per addressee (`/spielbetrieb/ics/fristen-*.ics`, data in `/spielbetrieb/fristen.json`). German; read automatically from the rules, only the original text is binding.
 - [WO/AB(C) app for iOS](https://apps.apple.com/de/app/wo-ab-c/id1517831094): The DTTB competition rules (WO) merged with the TTVN regulations (AB), searchable.
 - [WO/AB(C) app for Android](https://play.google.com/store/apps/details?id=ttvn.flocksserver.de.ttvn_jahrbuch_app): Same app for Android.
 

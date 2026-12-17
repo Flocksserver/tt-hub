@@ -5,6 +5,8 @@ Landing page and shared shell for the flocksserver table tennis tools
 
 ## Layout
 
+- `site/spielbetrieb/` – deadlines of league play in Lower Saxony (WO + AB of the TTVN) with iCalendar feeds;
+  refresh the data with `python3 scripts/fristen.py <woabgraph>/vis/ics`
 - `site/index.html` + `site/home.js` – start page (dashboard with tournament planner, drill composer,
   command palette ⌘K), German and English in one file (`data-l="de|en"`)
 - `site/shell/tokens.css` – shared design tokens (colors, type, spacing, dark mode, pillar accents)

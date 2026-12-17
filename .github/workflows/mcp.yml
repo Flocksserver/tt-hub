@@ -84,6 +84,9 @@ jobs:
           curl -fsS -H 'Host: homepage.localhost' http://localhost/llms.txt >/dev/null
           test "$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: mg.localhost' 'http://localhost/?type=doubles&players=8')" = 'https://localhost/turnier/?type=doubles&players=8'
           curl -fsS http://localhost/training/ | grep -q '<title>training</title>'
+          curl -fsS http://localhost/spielbetrieb/ | grep -q 'nur Niedersachsen'
+          test "$(curl -fsS -o /dev/null -w '%{content_type}' http://localhost/spielbetrieb/ics/fristen-verein.ics)" = 'text/calendar; charset=utf-8'
+          curl -fsS http://localhost/spielbetrieb/fristen.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["fristen"]) > 0'
           curl -fsS http://localhost/turnier/some/route | grep -q '<title>turnier</title>'
           test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://localhost/turnier)" = "308 http://localhost/turnier/"
           cmp <(curl -fsS http://localhost/training/shell/tt-shell.js) ../site/shell/tt-shell.js
