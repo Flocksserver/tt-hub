@@ -4,6 +4,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { checkDrill, drillExamples, drillNotation, renderDrill } from './engines/drill.js';
 import { LIMITS, TournamentError, plan, sheets } from './engines/tournament.js';
+import { drillDesignerUrl, matchGeneratorUrl } from './links.js';
 
 export const SERVER_INFO = { name: 'tt-hub', title: 'TT-Hub', version: '0.1.0' };
 
@@ -41,6 +42,7 @@ const statistics = z.object({
 });
 
 const planOutput = z.object({
+  appUrl: z.string().describe('Opens the same setup in the Match Generator web app (without player names)'),
   statistics,
   rounds: z.array(z.object({
     matches: z.array(z.object({
@@ -115,6 +117,13 @@ function summary(p, result) {
   return lines.join('\n');
 }
 
+function appLink(p, url) {
+  const names = p.player_names && p.player_names.length
+    ? ' The link has no player names; the web app draws with playing cards or a name list entered there.'
+    : '';
+  return `Open in the Match Generator: ${url}${names}`;
+}
+
 function drillText(result, language) {
   if (result.errors.length) {
     return result.errors
@@ -137,7 +146,9 @@ export function createServer() {
     annotations: readOnly,
   }, async (p) => guarded(async () => {
     const result = await plan(tournamentParams(p));
-    return { content: [{ type: 'text', text: summary(p, result) }], structuredContent: result };
+    const appUrl = matchGeneratorUrl(p);
+    const text = `${summary(p, result)}\n\n${appLink(p, appUrl)}`;
+    return { content: [{ type: 'text', text }], structuredContent: { appUrl, ...result } };
   }));
 
   server.registerTool('tournament_sheets', {
@@ -153,7 +164,7 @@ export function createServer() {
     const file = `${p.sheet}-${p.type}-${p.players}p-${p.rounds}r.pdf`;
     return {
       content: [
-        { type: 'text', text: `PDF with ${p.sheet === 'route_cards' ? 'route cards' : 'referee sheets'}: ${file} (${Math.round(pdf.length / 1024)} KB).` },
+        { type: 'text', text: `PDF with ${p.sheet === 'route_cards' ? 'route cards' : 'referee sheets'}: ${file} (${Math.round(pdf.length / 1024)} KB).\n${appLink(p, matchGeneratorUrl(p))}` },
         { type: 'resource', resource: { uri: `tt-hub://tournament/sheets/${file}`, mimeType: 'application/pdf', blob: pdf.toString('base64') } },
       ],
     };
@@ -172,7 +183,7 @@ export function createServer() {
     return {
       content: [
         { type: 'image', data: Buffer.from(result.svg).toString('base64'), mimeType: 'image/svg+xml' },
-        { type: 'text', text: drillText(result, p.language) },
+        { type: 'text', text: `${drillText(result, p.language)}\nOpen and edit in the Drill Designer: ${drillDesignerUrl(p)}${p.rows && p.rows.length > 10 ? ' (the first 10 rows)' : ''}` },
       ],
     };
   });
