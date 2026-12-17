@@ -151,34 +151,53 @@
 
           <!-- Agents -->
           <article class="tile tile-agents reveal">
-            <span class="tt-tag"><span data-l="de">Für KI-Assistenten</span><span data-l="en">For AI assistants</span></span>
-            <h3><span data-l="de">Auch per Chat</span><span data-l="en">Also by chat</span></h3>
-            <p><span data-l="de">Persönliche Agenten mit <a href="https://personalagentprotocol.org" rel="noopener">Poppy</a> finden die Werkzeuge selbst – sag ihnen nur, wo sie schauen sollen:</span><span data-l="en">Personal agents with <a href="https://personalagentprotocol.org" rel="noopener">Poppy</a> find the tools on their own – just tell them where to look:</span></p>
+            <span class="tt-tag"><span data-l="de">Für KI und eigene Programme</span><span data-l="en">For AI and your own code</span></span>
+            <h3><span data-l="de">Offen für Assistenten und Entwickler</span><span data-l="en">Open to assistants and developers</span></h3>
+            <p><span data-l="de">Alle Werkzeuge gibt es als MCP-Server – offener Standard, ohne Konto, ohne Schlüssel. Bindet ihn in Claude, ChatGPT, Cursor oder euer eigenes Programm ein:</span><span data-l="en">All tools are available as an MCP server – an open standard, no account, no key. Add it to Claude, ChatGPT, Cursor or your own program:</span></p>
+            <div class="copy-row">
+              <code id="mcpUrl">https://flocksserver.de/mcp</code>
+              <button class="tt-btn tt-btn--sm" type="button" data-copy="mcpUrl"><span data-l="de">Kopieren</span><span data-l="en">Copy</span></button>
+            </div>
+            <p class="standards"><span class="tt-muted"><span data-l="de">Auffindbar über</span><span data-l="en">Discoverable via</span></span>
+              <a class="tt-chip" href="/mcp/server-card">MCP Server Card</a>
+              <a class="tt-chip" href="/.well-known/poppy.json">Poppy</a>
+              <a class="tt-chip" href="/.well-known/ai-catalog.json">AI Catalog</a>
+              <a class="tt-chip" href="/llms.txt">llms.txt</a>
+            </p>
+            <p><span data-l="de">Persönliche Agenten mit <a href="https://personalagentprotocol.org" rel="noopener">Poppy</a> finden alles selbst – unter flocksserver.de und tt.flocksserver.de. Zum Beispiel:</span><span data-l="en">Personal agents with <a href="https://personalagentprotocol.org" rel="noopener">Poppy</a> find everything on their own – at flocksserver.de and tt.flocksserver.de. For example:</span></p>
             <ul class="prompts">
               <li>
-                <q id="prompt1"><span data-l="de">Schau auf tt.flocksserver.de und lose ein Doppelturnier aus: 22 Leute, 6 Tische, 6 Runden. Schick mir die Schiedsrichterzettel als PDF.</span><span data-l="en">Look at tt.flocksserver.de and draw a doubles tournament: 22 people, 6 tables, 6 rounds. Send me the referee sheets as a PDF.</span></q>
+                <q id="prompt1"><span data-l="de">Schau auf flocksserver.de und lose ein Doppelturnier aus: 22 Leute, 6 Tische, 6 Runden. Schick mir die Schiedsrichterzettel als PDF.</span><span data-l="en">Look at flocksserver.de and draw a doubles tournament: 22 people, 6 tables, 6 rounds. Send me the referee sheets as a PDF.</span></q>
                 <button class="tt-btn tt-btn--sm tt-btn--quiet" type="button" data-copy="prompt1"><span data-l="de">Kopieren</span><span data-l="en">Copy</span></button>
               </li>
               <li>
-                <q id="prompt2"><span data-l="de">Zeichne mir mit tt.flocksserver.de die Übung: VHT aus VH diagonal, VHT aus Mitte in RH, RHT aus RH in VH.</span><span data-l="en">Use tt.flocksserver.de to draw this drill: FHT from FH diagonal, FHT from middle to BH, BHT from BH to FH.</span></q>
+                <q id="prompt2"><span data-l="de">Zeichne mir mit flocksserver.de die Übung: VHT aus VH diagonal, VHT aus Mitte in RH, RHT aus RH in VH.</span><span data-l="en">Use flocksserver.de to draw this drill: FHT from FH diagonal, FHT from middle to BH, BHT from BH to FH.</span></q>
                 <button class="tt-btn tt-btn--sm tt-btn--quiet" type="button" data-copy="prompt2"><span data-l="de">Kopieren</span><span data-l="en">Copy</span></button>
               </li>
             </ul>
-            <p class="tt-muted small"><span data-l="de">Andere Assistenten (Claude, ChatGPT …) binden den MCP-Server direkt ein:</span><span data-l="en">Other assistants (Claude, ChatGPT …) add the MCP server directly:</span></p>
-            <div class="copy-row">
-              <code id="mcpUrl">https://tt.flocksserver.de/mcp</code>
-              <button class="tt-btn tt-btn--sm" type="button" data-copy="mcpUrl"><span data-l="de">Kopieren</span><span data-l="en">Copy</span></button>
-            </div>
           </article>
 
           <!-- Feedback -->
           <article class="tile tile-feedback reveal">
             <h3><span data-l="de">Gemacht für Vereine</span><span data-l="en">Made for clubs</span></h3>
-            <p><span data-l="de">In der Freizeit gebaut. Ideen, Fehler, Wünsche? Jedes Werkzeug wird mit Rückmeldungen besser.</span><span data-l="en">Built in spare time. Ideas, bugs, wishes? Every tool gets better with feedback.</span></p>
-            <div class="tt-actions">
-              <a class="tt-btn" href="mailto:flocksserver@gmail.com?subject=Feedback%20TT-Hub"><span data-l="de">Feedback geben</span><span data-l="en">Send feedback</span></a>
-              <a class="tt-btn coffee" href="https://www.buymeacoffee.com/flocksservK" rel="noopener">☕ Buy me a coffee</a>
-            </div>
+            <p><span data-l="de">In der Freizeit gebaut. Jedes Werkzeug wird mit Rückmeldungen besser.</span><span data-l="en">Built in spare time. Every tool gets better with feedback.</span></p>
+            <ul class="links">
+              <li><a href="mailto:flocksserver@gmail.com?subject=Feedback%20TT-Hub">
+                <span class="links-icon" aria-hidden="true">💬</span>
+                <span><strong><span data-l="de">Idee oder Fehler melden</span><span data-l="en">Suggest an idea or report a bug</span></strong>
+                <small><span data-l="de">Eine kurze Mail genügt</span><span data-l="en">A short email is enough</span></small></span>
+              </a></li>
+              <li><a href="https://github.com/Flocksserver" rel="noopener">
+                <span class="links-icon" aria-hidden="true">🛠️</span>
+                <span><strong><span data-l="de">Mitbauen auf GitHub</span><span data-l="en">Build along on GitHub</span></strong>
+                <small><span data-l="de">Der Code der Werkzeuge ist offen</span><span data-l="en">The tools are open source</span></small></span>
+              </a></li>
+              <li><a class="coffee" href="https://www.buymeacoffee.com/flocksservK" rel="noopener">
+                <span class="links-icon" aria-hidden="true">☕</span>
+                <span><strong>Buy me a coffee</strong>
+                <small><span data-l="de">Hilft, den Server zu bezahlen</span><span data-l="en">Helps pay for the server</span></small></span>
+              </a></li>
+            </ul>
           </article>
         </div>
       </div>
