@@ -1,24 +1,33 @@
 // Shared header/footer for all table tennis tools.
 //
 // Usage in any page (vanilla, Flutter web, Svelte, ...):
-//   <script type="module" src="https://flocksserver.de/shell/tt-shell.js"></script>
-//   <tt-header active="turnier"></tt-header>
+//   <meta name="tt-hub" content="https://…/">   (optional, see below)
+//   <script type="module" src="…/shell/tt-shell.js"></script>
+//   <tt-header active="training|turnier|regeln"></tt-header>
 //   ...
 //   <tt-footer></tt-footer>
 //
+// Hub URL: taken from <meta name="tt-hub">, otherwise the folder above this
+// script. An empty meta content means "no hub yet": the brand is not linked
+// and the rules entry (which only exists on the hub) is hidden.
+//
 // Language: the shell owns `document.documentElement.lang` ("de" | "en"),
 // persists it in localStorage and fires `tt-lang` on window when it changes.
-// Tools can listen: window.addEventListener("tt-lang", e => e.detail.lang)
+// Tools with their own i18n bridge both ways:
+//   window.addEventListener("tt-lang", e => myI18n.setLang(e.detail.lang));
+//   if (TTShell.hasPreference()) myI18n.setLang(TTShell.getLang());
+//   else TTShell.setLang(myI18n.lang);
 
-const HUB = new URL("../", import.meta.url).href;
+const hubMeta = document.querySelector('meta[name="tt-hub"]');
+const HUB = hubMeta ? hubMeta.content.trim() : new URL("../", import.meta.url).href;
 
 const BRAND = { de: "TT-Hub", en: "TT-Hub" };
 
 const NAV = [
-  { id: "training", href: `${HUB}#training`, de: "Training", en: "Training" },
-  { id: "turnier", href: `${HUB}#turnier`, de: "Turnier", en: "Tournament" },
-  { id: "regeln", href: `${HUB}#regeln`, de: "Regeln", en: "Rules" },
-];
+  { id: "training", href: "https://flocksserver.github.io/tt-exercises-vis/", de: "Training", en: "Training" },
+  { id: "turnier", href: "https://ttc-match-generator.flocksserver.de/", de: "Turnier", en: "Tournament" },
+  { id: "regeln", href: HUB && `${HUB}#regeln`, de: "Regeln", en: "Rules" },
+].filter(n => n.href);
 
 const FOOTER = [
   { href: "https://flocksserver.de/impressum.html", de: "Impressum", en: "Imprint" },
@@ -29,22 +38,35 @@ const FOOTER = [
 
 const STORAGE_KEY = "tt-lang";
 
-function initialLang() {
+function preferredLang() {
   const url = new URLSearchParams(location.search).get("lang");
   if (url === "de" || url === "en") return url;
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === "de" || stored === "en") return stored;
   } catch (_) { /* storage blocked */ }
-  return (navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en";
+  return null;
 }
 
+function initialLang() {
+  return preferredLang() ?? ((navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en");
+}
+
+/** True if the language came from ?lang= or an earlier choice, not the browser default. */
+export function hasPreference() {
+  return preferredLang() !== null;
+}
+
+// The shell keeps its own state: tools may write <html lang> themselves.
+let current = initialLang();
+
 export function getLang() {
-  return document.documentElement.lang === "en" ? "en" : "de";
+  return current;
 }
 
 export function setLang(lang) {
   if (lang !== "de" && lang !== "en") return;
+  current = lang;
   document.documentElement.lang = lang;
   try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) { /* ignore */ }
   window.dispatchEvent(new CustomEvent("tt-lang", { detail: { lang } }));
@@ -91,7 +113,8 @@ class TTHeader extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         ${BASE_CSS}
-        header { position: sticky; top: 0; z-index: 10; background: var(--tt-surface, #fff);
+        :host { position: sticky; top: 0; z-index: 100; }
+        header { background: var(--tt-surface, #fff);
                  border-bottom: 1px solid var(--tt-line, #e3e7eb); }
         .bar { display: flex; align-items: center; gap: 24px; height: var(--tt-header-h, 60px); }
         .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
@@ -118,8 +141,8 @@ class TTHeader extends HTMLElement {
       </style>
       <header>
         <div class="wrap bar">
-          <a class="brand" href="${HUB}" aria-label="${BRAND[lang]}">${LOGO}<span>${BRAND[lang]}</span>
-            <small>${lang === "de" ? "von flocksserver" : "by flocksserver"}</small></a>
+          ${HUB ? `<a class="brand" href="${HUB}">` : '<span class="brand">'}${LOGO}<span>${BRAND[lang]}</span>
+            <small>${lang === "de" ? "von flocksserver" : "by flocksserver"}</small>${HUB ? "</a>" : "</span>"}
           <nav aria-label="${lang === "de" ? "Bereiche" : "Sections"}">${links}</nav>
           <div class="lang" role="group" aria-label="${lang === "de" ? "Sprache" : "Language"}">
             <button type="button" data-lang="de" aria-pressed="${lang === "de"}">DE</button>
@@ -169,9 +192,9 @@ class TTFooter extends HTMLElement {
   }
 }
 
-document.documentElement.lang = initialLang();
+document.documentElement.lang = current;
 
 customElements.define("tt-header", TTHeader);
 customElements.define("tt-footer", TTFooter);
 
-window.TTShell = { getLang, setLang };
+window.TTShell = { getLang, setLang, hasPreference };
