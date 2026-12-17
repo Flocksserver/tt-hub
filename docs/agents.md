@@ -75,8 +75,8 @@ Alle Tools haben `readOnlyHint: true`, weil sie nichts verändern.
 
 **Regeln (WO/AB):** keine Tools, bis der TTVN zustimmt. Danach z. B. `rules_search` und `rules_section`.
 
-**Später:** Ergebnisse enthalten einen Link, der Turnier bzw. Übung in der Web-App öffnet.
-Dafür müssen Match Generator und Drill Designer Parameter in der URL verstehen.
+**Deep-Links:** Ergebnisse enthalten einen Link, der Turnier bzw. Übung in der Web-App öffnet
+(Match Generator und Drill Designer verstehen die Parameter in der URL). Spielernamen kommen nicht in Links.
 
 ## Fahrplan
 
