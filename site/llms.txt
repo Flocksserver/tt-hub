@@ -11,6 +11,11 @@ The tools run in the browser. Everything is computed client-side; nothing is sto
 - [WO/AB(C) app for iOS](https://apps.apple.com/de/app/wo-ab-c/id1517831094): The DTTB competition rules (WO) merged with the TTVN regulations (AB), searchable.
 - [WO/AB(C) app for Android](https://play.google.com/store/apps/details?id=ttvn.flocksserver.de.ttvn_jahrbuch_app): Same app for Android.
 
+## For agents
+
+- [MCP server](https://tt.flocksserver.de/mcp): Streamable HTTP, no sign-in. Tools `tournament_plan`, `tournament_sheets` (PDF), `drill_render` (SVG), `drill_check`; resources with the drill notation and examples. Same engines as the web apps; computed on request, nothing stored.
+- [MCP Server Card](https://tt.flocksserver.de/mcp/server-card): Machine-readable description of the server.
+
 ## Docs
 
 - [Drill notation (English)](https://raw.githubusercontent.com/Flocksserver/tt-exercises-vis/main/README.md): Grammar of the drill shorthand: techniques, positions, depths, directions, alternatives, repetitions, multiball.
