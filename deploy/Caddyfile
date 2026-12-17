@@ -52,7 +52,16 @@
 	import security
 	import homepage-tls-{$HOMEPAGE_TLS:auto}
 
-	# Agents told to "look at flocksserver.de" find TT-Hub's discovery files here too
+	# Agents told to "look at flocksserver.de" find all of TT-Hub's agent standards here too:
+	# the MCP server and its server card (as the hub host, which stays the canonical address)
+	@hubmcp path /mcp /mcp/*
+	handle @hubmcp {
+		reverse_proxy mcp:8080 {
+			header_up Host {$MCP_HOST:tt.flocksserver.de}
+		}
+	}
+
+	# and the discovery files
 	@hubdiscovery path /.well-known/ai-catalog.json /.well-known/poppy.json /llms.txt
 	handle @hubdiscovery {
 		header Access-Control-Allow-Origin "*"

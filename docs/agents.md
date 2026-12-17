@@ -21,7 +21,7 @@ Stand der Recherche: 17.12.2026. Die meisten Standards sind noch Entwürfe und w
 | [A2A Agent Card](https://a2a-protocol.org/latest/specification/) | `/.well-known/agent-card.json` | Version 1.0 | **vorerst nicht:** Eine Agent Card beschreibt einen *Agenten*, mit dem man sich unterhält (A2A-Endpunkt). Wir bieten Werkzeuge an, keinen Agenten. Eine Agent Card ohne A2A-Endpunkt wäre falsch. Sinnvoll erst, falls es einen eigenen Regel-Assistenten gibt. |
 | WebMCP (Tools direkt in der Web-Seite für Browser-Agenten) | im Seiten-JavaScript | früher Entwurf | **beobachten:** könnte später Drill Designer und Match Generator im Browser für Agenten bedienbar machen |
 
-Die Discovery-Dateien (`ai-catalog.json`, `poppy.json`, `llms.txt`) liegen auch unter `flocksserver.de`, damit ein Agent sie findet, wenn man ihm nur die Hauptdomain nennt. Die Startseite zeigt Beispiel-Prompts dafür.
+Alle Standards gibt es auf beiden Domains, `tt.flocksserver.de` und `flocksserver.de`: `llms.txt`, `ai-catalog.json`, `poppy.json` sowie der MCP-Server mit Server Card (`/mcp`, `/mcp/server-card`). Unter `flocksserver.de` leitet Caddy `/mcp` an denselben Server weiter; die kanonische Adresse bleibt `tt.flocksserver.de`. So findet ein Agent alles, auch wenn man ihm nur die Hauptdomain nennt. Die Startseite zeigt Beispiel-Prompts dafür.
 
 **Gemeinsamer Nenner ist MCP.** AI Catalog und Poppy zeigen beide auf denselben MCP-Server.
 Die Server Card beschreibt ihn. llms.txt erklärt die Werkzeuge in Textform für Sprachmodelle.
