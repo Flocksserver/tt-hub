@@ -1,0 +1,25 @@
+{
+  "name": "tt-hub-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server for the TT-Hub table tennis tools",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "engines": "sh scripts/build-engines.sh",
+    "start": "node src/http.js",
+    "stdio": "node src/stdio.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0"
+  }
+}

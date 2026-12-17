@@ -1,0 +1,277 @@
+// The TT-Hub MCP server: tools, resources and prompts. Transport-agnostic,
+// see http.js (Streamable HTTP) and stdio.js.
+import { McpServer } from '@modelcontextprotocol/server';
+import { z } from 'zod';
+import { checkDrill, drillExamples, drillNotation, renderDrill } from './engines/drill.js';
+import { LIMITS, TournamentError, plan, sheets } from './engines/tournament.js';
+
+export const SERVER_INFO = { name: 'tt-hub', title: 'TT-Hub', version: '0.1.0' };
+
+const INSTRUCTIONS = `Table tennis tools for clubs (TT-Hub by flocksserver).
+- Social tournaments (club championships, fun tournaments): tournament_plan builds rounds where partners and opponents change every round and nobody meets anybody twice where possible; tournament_sheets prints route cards (one per player) or referee sheets as PDF. Both use the same engine as https://ttc-match-generator.flocksserver.de/.
+- Training drills: drill_render draws a drill written in the coaching shorthand of the Drill Designer (https://flocksserver.github.io/tt-exercises-vis/) as an SVG table diagram, drill_check only validates it. Read tt-hub://drills/notation/en (or /de) for the grammar before writing drills.
+Everything is computed on request and nothing is stored.`;
+
+const language = z.enum(['de', 'en']).default('de').describe('Language of names, labels and messages');
+
+const tournamentInput = {
+  type: z.enum(['doubles', 'singles']).describe('Doubles (2 vs 2) or singles'),
+  players: z.number().int().min(2).max(LIMITS.players).describe('Number of players'),
+  rounds: z.number().int().min(1).max(LIMITS.rounds).describe('Number of rounds; with too many rounds some encounters repeat'),
+  tables: z.number().int().min(1).max(LIMITS.tables).describe('Available tables; if a round has more matches than tables it is played in parts (sub-rounds)'),
+  uneven: z.enum(['all_play', 'doubles_only', 'valid_only']).default('all_play')
+    .describe('Doubles with a player count not divisible by 4: all_play = everybody plays each round (one single and/or a double with 3 players), doubles_only = only real doubles, others have a bye, valid_only = only valid compositions'),
+  distribute: z.enum(['fill', 'even']).default('fill')
+    .describe('Sub-rounds: fill = fill up the tables first (e.g. 4 + 1), even = split evenly (3 + 2)'),
+  language,
+  player_names: z.array(z.string().trim().min(1).max(LIMITS.nameLength)).max(LIMITS.players).optional()
+    .describe('Optional names, exactly `players` of them. Without names players are called by a playing card (e.g. "Kreuz Ass")'),
+  shuffle_names: z.boolean().default(true).describe('Shuffle player_names before the draw (a fair random draw); false keeps their order'),
+};
+
+const statistics = z.object({
+  repeatedEncounters: z.number().describe('Encounters (as partner or opponent) that happen more than once'),
+  unavoidableRepeatedEncounters: z.number().describe('Part of repeatedEncounters that no schedule can avoid'),
+  repeatedPartners: z.number(),
+  playersWithRepeatedEncounters: z.number(),
+  mostRepeatedEncountersOfAPlayer: z.number(),
+  fewestByes: z.number(),
+  mostByes: z.number(),
+  matchesInLastSubRound: z.array(z.number()).nullable().describe('Fewest and most matches of a player in the last sub-round, null without sub-rounds'),
+});
+
+const planOutput = z.object({
+  statistics,
+  rounds: z.array(z.object({
+    matches: z.array(z.object({
+      subRound: z.number().nullable(),
+      table: z.number(),
+      sideA: z.array(z.string()),
+      sideB: z.array(z.string()),
+    })),
+    byes: z.array(z.string()),
+  })),
+});
+
+const drillInput = {
+  rows: z.array(z.object({
+    a: z.string().max(200).describe('Stroke of player A (front), e.g. "VHT aus VH in Mitte" / "FHT from FH to middle"'),
+    b: z.string().max(200).default('').describe('Stroke of player B (back), e.g. "Block in RH" / "free"'),
+  })).max(30).optional().describe('Table mode: one rally step per row'),
+  sequence: z.object({
+    a: z.string().max(2000).describe('Strokes of player A, one per line or separated by "->" or commas'),
+    b: z.string().max(2000).default('').describe('Optional strokes of player B; inferred when empty'),
+  }).optional().describe('Sequence mode: only player A strokes, the replies are inferred'),
+  multiball: z.boolean().default(false).describe('Multiball (feeder) mode: player B is the feeder'),
+  language,
+};
+
+const readOnly = { readOnlyHint: true, openWorldHint: false };
+
+function shuffled(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function tournamentParams(p) {
+  const names = p.player_names && p.shuffle_names ? shuffled(p.player_names) : p.player_names;
+  return { ...p, player_names: names };
+}
+
+function fail(message) {
+  return { isError: true, content: [{ type: 'text', text: message }] };
+}
+
+async function guarded(fn) {
+  try {
+    return await fn();
+  } catch (e) {
+    if (e instanceof TournamentError) return fail(e.message);
+    throw e;
+  }
+}
+
+function summary(p, result) {
+  const s = result.statistics;
+  const lines = [
+    `${p.type} tournament, ${p.players} players, ${result.rounds.length} rounds, ${p.tables} tables.`,
+    s.repeatedEncounters === 0
+      ? 'Perfect: nobody meets anybody twice.'
+      : `${s.repeatedEncounters} repeated encounters (${s.unavoidableRepeatedEncounters} unavoidable), ${s.repeatedPartners} repeated partners.`,
+  ];
+  if (s.mostByes > 0) lines.push(`Byes per player: ${s.fewestByes} to ${s.mostByes}.`);
+  result.rounds.forEach((r, i) => {
+    lines.push('', `Round ${i + 1}`);
+    for (const m of r.matches) {
+      const where = m.subRound ? `Table ${m.table}, part ${m.subRound}` : `Table ${m.table}`;
+      lines.push(`- ${where}: ${m.sideA.join(' + ')} vs ${m.sideB.join(' + ')}`);
+    }
+    if (r.byes.length) lines.push(`- Bye: ${r.byes.join(', ')}`);
+  });
+  return lines.join('\n');
+}
+
+function drillText(result, language) {
+  if (result.errors.length) {
+    return result.errors
+      .map((e) => (e.row ? `Row ${e.row}, player ${e.player}: ${e.message}` : e.message))
+      .join('\n');
+  }
+  const lines = [`${result.steps} rally steps drawn (language ${language}).`];
+  for (const w of result.warnings) lines.push(`Hint row ${w.row}, player ${w.player}: ${w.message}`);
+  return lines.join('\n');
+}
+
+export function createServer() {
+  const server = new McpServer(SERVER_INFO, { instructions: INSTRUCTIONS });
+
+  server.registerTool('tournament_plan', {
+    title: 'Plan a social tournament',
+    description: 'Draws a social table tennis tournament (doubles or singles) in which partners and opponents change every round and nobody meets anybody twice where possible. Returns every round with tables, pairings and byes plus fairness statistics.',
+    inputSchema: z.object(tournamentInput),
+    outputSchema: planOutput,
+    annotations: readOnly,
+  }, async (p) => guarded(async () => {
+    const result = await plan(tournamentParams(p));
+    return { content: [{ type: 'text', text: summary(p, result) }], structuredContent: result };
+  }));
+
+  server.registerTool('tournament_sheets', {
+    title: 'Print tournament sheets',
+    description: 'Creates the printable sheets of a social tournament as PDF: route cards (one per player with a playing card as identity, every round shows table, partner and opponents) or referee sheets (one per match with fields for five sets, six on an A4 page). The draw is the same as tournament_plan with the same parameters and shuffle_names false.',
+    inputSchema: z.object({
+      ...tournamentInput,
+      sheet: z.enum(['route_cards', 'referee_sheets']).describe('Route cards for the players or referee sheets for the matches'),
+    }),
+    annotations: readOnly,
+  }, async (p) => guarded(async () => {
+    const pdf = await sheets(tournamentParams(p));
+    const file = `${p.sheet}-${p.type}-${p.players}p-${p.rounds}r.pdf`;
+    return {
+      content: [
+        { type: 'text', text: `PDF with ${p.sheet === 'route_cards' ? 'route cards' : 'referee sheets'}: ${file} (${Math.round(pdf.length / 1024)} KB).` },
+        { type: 'resource', resource: { uri: `tt-hub://tournament/sheets/${file}`, mimeType: 'application/pdf', blob: pdf.toString('base64') } },
+      ],
+    };
+  }));
+
+  server.registerTool('drill_render', {
+    title: 'Draw a training drill',
+    description: 'Draws a table tennis drill written in the Drill Designer shorthand as an SVG diagram: one small table per rally step with the ball paths of both players. German ("VHT aus VH in Mitte") and English ("FHT from FH to middle") notation. Read tt-hub://drills/notation/en for the grammar. Give either rows or sequence.',
+    inputSchema: z.object(drillInput),
+    annotations: readOnly,
+  }, async (p) => {
+    if (!p.rows === !p.sequence) return fail('Give either rows or sequence.');
+    const result = renderDrill(p);
+    if (result.errors.length) return fail(drillText(result, p.language));
+    if (!result.svg) return fail('The drill is empty.');
+    return {
+      content: [
+        { type: 'image', data: Buffer.from(result.svg).toString('base64'), mimeType: 'image/svg+xml' },
+        { type: 'text', text: drillText(result, p.language) },
+      ],
+    };
+  });
+
+  server.registerTool('drill_check', {
+    title: 'Check a training drill',
+    description: 'Validates a drill in the Drill Designer shorthand without drawing it. Returns the errors per row with a suggestion ("did you mean …?").',
+    inputSchema: z.object(drillInput),
+    outputSchema: z.object({
+      valid: z.boolean(),
+      errors: z.array(z.object({
+        row: z.number().optional(),
+        player: z.enum(['A', 'B']).optional(),
+        code: z.string(),
+        message: z.string(),
+        suggestion: z.string().nullable(),
+      })),
+    }),
+    annotations: readOnly,
+  }, async (p) => {
+    if (!p.rows === !p.sequence) return fail('Give either rows or sequence.');
+    const result = checkDrill(p);
+    const text = result.valid ? 'The drill is valid.' : drillText({ ...result, warnings: [] }, p.language);
+    return { content: [{ type: 'text', text }], structuredContent: result };
+  });
+
+  for (const lang of ['de', 'en']) {
+    server.registerResource(`drill-notation-${lang}`, `tt-hub://drills/notation/${lang}`, {
+      title: `Drill notation (${lang})`,
+      description: 'Grammar of the drill shorthand: techniques, positions, depths, directions, alternatives, repetitions, multiball.',
+      mimeType: 'text/markdown',
+    }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: drillNotation(lang) }] }));
+
+    server.registerResource(`drill-examples-${lang}`, `tt-hub://drills/examples/${lang}`, {
+      title: `Example drills (${lang})`,
+      description: 'The example drills of the Drill Designer, ready to pass to drill_render.',
+      mimeType: 'application/json',
+    }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify(drillExamples(lang), null, 2) }] }));
+  }
+
+  server.registerResource('tournament-options', 'tt-hub://tournament/options', {
+    title: 'Tournament options',
+    description: 'What the tournament parameters mean and their limits.',
+    mimeType: 'text/markdown',
+  }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: TOURNAMENT_OPTIONS }] }));
+
+  server.registerPrompt('plan_club_tournament', {
+    title: 'Plan a club tournament',
+    description: 'Asks for the missing facts and plans a social tournament with sheets.',
+    argsSchema: z.object({
+      players: z.string().optional().describe('Number of players or their names'),
+      tables: z.string().optional().describe('Available tables'),
+      time: z.string().optional().describe('Time available, e.g. "3 hours"'),
+    }),
+  }, ({ players, tables, time }) => ({
+    messages: [{
+      role: 'user',
+      content: {
+        type: 'text',
+        text: `Plan a social table tennis tournament for our club.${players ? ` Players: ${players}.` : ''}${tables ? ` Tables: ${tables}.` : ''}${time ? ` Time: ${time}.` : ''}
+Ask me for anything missing (doubles or singles, players, tables, time). Ask how long one round usually takes in our club and derive the number of rounds from the time. Then call tournament_plan, explain the fairness statistics briefly and offer route cards or referee sheets with tournament_sheets.`,
+      },
+    }],
+  }));
+
+  server.registerPrompt('design_drill', {
+    title: 'Design a training drill',
+    description: 'Turns a training goal into a drill in shorthand, checks it and draws it.',
+    argsSchema: z.object({
+      goal: z.string().describe('Training goal, e.g. "forehand topspin after backhand push, footwork"'),
+      language: z.enum(['de', 'en']).optional().describe('Notation language'),
+    }),
+  }, ({ goal, language: lang = 'en' }) => ({
+    messages: [{
+      role: 'user',
+      content: {
+        type: 'text',
+        text: `Design a table tennis drill for this goal: ${goal}
+Read tt-hub://drills/notation/${lang} first. Write the drill in that notation (${lang === 'de' ? 'German' : 'English'}), check it with drill_check, fix errors, then draw it with drill_render. Explain the drill in two or three sentences.`,
+      },
+    }],
+  }));
+
+  return server;
+}
+
+const TOURNAMENT_OPTIONS = `# Tournament options
+
+- **type**: \`doubles\` (2 vs 2, partners change every round) or \`singles\`.
+- **players**: 2 to ${LIMITS.players}.
+- **rounds**: 1 to ${LIMITS.rounds}. More rounds than possible without repeats lead to repeated encounters; the statistics show how many and how many are unavoidable.
+- **tables**: 1 to ${LIMITS.tables}. If a round has more matches than tables it is played in parts (sub-rounds).
+- **uneven** (doubles, players not divisible by 4):
+  - \`all_play\`: everybody plays every round (a single and/or a double with three players),
+  - \`doubles_only\`: only real doubles, the others have a bye,
+  - \`valid_only\`: only valid compositions.
+- **distribute** (sub-rounds): \`fill\` fills the tables first (4 + 1), \`even\` splits evenly (3 + 2). Everybody plays in the last part about equally often.
+- **player_names**: optional, exactly \`players\` names. They are shuffled unless \`shuffle_names\` is false. Without names the players are called by playing cards, which is how the printed route cards work: shuffle a deck, deal one card per player.
+- **language**: \`de\` or \`en\` for card names and the PDF.
+
+Hard cases can take several seconds; a call stops after ${LIMITS.timeoutMs / 1000} seconds.
+`;

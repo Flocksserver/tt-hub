@@ -35,12 +35,15 @@ Die Server Card beschreibt ihn. llms.txt erklärt die Werkzeuge in Textform für
 - **Domain im Inhalt:** Läuft TT-Hub unter einer anderen Domain, müssen `domain` in poppy.json,
   die URLs und der `identifier` (`urn:air:<domain>:…`) angepasst werden.
 
-## MCP-Server: Entwurf
+## MCP-Server
+
+**Stand:** v0.1 gebaut in [`mcp/`](../mcp/README.md), mit Tests und Dockerfile, noch nicht im Netz.
 
 - **Endpunkt:** `https://flocksserver.de/mcp`, Streamable HTTP, zustandslos, ohne Anmeldung.
 - **Server Card:** `GET /mcp/server-card` mit `Content-Type: application/mcp-server-card+json` und
   `Access-Control-Allow-Origin: *`.
-- **Technik:** Node.js/TypeScript mit dem offiziellen MCP-SDK, ein Docker-Container hinter Caddy.
+- **Technik:** Node.js mit dem offiziellen MCP-SDK v2 (`@modelcontextprotocol/server`), ein Docker-Container hinter Caddy.
+  Protokollversionen 2025-11-25, 2025-06-18 und 2025-03-26; die neue zustandslose Revision 2026-07-28 kann der HTTP-Transport des SDK noch nicht.
   Ein Laufzeitsystem für alles:
   - **Turnier:** `social_tournament` über das bestehende WASM-Modul aus `tournament_cards_client/wasm`
     (`create_plan`, `create_pdf`, nur zusätzlich für Node gebaut).
@@ -82,8 +85,8 @@ Dafür müssen Match Generator und Drill Designer Parameter in der URL verstehen
 1. **Jetzt:** `llms.txt` liegt in der Startseite, die übrigen Dateien sind vorbereitet und validiert
    (Server Card gegen `schema.json` der MCP-Erweiterung, Katalog-Einträge gegen das ARD-Schema).
 2. **Neuer Server steht:** TT-Hub auf `flocksserver.de`, damit `llms.txt` live ist.
-3. **MCP-Server v0.1** in diesem Repo (`mcp/`): Turnier- und Drill-Tools, Tests, Docker-Image,
-   Prüfung mit dem MCP Inspector und einem echten Client (Claude).
+3. **MCP-Server v0.1** in `mcp/`: **erledigt.** Turnier- und Drill-Tools, Ressourcen, Prompts,
+   20 Tests (Engines und End-to-End mit dem MCP-Client des SDK), Docker-Image.
 4. **Live schalten:** `ai-catalog.json` und `poppy.json` nach `site/.well-known/`, Server Card unter `/mcp/server-card`.
    Optional Eintrag in der offiziellen MCP-Registry (`server.json`).
 5. **Danach:** Deep-Links in die Web-Apps, WebMCP beobachten, A2A nur mit eigenem Agenten,

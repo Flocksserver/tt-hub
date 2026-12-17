@@ -1,0 +1,106 @@
+// End to end: the HTTP server with a real MCP client.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import { after, before, test } from 'node:test';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { PROTOCOL_VERSIONS, serverCard, startHttpServer } from '../src/http.js';
+
+let httpServer;
+let base;
+let client;
+
+before(async () => {
+  httpServer = await startHttpServer({ port: 0, log: () => {} });
+  base = `http://127.0.0.1:${httpServer.address().port}`;
+  client = new Client({ name: 'tt-hub-test', version: '0.0.0' });
+  await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`)));
+});
+
+after(async () => {
+  await client.close();
+  await new Promise((r) => httpServer.close(r));
+});
+
+test('negotiates a protocol version the server card lists', () => {
+  assert.ok(PROTOCOL_VERSIONS.includes(client.getNegotiatedProtocolVersion()), client.getNegotiatedProtocolVersion());
+});
+
+test('lists the tools, resources and prompts', async () => {
+  const tools = (await client.listTools()).tools.map((t) => t.name).sort();
+  assert.deepEqual(tools, ['drill_check', 'drill_render', 'tournament_plan', 'tournament_sheets']);
+  const resources = (await client.listResources()).resources.map((r) => r.uri).sort();
+  assert.deepEqual(resources, [
+    'tt-hub://drills/examples/de', 'tt-hub://drills/examples/en',
+    'tt-hub://drills/notation/de', 'tt-hub://drills/notation/en',
+    'tt-hub://tournament/options',
+  ]);
+  const prompts = (await client.listPrompts()).prompts.map((p) => p.name).sort();
+  assert.deepEqual(prompts, ['design_drill', 'plan_club_tournament']);
+});
+
+test('tournament_plan returns structured rounds and a readable summary', async () => {
+  const r = await client.callTool({ name: 'tournament_plan', arguments: { type: 'doubles', players: 16, rounds: 5, tables: 4, language: 'en' } });
+  assert.ok(!r.isError, JSON.stringify(r.content));
+  assert.equal(r.structuredContent.rounds.length, 5);
+  assert.equal(r.structuredContent.statistics.repeatedEncounters, 0);
+  assert.match(r.content[0].text, /Perfect: nobody meets anybody twice/);
+});
+
+test('tournament_plan rejects invalid input', async () => {
+  const r = await client.callTool({ name: 'tournament_plan', arguments: { type: 'doubles', players: 1000, rounds: 5, tables: 4 } });
+  assert.equal(r.isError, true);
+});
+
+test('tournament_sheets embeds a PDF', async () => {
+  const r = await client.callTool({ name: 'tournament_sheets', arguments: { type: 'singles', players: 6, rounds: 3, tables: 3, sheet: 'route_cards', player_names: ['A', 'B', 'C', 'D', 'E', 'F'] } });
+  assert.ok(!r.isError, JSON.stringify(r.content));
+  const pdf = r.content.find((c) => c.type === 'resource').resource;
+  assert.equal(pdf.mimeType, 'application/pdf');
+  assert.equal(Buffer.from(pdf.blob, 'base64').subarray(0, 5).toString(), '%PDF-');
+});
+
+test('drill_render returns an SVG image', async () => {
+  const r = await client.callTool({ name: 'drill_render', arguments: { rows: [{ a: 'FHT from FH to middle', b: 'Block to BH' }], language: 'en' } });
+  assert.ok(!r.isError, JSON.stringify(r.content));
+  const img = r.content.find((c) => c.type === 'image');
+  assert.equal(img.mimeType, 'image/svg+xml');
+  assert.match(Buffer.from(img.data, 'base64').toString(), /^<svg/);
+});
+
+test('drill_render reports notation errors as tool errors', async () => {
+  const r = await client.callTool({ name: 'drill_render', arguments: { rows: [{ a: 'VHT in Mittte' }] } });
+  assert.equal(r.isError, true);
+  assert.match(r.content[0].text, /Mitte/);
+});
+
+test('drill_check needs exactly one of rows and sequence', async () => {
+  const r = await client.callTool({ name: 'drill_check', arguments: {} });
+  assert.equal(r.isError, true);
+});
+
+test('resources and prompts resolve', async () => {
+  const notation = await client.readResource({ uri: 'tt-hub://drills/notation/en' });
+  assert.match(notation.contents[0].text, /Notation/);
+  const examples = JSON.parse((await client.readResource({ uri: 'tt-hub://drills/examples/de' })).contents[0].text);
+  assert.ok(examples.length > 3);
+  const prompt = await client.getPrompt({ name: 'design_drill', arguments: { goal: 'footwork' } });
+  assert.match(prompt.messages[0].content.text, /drill_check/);
+});
+
+test('serves the server card, matching agents/server-card.json for the public URL', async () => {
+  const res = await fetch(`${base}/mcp/server-card`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'application/mcp-server-card+json');
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  assert.match((await res.json()).remotes[0].url, /\/mcp$/);
+  const published = JSON.parse(fs.readFileSync(new URL('../../agents/server-card.json', import.meta.url)));
+  assert.deepEqual(serverCard('https://flocksserver.de/mcp'), published);
+});
+
+test('rejects foreign Host headers', async () => {
+  const status = await new Promise((resolve, reject) => {
+    http.get(`${base}/mcp/server-card`, { headers: { Host: 'evil.example' } }, (res) => { res.resume(); resolve(res.statusCode); }).on('error', reject);
+  });
+  assert.equal(status, 403);
+});
