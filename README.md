@@ -11,6 +11,7 @@ Landing page and shared shell for the flocksserver table tennis tools
   language switch; embeddable in any tool with one `<script type="module">` tag
 - `site/assets/` – previews of the tools
 - `site/llms.txt` – overview for language models
+- `mcp/` – MCP server for the tools (tournaments, drills), see [mcp/README.md](mcp/README.md)
 - `agents/` – prepared agent discovery files (AI Catalog, Poppy, MCP Server Card);
   go live once the MCP server runs, see [docs/agents.md](docs/agents.md) (German)
 
