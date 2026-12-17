@@ -148,7 +148,8 @@ composer.addEventListener("submit", (e) => {
 document.addEventListener("click", async (e) => {
   const btn = e.target.closest("[data-copy]");
   if (!btn) return;
-  const text = document.getElementById(btn.dataset.copy).textContent.trim();
+  const el = document.getElementById(btn.dataset.copy);
+  const text = (el.querySelector(`[data-l="${lang()}"]`) ?? el).textContent.trim();
   try {
     await navigator.clipboard.writeText(text);
     const old = btn.innerHTML;
