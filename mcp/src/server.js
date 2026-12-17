@@ -9,8 +9,8 @@ import { drillDesignerUrl, matchGeneratorUrl } from './links.js';
 export const SERVER_INFO = { name: 'tt-hub', title: 'TT-Hub', version: '0.1.0' };
 
 const INSTRUCTIONS = `Table tennis tools for clubs (TT-Hub by flocksserver).
-- Social tournaments (club championships, fun tournaments): tournament_plan builds rounds where partners and opponents change every round and nobody meets anybody twice where possible; tournament_sheets prints route cards (one per player) or referee sheets as PDF. Both use the same engine as https://ttc-match-generator.flocksserver.de/.
-- Training drills: drill_render draws a drill written in the coaching shorthand of the Drill Designer (https://flocksserver.github.io/tt-exercises-vis/) as an SVG table diagram, drill_check only validates it. Read tt-hub://drills/notation/en (or /de) for the grammar before writing drills.
+- Social tournaments (club championships, fun tournaments): tournament_plan builds rounds where partners and opponents change every round and nobody meets anybody twice where possible; tournament_sheets prints route cards (one per player) or referee sheets as PDF. Both use the same engine as https://tt.flocksserver.de/turnier/.
+- Training drills: drill_render draws a drill written in the coaching shorthand of the Drill Designer (https://tt.flocksserver.de/training/) as an SVG table diagram, drill_check only validates it. Read tt-hub://drills/notation/en (or /de) for the grammar before writing drills.
 Everything is computed on request and nothing is stored.`;
 
 const language = z.enum(['de', 'en']).default('de').describe('Language of names, labels and messages');

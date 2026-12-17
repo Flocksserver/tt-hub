@@ -26,9 +26,12 @@ const HUB = hubMeta ? hubMeta.content.trim() : new URL("../", import.meta.url).h
 
 const BRAND = { de: "TT-Hub", en: "TT-Hub" };
 
+// The tools live on the hub (/training/, /turnier/); pages without a hub link to the live one.
+const SITE = HUB || "https://tt.flocksserver.de/";
+
 const NAV = [
-  { id: "training", href: "https://flocksserver.github.io/tt-exercises-vis/", de: "Training", en: "Training" },
-  { id: "turnier", href: "https://ttc-match-generator.flocksserver.de/", de: "Turnier", en: "Tournament" },
+  { id: "training", href: `${SITE}training/`, de: "Training", en: "Training" },
+  { id: "turnier", href: `${SITE}turnier/`, de: "Turnier", en: "Tournament" },
   { id: "regeln", href: HUB && `${HUB}#spielbetrieb`, de: "Spielbetrieb", en: "Leagues" },
 ].filter(n => n.href);
 

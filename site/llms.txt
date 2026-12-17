@@ -6,8 +6,8 @@ The tools run in the browser. Everything is computed client-side; nothing is sto
 
 ## Tools
 
-- [Drill Designer](https://flocksserver.github.io/tt-exercises-vis/): Turns a drill in coaching shorthand (e.g. `VHT aus VH in Mitte`, `FHT from FH to middle`) into table diagrams with ball-path arrows; exports PNG or SVG.
-- [Match Generator](https://ttc-match-generator.flocksserver.de/): Builds social tournaments (doubles or singles) where nobody meets anybody twice where possible; prints route cards with playing cards and referee sheets as PDF.
+- [Drill Designer](https://tt.flocksserver.de/training/): Turns a drill in coaching shorthand (e.g. `VHT aus VH in Mitte`, `FHT from FH to middle`) into table diagrams with ball-path arrows; exports PNG or SVG.
+- [Match Generator](https://tt.flocksserver.de/turnier/): Builds social tournaments (doubles or singles) where nobody meets anybody twice where possible; prints route cards with playing cards and referee sheets as PDF.
 - [WO/AB(C) app for iOS](https://apps.apple.com/de/app/wo-ab-c/id1517831094): The DTTB competition rules (WO) merged with the TTVN regulations (AB), searchable.
 - [WO/AB(C) app for Android](https://play.google.com/store/apps/details?id=ttvn.flocksserver.de.ttvn_jahrbuch_app): Same app for Android.
 

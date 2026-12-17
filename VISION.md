@@ -36,8 +36,8 @@ Es gibt drei Bereiche, die sich am Vereinsalltag orientieren:
 
 ```
 tt.flocksserver.de/                Startseite (dieses Repo)
-├── #training  → Drill Designer    flocksserver.github.io/tt-exercises-vis/
-├── #turnier   → Match Generator   ttc-match-generator.flocksserver.de
+├── #training  → Drill Designer    tt.flocksserver.de/training/
+├── #turnier   → Match Generator   tt.flocksserver.de/turnier/
 ├── #regeln    → WO/AB(C)-App      App Store / Google Play
 ├── /blog/     → Anleitungen + Neuigkeiten (aus altem Jekyll-Blog übernommen)
 ├── /ueber/    → Über mich + Projekte (alte Homepage-Inhalte)
@@ -49,7 +49,7 @@ flocksserver.de/                   alte Homepage bleibt
 └── /ytplayer.html                 MUSS bleiben (WO/AB-iOS-App)
 ```
 
-Später sollen die Werkzeuge einheitliche Adressen bekommen, z. B. `tt.flocksserver.de/drills/` und `tt.flocksserver.de/turnier/`.
+Die Werkzeuge laufen auf dem Hub unter `tt.flocksserver.de/training/` und `tt.flocksserver.de/turnier/`; Header und kompakter Footer bleiben beim Wechsel stehen (View Transitions).
 Das ist erst nötig, wenn die Hülle überall eingebaut ist.
 Bis dahin verlinkt die Startseite auf die bestehenden Adressen.
 
