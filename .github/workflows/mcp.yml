@@ -87,6 +87,10 @@ jobs:
           curl -fsS http://localhost/spielbetrieb/ | grep -q 'nur Niedersachsen'
           curl -fsS http://localhost/spielbetrieb/glossar/ | grep -q 'nur Niedersachsen'
           curl -fsS http://localhost/spielbetrieb/regelwerk/ | grep -q 'id="WO-H-2.1.2"'
+          test "$(curl -fsS -o /dev/null -w '%{content_type}' http://localhost/spielbetrieb/manifest.webmanifest)" = 'application/manifest+json'
+          curl -fsSI http://localhost/spielbetrieb/sw.js | grep -qi '^cache-control: no-cache'
+          # every file the service worker precaches must exist
+          for u in $(sed -n '/^const PRECACHE/,/^];/p' ../site/spielbetrieb/sw.js | grep -o '"/[^"]*"' | tr -d '"'); do curl -fsS -o /dev/null "http://localhost$u" || { echo "missing $u"; exit 1; }; done
           curl -fsS http://localhost/spielbetrieb/glossar.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["terms"]) > 100'
           test "$(curl -fsS -o /dev/null -w '%{content_type}' http://localhost/spielbetrieb/ics/fristen-verein.ics)" = 'text/calendar; charset=utf-8'
           curl -fsS http://localhost/spielbetrieb/fristen.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["fristen"]) > 0'

@@ -1,0 +1,22 @@
+{
+  "name": "WO/AB(C) – Spielbetrieb Niedersachsen",
+  "short_name": "WO/AB",
+  "description": "Wettspielordnung mit den Ausführungsbestimmungen des TTVN, Fristen und Glossar – auch offline.",
+  "lang": "de",
+  "id": "/spielbetrieb/",
+  "start_url": "/spielbetrieb/regelwerk/",
+  "scope": "/spielbetrieb/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5aa31e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Regelwerk", "url": "/spielbetrieb/regelwerk/" },
+    { "name": "Fristen", "url": "/spielbetrieb/" },
+    { "name": "Glossar", "url": "/spielbetrieb/glossar/" }
+  ]
+}

@@ -13,6 +13,8 @@ Landing page and shared shell for the flocksserver table tennis tools
 - `site/spielbetrieb/regelwerk/` – WO with the AB of the TTVN from the eBook of the WO/AB(C) app, with an anchor per paragraph;
   rebuild with `python3 scripts/regelwerk.py <app>/android/src/main/assets/eBookApp.html` (needs `bs4`). The MCP tool
   `rules_text` reads `ziffern.json`.
+- `/spielbetrieb/` is also an installable web app (`manifest.webmanifest`, `sw.js`): rules, deadlines and glossary
+  work offline; bump `CACHE` in `sw.js` when the precache list changes.
 - `site/index.html` + `site/home.js` – start page (dashboard with tournament planner, drill composer,
   command palette ⌘K), German and English in one file (`data-l="de|en"`)
 - `site/shell/tokens.css` – shared design tokens (colors, type, spacing, dark mode, pillar accents)

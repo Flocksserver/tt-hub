@@ -60,3 +60,9 @@ a.d-src:hover { color: var(--accent); text-decoration: underline; }
 .subnav a { padding: 4px 12px; border-radius: var(--tt-radius-pill); text-decoration: none; font-size: var(--tt-text-sm); font-weight: 600;
   border: 1px solid var(--tt-line); color: var(--tt-muted); }
 .subnav a[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+/* Install / offline (pwa.js) */
+.subnav { flex-wrap: wrap; align-items: center; }
+.pwa { margin-left: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--tt-text-sm); }
+.pwa-ok { color: var(--tt-muted); }
+.pwa-hint { flex-basis: 100%; text-align: right; color: var(--tt-muted); font-size: var(--tt-text-xs); }
