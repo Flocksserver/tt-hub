@@ -1,0 +1,75 @@
+/* /spielbetrieb/regelwerk/: the WO with the AB of the TTVN, markup of the app eBook (scripts/regelwerk.py). */
+.rw-hero { padding-bottom: var(--tt-s4); }
+.rw-hero h1 { margin-bottom: var(--tt-s2); }
+.rw { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--tt-s6); align-items: start; }
+@media (max-width: 960px) { .rw { grid-template-columns: minmax(0, 1fr); gap: var(--tt-s3); } }
+
+/* Contents */
+.rw-toc { position: sticky; top: calc(var(--tt-header-h) + var(--tt-s3)); max-height: calc(100vh - var(--tt-header-h) - var(--tt-s5));
+  overflow: auto; font-size: var(--tt-text-sm); overscroll-behavior: contain; }
+@media (max-width: 960px) { .rw-toc { position: static; max-height: none; overflow: visible; } }
+.rw-toc-box > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+@media (min-width: 961px) { .rw-toc-box > summary { display: none; } }
+.rw-toc ol { list-style: none; margin: 0; padding: 0; }
+.rw-toc li { margin: 0; }
+.rw-toc a { display: inline-block; padding: 3px 0; text-decoration: none; color: var(--tt-ink); }
+.rw-toc a:hover { color: var(--accent); }
+.rw-toc a.is-active { color: var(--accent); font-weight: 600; }
+.rw-toc details details summary { cursor: pointer; list-style-position: outside; }
+.rw-toc details details ol { padding-left: var(--tt-s3); border-left: 1px solid var(--tt-line); margin: 2px 0 6px 4px; }
+.rw-toc details details ol a { color: var(--tt-muted); }
+.nds-tag { margin-left: 6px; font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: var(--tt-radius-pill); background: var(--tt-warn-soft); }
+.rw-app { display: grid; gap: 2px; margin-top: var(--tt-s4); padding: var(--tt-s3); border: 1px solid var(--tt-line); border-radius: var(--tt-radius-sm); }
+
+/* Search */
+.rw-search { position: sticky; top: var(--tt-header-h); z-index: 3; display: flex; gap: 6px; align-items: center;
+  padding: var(--tt-s2) 0; background: var(--tt-bg); }
+.rw-search .tt-input { flex: 1; min-width: 0; }
+.rw-search #hits { white-space: nowrap; }
+::highlight(rw-hit) { background: #ffe066; color: #000; }
+::highlight(rw-current) { background: #ff9f1c; color: #000; }
+
+/* Document */
+.rw-doc { font-size: 15px; line-height: 1.55; }
+.rw-doc h2 { font-size: var(--tt-h2); margin: var(--tt-s7) 0 var(--tt-s3); scroll-margin-top: 150px; }
+.rw-doc h2.nds::after { content: "nur Niedersachsen"; margin-left: 10px; vertical-align: middle; font-size: 12px; font-weight: 600;
+  padding: 2px 8px; border-radius: var(--tt-radius-pill); background: var(--tt-warn-soft); }
+.rw-doc .row { display: flex; flex-wrap: wrap; gap: 0 var(--tt-s3); padding: 3px 0; scroll-margin-top: 150px; }
+.rw-doc .spalte { min-width: 0; }
+.rw-doc .spalteEins { flex: 0 0 5.5em; color: var(--tt-muted); font-variant-numeric: tabular-nums; }
+.rw-doc .spalteZwei { flex: 1 1 0; }
+.rw-doc .headerRow { font-size: var(--tt-h2); font-weight: 700; margin-top: var(--tt-s7); padding-bottom: var(--tt-s2); border-bottom: 2px solid var(--accent); }
+.rw-doc .headerRow .spalteEins { color: var(--accent); }
+.rw-doc .subheaderRow { font-size: var(--tt-text-lg); font-weight: 700; margin-top: var(--tt-s5); }
+.rw-doc .subheaderRow .spalteEins { color: var(--tt-ink); }
+.rw-doc .row.ab { background: var(--tt-warn-soft); box-shadow: -6px 0 0 var(--tt-warn-soft), 6px 0 0 var(--tt-warn-soft); border-left: 3px solid var(--tt-warn); }
+.rw-doc .row.ab > .spalteEins { padding-left: 4px; }
+.rw-doc .row.ab[id^="AB-"] > .spalteEins::after { content: "AB"; display: block; font-size: 11px; font-weight: 700; color: var(--tt-warn); }
+.rw-doc .pin { color: inherit; text-decoration: none; }
+.rw-doc .pin:hover { color: var(--accent); text-decoration: underline; }
+.rw-doc .row:target, .rw-doc .row.flash { animation: rw-flash 2.4s ease-out; }
+@keyframes rw-flash { 0%, 30% { background: var(--accent-soft); } }
+.rw-doc .ttvn_plain, .rw-doc .dttb_plain { margin: 2px 0; }
+.rw-doc .ttvn_plain { padding: 2px 6px; background: var(--tt-warn-soft); border-radius: 4px; }
+.rw-doc .timestamp { font-style: italic; color: var(--tt-muted); display: block; margin: 4px 0; }
+.rw-doc .video { font-size: var(--tt-text-xs); font-weight: 600; margin-left: 6px; white-space: nowrap; }
+.rw-doc .video::before { content: "▶ "; }
+.rw-doc .toc { display: none; }
+.rw-doc .goSubHeadTable, .rw-doc .goSubHeadTableAbschnitt, .rw-doc .altersklasseSubHeader { font-weight: 700; font-size: var(--tt-text-lg); margin-top: var(--tt-s4); }
+.rw-doc .goBoldHead { font-weight: 700; margin-top: var(--tt-s3); }
+.rw-doc .goTableHinweis { font-style: italic; }
+.rw-doc .row:has(> [class*="spalteGoTable7"]), .rw-doc .row:has(> [class*="goRowHead"]) { flex-wrap: nowrap; border-bottom: 1px solid var(--tt-line); }
+.rw-doc [class*="spalteGoTable7Col"], .rw-doc [class*="goRowHead"] { flex: 0 0 7%; text-align: center; }
+.rw-doc .spalteGoTable7ColEins, .rw-doc .goRowHeadEins { text-align: left; }
+.rw-doc .spalteGoTable7ColZwei, .rw-doc .goRowHeadZwei { flex: 1 1 0; text-align: left; }
+.rw-doc .spalteGoTable7ColDrei, .rw-doc .goRowHeadDrei { flex-basis: 11%; }
+.rw-doc .spalteGoTable3ColEins { flex: 0 0 4em; } .rw-doc .spalteGoTable3ColZwei { flex: 1 1 0; } .rw-doc .spalteGoTable3ColDrei { flex: 0 0 18%; text-align: center; }
+.rw-doc .spalteGoGliederungEins, .rw-doc .spalteGoErklaerungEins, .rw-doc .spalteEinsAk { flex: 0 0 22%; }
+.rw-doc .spalteGoGliederungZwei, .rw-doc .spalteGoErklaerungZwei, .rw-doc .spalteZweiAk { flex: 1 1 0; }
+.rw-doc .spalteEinsRuDoGliederung { flex: 0 0 2.5em; } .rw-doc .spalteZweiRuDoGliederung { flex: 1 1 0; }
+@media (max-width: 560px) {
+  .rw-doc { font-size: 15px; }
+  .rw-doc .spalteEins { flex-basis: 4.2em; }
+  .rw-doc .row:has(> [class*="spalteGoTable7"]), .rw-doc .row:has(> [class*="goRowHead"]) { font-size: 12px; gap: 0 4px; }
+}
+@media print { .rw-toc, .rw-search, tt-header, tt-footer, .subnav { display: none !important; } .rw { display: block; } }

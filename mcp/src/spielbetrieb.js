@@ -9,6 +9,10 @@ const DIR = process.env.SPIELBETRIEB_DIR
   || path.join(path.dirname(fileURLToPath(import.meta.url)), '../../site/spielbetrieb');
 export const SPIELBETRIEB_URL = 'https://tt.flocksserver.de/spielbetrieb/';
 export const GLOSSARY_URL = `${SPIELBETRIEB_URL}glossar/`;
+export const RULES_URL = `${SPIELBETRIEB_URL}regelwerk/`;
+/** "WO H 2.1.2" -> anchor id of the rules page */
+export const anchorOf = (ref) => ref.trim().replace(/\s*\((\d+)\)$/, '--$1').replace(/\s+/g, '-');
+export const ruleUrl = (ref) => `${RULES_URL}#${anchorOf(ref)}`;
 export const SCOPE = 'The WO (Wettspielordnung of the DTTB) applies in all of Germany. The AB (Ausführungsbestimmungen) are those of the TTVN, the table tennis association of Lower Saxony (Niedersachsen): they and all deadlines here apply only in Lower Saxony. Explanations are summaries, not the rule text; only the original text is binding.';
 
 const cache = new Map();
@@ -47,7 +51,7 @@ export function lookupTerms({ query, origin, limit = 5 }) {
       scope: t.herkunft === 'AB' ? 'Lower Saxony only (TTVN)' : 'nationwide (DTTB)',
       explanation: t.erklaerung,
       aliases: t.aliase,
-      paragraphs: t.fundstellen,
+      paragraphs: t.fundstellen.map((ref) => ({ ref, url: ruleUrl(ref) })),
       related: Object.fromEntries(Object.entries(t.beziehungen)
         .map(([label, ids]) => [label, ids.map((id) => byId.get(id)?.begriff).filter(Boolean)])),
       url: `${GLOSSARY_URL}#b-${t.id}`,
@@ -97,7 +101,51 @@ export function upcomingDeadlines({ group, from, days = 60 }) {
       ...(f.folge ? { consequence: f.folge } : {}),
       ...(f.zustaendig ? { responsible: f.zustaendig } : {}),
       paragraph: f.fundstelle,
+      paragraphUrl: ruleUrl(f.fundstelle),
     })),
     calendars: data.kalender.map((k) => ({ addressee: k.rolle || 'all', url: `${SPIELBETRIEB_URL}ics/${k.file}` })),
   };
+}
+
+const MAX_TEXT = 8000;
+
+/**
+ * Wording of a paragraph ("WO H 2.1.2", "AB A 14 j", "H 2.1.2", "AB A 14") with the blocks that belong
+ * to it: its sub-units, repeated blocks and the AB of the TTVN on it. Falls back to the enclosing paragraph.
+ */
+export function rulesText({ ref }) {
+  const data = load('regelwerk/ziffern.json');
+  const m = ref.trim().match(/^(WO|AB)?\s*([A-M])(?:\s+(.*))?$/i);
+  if (!m) return null;
+  const origin = (m[1] || 'WO').toUpperCase();
+  const requested = anchorOf(`${origin} ${m[2].toUpperCase()} ${m[3] ?? ''}`.trim());
+  const strip = (id) => id.replace(/--\d+$/, '');
+  const within = (id, base) => {
+    const b = strip(id);
+    return b === base || b.startsWith(`${base}-`) || b.startsWith(`${base}.`);
+  };
+  const parent = (id) => {
+    if (/--\d+$/.test(id)) return strip(id);
+    const last = id.slice(id.lastIndexOf('-') + 1);
+    if (last.includes('.') && !/^[A-M]$/.test(last)) return id.slice(0, id.lastIndexOf('.'));
+    return id.includes('-') ? id.slice(0, id.lastIndexOf('-')) : '';
+  };
+  // the requested paragraph, else its AB form, else the nearest enclosing one that exists
+  let base = strip(requested);
+  const exists = (b) => data.ziffern.some((z) => within(z.id, b));
+  if (!exists(base) && origin === 'WO' && exists(base.replace(/^WO-/, 'AB-'))) base = base.replace(/^WO-/, 'AB-');
+  while (base && !exists(base)) base = parent(base);
+  if (!/^(WO|AB)-[A-M]/.test(base)) return null;
+  const abOn = base.startsWith('WO-') ? `AB-${base.slice(3)}` : null;
+  const blocks = [];
+  let length = 0;
+  let truncated = false;
+  for (const z of data.ziffern) {
+    if (!within(z.id, base) && !(abOn && within(z.id, abOn))) continue;
+    if (length + z.text.length > MAX_TEXT) { truncated = true; break; }
+    length += z.text.length;
+    blocks.push({ ref: z.ref, origin: z.origin, scope: z.origin === 'AB' ? 'Lower Saxony only (TTVN)' : 'nationwide (DTTB)', text: z.text, url: ruleUrl(z.ref) });
+  }
+  const found = base.replace(/-/g, ' ');
+  return { stand: data.stand, requested: ref, found, exact: base === strip(requested), url: ruleUrl(found), truncated, blocks };
 }

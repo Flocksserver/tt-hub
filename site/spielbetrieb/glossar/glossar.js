@@ -18,6 +18,12 @@ const state = { q: "", origin: "", kind: "" };
 
 const fold = (s) => s.toLowerCase().replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "");
 const letter = (s) => { const c = fold(s)[0] ?? "#"; return /[a-z]/.test(c) ? c.toUpperCase() : "#"; };
+const ruleLink = (ref) => {
+  const a = document.createElement("a");
+  a.href = `../regelwerk/#${ref.trim().replace(/\s*\((\d+)\)$/, "--$1").replace(/\s+/g, "-")}`;
+  a.textContent = ref;
+  return a;
+};
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 function origin(term) {
@@ -38,7 +44,11 @@ function entry(term) {
     const more = el("details", "more");
     more.append(el("summary", null, t("Fundstellen und Zusammenhänge", "Sources and related terms")));
     const dl = el("dl", "facts");
-    if (term.fundstellen.length) dl.append(el("dt", null, t("Fundstellen", "Sources")), el("dd", "src", term.fundstellen.join(" · ")));
+    if (term.fundstellen.length) {
+      const dd = el("dd", "src links");
+      dd.append(...term.fundstellen.map(ruleLink));
+      dl.append(el("dt", null, t("Fundstellen", "Sources")), dd);
+    }
     for (const [label, ids] of rel) {
       const dd = el("dd", "links");
       for (const id of ids) {
