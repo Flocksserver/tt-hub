@@ -35,17 +35,21 @@ Es gibt drei Bereiche, die sich am Vereinsalltag orientieren:
 ## Informationsarchitektur
 
 ```
-flocksserver.de/                   Startseite (dieses Repo)
+tt.flocksserver.de/                Startseite (dieses Repo)
 ├── #training  → Drill Designer    flocksserver.github.io/tt-exercises-vis/
 ├── #turnier   → Match Generator   ttc-match-generator.flocksserver.de
 ├── #regeln    → WO/AB(C)-App      App Store / Google Play
 ├── /blog/     → Anleitungen + Neuigkeiten (aus altem Jekyll-Blog übernommen)
 ├── /ueber/    → Über mich + Projekte (alte Homepage-Inhalte)
-├── /impressum.html, /datenschutz.html
+├── /mcp       → MCP-Server für KI-Agenten (siehe docs/agents.md)
+└── /.well-known/ai-catalog.json, poppy.json, /llms.txt
+
+flocksserver.de/                   alte Homepage bleibt
+├── /impressum.html, /datenschutz.html   (TT-Hub verlinkt dorthin)
 └── /ytplayer.html                 MUSS bleiben (WO/AB-iOS-App)
 ```
 
-Später sollen die Werkzeuge einheitliche Adressen bekommen, z. B. `flocksserver.de/drills/` und `flocksserver.de/turnier/`.
+Später sollen die Werkzeuge einheitliche Adressen bekommen, z. B. `tt.flocksserver.de/drills/` und `tt.flocksserver.de/turnier/`.
 Das ist erst nötig, wenn die Hülle überall eingebaut ist.
 Bis dahin verlinkt die Startseite auf die bestehenden Adressen.
 
@@ -124,5 +128,10 @@ Sie unter eigener Marke zu verlinken ist unkritisch, die Inhalte selbst zu zeige
 
 ## Offene Entscheidungen
 
-- **Adresse:** `flocksserver.de` (Startseite ersetzt alte Homepage) oder `tt.flocksserver.de` (alte Homepage bleibt).
-- **Hosting der Startseite:** GitHub Pages (wie die Werkzeuge) oder der neue Server.
+- **Server:** neuer VPS oder Update des alten. Das Deploy-Paket in [`deploy/`](deploy/README.md) läuft auf jedem Linux-Server mit Docker.
+
+## Entschieden
+
+- **Adresse:** `tt.flocksserver.de` (17.12.2026). Die alte Homepage auf `flocksserver.de` bleibt.
+- **Hosting:** Startseite und MCP-Server zusammen auf dem Server, hinter Caddy.
+  Der MCP-Server braucht ohnehin einen Server, und GitHub Pages ginge für das private Repo nur mit Bezahl-Plan.

@@ -2,13 +2,13 @@
   "protocol_version": "1.0",
   "organization": {
     "name": "TT-Hub (flocksserver)",
-    "domain": "flocksserver.de",
-    "logo_uri": "https://flocksserver.de/assets/favicon.svg"
+    "domain": "tt.flocksserver.de",
+    "logo_uri": "https://tt.flocksserver.de/assets/favicon.svg"
   },
   "apis": [
     {
       "type": "mcp",
-      "url": "https://flocksserver.de/mcp",
+      "url": "https://tt.flocksserver.de/mcp",
       "description": "Public table tennis tools without sign-in: tournament schedules and sheets, drill diagrams."
     }
   ]

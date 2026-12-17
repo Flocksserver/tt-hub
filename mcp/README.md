@@ -37,6 +37,7 @@ All tools are read-only. Limits:
 | Drill rows | 30 |
 
 A tournament call runs in its own worker thread and stops after 20 s.
+At most `TOURNAMENT_WORKERS` calls run at once; up to 16 more wait, after that the tool answers "busy".
 
 ## Run
 
@@ -62,6 +63,7 @@ Environment variables:
 | `PORT` | `8080` | Port the server listens on |
 | `HOST` | `127.0.0.1` | Bind address. The Docker image sets `0.0.0.0` |
 | `PUBLIC_URL` | `http://localhost:PORT/mcp` | Public URL of the endpoint; goes into the Server Card |
+| `TOURNAMENT_WORKERS` | `2` | Tournament calculations at the same time |
 | `ALLOWED_HOSTS` | host of `PUBLIC_URL`, `localhost`, `127.0.0.1` | Comma-separated `Host` header allowlist; other hosts get 403 |
 
 Local clients can use stdio instead:
@@ -74,7 +76,7 @@ Local clients can use stdio instead:
 
 ```bash
 docker build -t tt-hub-mcp .
-docker run --rm -p 8080:8080 -e PUBLIC_URL=https://flocksserver.de/mcp tt-hub-mcp
+docker run --rm -p 8080:8080 -e PUBLIC_URL=https://tt.flocksserver.de/mcp tt-hub-mcp
 ```
 
 The first stage builds the engines from the commits pinned in `scripts/build-engines.sh`.
@@ -85,4 +87,4 @@ To update an engine, change the pin, run `npm run engines` and `npm test`.
 The server speaks MCP `2025-11-25`, `2025-06-18` and `2025-03-26`.
 That is the set that `NodeStreamableHTTPServerTransport` of SDK 2.5 accepts.
 The stateless revision `2026-07-28` is not supported yet.
-`agents/server-card.json` must equal `serverCard('https://flocksserver.de/mcp')`; a test checks this.
+`agents/server-card.json` must equal `serverCard('https://tt.flocksserver.de/mcp')`; a test checks this.

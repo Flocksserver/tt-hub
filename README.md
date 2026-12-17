@@ -12,8 +12,9 @@ Landing page and shared shell for the flocksserver table tennis tools
 - `site/assets/` – previews of the tools
 - `site/llms.txt` – overview for language models
 - `mcp/` – MCP server for the tools (tournaments, drills), see [mcp/README.md](mcp/README.md)
-- `agents/` – prepared agent discovery files (AI Catalog, Poppy, MCP Server Card);
-  go live once the MCP server runs, see [docs/agents.md](docs/agents.md) (German)
+- `site/.well-known/` – agent discovery (AI Catalog, Poppy), see [docs/agents.md](docs/agents.md) (German)
+- `agents/server-card.json` – checked copy of the MCP Server Card the server serves
+- `deploy/` – Caddy + MCP server with Docker Compose for `tt.flocksserver.de`, see [deploy/README.md](deploy/README.md)
 
 ## Run locally
 
