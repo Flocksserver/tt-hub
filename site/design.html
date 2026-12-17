@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>TT-Hub – Design-System</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shell/tokens.css">
+  <link rel="stylesheet" href="shell/ui.css">
+  <script type="module" src="shell/tt-shell.js"></script>
+  <style>
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .swatch { border: 1px solid var(--tt-line); border-radius: var(--tt-radius-sm); overflow: hidden; font-size: 13px; }
+    .swatch div { height: 48px; }
+    .swatch span { display: block; padding: 6px 8px; font-family: var(--tt-mono); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-pillar="training">
+  <tt-header></tt-header>
+
+  <section class="tt-hero">
+    <div class="tt-wrap tt-wrap--tool">
+      <span class="tt-tag">Design-System</span>
+      <h1>Eine Designwelt für alle Werkzeuge</h1>
+      <p>Tokens in <code>shell/tokens.css</code>, Komponenten in <code>shell/ui.css</code>, Kopf- und Fußzeile in
+        <code>shell/tt-shell.js</code>. Diese Seite zeigt alles live, hell und dunkel (Systemeinstellung).</p>
+    </div>
+  </section>
+
+  <main class="tt-main">
+    <div class="tt-wrap tt-wrap--tool">
+      <section class="tt-card">
+        <h2>Farben</h2>
+        <div class="swatches">
+          <div class="swatch"><div style="background:var(--tt-brand)"></div><span>--tt-brand</span></div>
+          <div class="swatch"><div style="background:var(--tt-training)"></div><span>--tt-training</span></div>
+          <div class="swatch"><div style="background:var(--tt-turnier)"></div><span>--tt-turnier</span></div>
+          <div class="swatch"><div style="background:var(--tt-regeln)"></div><span>--tt-regeln</span></div>
+          <div class="swatch"><div style="background:var(--tt-bg)"></div><span>--tt-bg</span></div>
+          <div class="swatch"><div style="background:var(--tt-surface)"></div><span>--tt-surface</span></div>
+          <div class="swatch"><div style="background:var(--tt-ink)"></div><span>--tt-ink</span></div>
+          <div class="swatch"><div style="background:var(--tt-muted)"></div><span>--tt-muted</span></div>
+          <div class="swatch"><div style="background:var(--tt-danger)"></div><span>--tt-danger</span></div>
+          <div class="swatch"><div style="background:var(--tt-warn)"></div><span>--tt-warn</span></div>
+        </div>
+        <h3>Akzent je Bereich</h3>
+        <div class="row">
+          <span class="tt-tag" data-pillar="training">Training</span>
+          <span class="tt-tag" data-pillar="turnier">Turnier</span>
+          <span class="tt-tag" data-pillar="regeln">Regeln</span>
+        </div>
+      </section>
+
+      <section class="tt-card">
+        <h2>Schrift</h2>
+        <p style="font-size:var(--tt-display);font-weight:700;margin:0;letter-spacing:-.02em">Display 54</p>
+        <p style="font-size:var(--tt-h1);font-weight:700;margin:0">Überschrift 1</p>
+        <p style="font-size:var(--tt-h2);font-weight:700;margin:0">Überschrift 2</p>
+        <p style="font-size:var(--tt-h3);font-weight:600;margin:0">Überschrift 3</p>
+        <p style="margin:8px 0 0">Fließtext 16 – Roboto, selbst gehostet. <span class="tt-muted">Nebentext in --tt-muted.</span></p>
+      </section>
+
+      <section class="tt-card">
+        <h2>Buttons und Chips</h2>
+        <div class="tt-actions">
+          <button class="tt-btn tt-btn--primary" type="button">Primär</button>
+          <button class="tt-btn" type="button">Sekundär</button>
+          <button class="tt-btn tt-btn--quiet" type="button">Leise</button>
+          <button class="tt-btn tt-btn--sm" type="button">+ Klein</button>
+          <button class="tt-btn tt-btn--icon" type="button" aria-label="Entfernen">✕</button>
+          <button class="tt-btn tt-btn--primary" type="button" disabled>Deaktiviert</button>
+        </div>
+        <div class="row" data-pillar="turnier">
+          <button class="tt-btn tt-btn--primary" type="button">Primär im Turnier</button>
+          <button class="tt-chip" type="button">Chip</button>
+          <button class="tt-chip" type="button" aria-pressed="true">Gewählt</button>
+        </div>
+      </section>
+
+      <section class="tt-card">
+        <h2>Formular</h2>
+        <div class="tt-tabs" role="tablist">
+          <button class="tt-tab" role="tab" aria-selected="true" type="button">Tabelle</button>
+          <button class="tt-tab" role="tab" aria-selected="false" type="button">Sequenz</button>
+        </div>
+        <div class="grid2">
+          <label class="tt-field"><span class="tt-label">Eingabe</span>
+            <input class="tt-input" value="VHT aus VH in Mitte"><span class="tt-hint">Hinweis zum Feld</span></label>
+          <label class="tt-field"><span class="tt-label">Fehler</span>
+            <input class="tt-input is-invalid" value="VHT in Mittte"><span class="tt-hint tt-hint--error">Meinten Sie „Mitte“?</span></label>
+        </div>
+        <label class="tt-check"><input type="checkbox" checked> Balleimer (Zuspiel)</label>
+      </section>
+
+      <section class="tt-card">
+        <h2>Hinweise und Papier</h2>
+        <div class="tt-notice">✓ Perfekt: Niemand trifft jemanden zweimal.</div>
+        <p></p>
+        <div class="tt-notice tt-notice--warn">Hinweis: „aus Mitte“ passt nicht zum Ballverlauf.</div>
+        <p></p>
+        <div class="tt-paper" style="padding:24px;text-align:center">Grafiken liegen auf weißem Papier, auch im Dunkelmodus.</div>
+      </section>
+    </div>
+  </main>
+
+  <tt-footer></tt-footer>
+</body>
+</html>
