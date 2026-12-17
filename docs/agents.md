@@ -15,31 +15,29 @@ Stand der Recherche: 17.12.2026. Die meisten Standards sind noch Entwürfe und w
 | Standard | Ort | Status | Bei uns |
 |---|---|---|---|
 | [llms.txt](https://llmstxt.org/) | `/llms.txt` | Community-Format v2.1 | **fertig:** `site/llms.txt` |
-| [AI Catalog](https://github.com/Agent-Card/ai-catalog) / [ARD](https://agenticresourcediscovery.org/spec/) | `/.well-known/ai-catalog.json` | Entwurf (ARD v0.91), von MCP als Einstieg empfohlen | **vorbereitet:** `agents/well-known/ai-catalog.json` |
-| [MCP Server Card](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2127-mcp-server-cards.md) (SEP-2127) | `<MCP-URL>/server-card`, verlinkt aus dem AI Catalog | angenommene MCP-Erweiterung (experimentell) | **vorbereitet:** `agents/server-card.json`, wird vom MCP-Server ausgeliefert |
-| [Poppy](https://personalagentprotocol.org/docs/1.0/spec) (Personal Agent Protocol) | `/.well-known/poppy.json` | Version 1.0 | **vorbereitet:** `agents/well-known/poppy.json`. Ohne Login gültig, da öffentliche APIs auch ohne Anmeldung angeboten werden dürfen |
+| [AI Catalog](https://github.com/Agent-Card/ai-catalog) / [ARD](https://agenticresourcediscovery.org/spec/) | `/.well-known/ai-catalog.json` | Entwurf (ARD v0.91), von MCP als Einstieg empfohlen | **bereit:** `site/.well-known/ai-catalog.json` |
+| [MCP Server Card](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2127-mcp-server-cards.md) (SEP-2127) | `<MCP-URL>/server-card`, verlinkt aus dem AI Catalog | angenommene MCP-Erweiterung (experimentell) | **bereit:** liefert der MCP-Server aus, `agents/server-card.json` ist die geprüfte Kopie |
+| [Poppy](https://personalagentprotocol.org/docs/1.0/spec) (Personal Agent Protocol) | `/.well-known/poppy.json` | Version 1.0 | **bereit:** `site/.well-known/poppy.json`. Ohne Login gültig, da öffentliche APIs auch ohne Anmeldung angeboten werden dürfen |
 | [A2A Agent Card](https://a2a-protocol.org/latest/specification/) | `/.well-known/agent-card.json` | Version 1.0 | **vorerst nicht:** Eine Agent Card beschreibt einen *Agenten*, mit dem man sich unterhält (A2A-Endpunkt). Wir bieten Werkzeuge an, keinen Agenten. Eine Agent Card ohne A2A-Endpunkt wäre falsch. Sinnvoll erst, falls es einen eigenen Regel-Assistenten gibt. |
 | WebMCP (Tools direkt in der Web-Seite für Browser-Agenten) | im Seiten-JavaScript | früher Entwurf | **beobachten:** könnte später Drill Designer und Match Generator im Browser für Agenten bedienbar machen |
 
 **Gemeinsamer Nenner ist MCP.** AI Catalog und Poppy zeigen beide auf denselben MCP-Server.
 Die Server Card beschreibt ihn. llms.txt erklärt die Werkzeuge in Textform für Sprachmodelle.
 
-### Warum die Dateien noch nicht live sind
+### Wo die Dateien liegen
 
-- **Domain-Wurzel nötig:** `/.well-known/…` funktioniert nur an der Wurzel einer Domain.
-  Unter `flocksserver.github.io/tt-hub/` (GitHub-Pages-Projektseite) geht das nicht.
-  TT-Hub muss also auf `flocksserver.de` (oder einer eigenen Subdomain) laufen. Das hängt am neuen Server.
-- **Nichts Totes ankündigen:** Die vorbereiteten Dateien verweisen auf `https://flocksserver.de/mcp`.
-  Sie kommen erst nach `site/.well-known/`, wenn der MCP-Server dort antwortet.
-  `llms.txt` braucht keinen Server und kann sofort mit der Startseite live gehen.
-- **Domain im Inhalt:** Läuft TT-Hub unter einer anderen Domain, müssen `domain` in poppy.json,
-  die URLs und der `identifier` (`urn:air:<domain>:…`) angepasst werden.
+- **Domain:** `tt.flocksserver.de`. `/.well-known/…` funktioniert nur an der Wurzel einer Domain, die Subdomain erfüllt das.
+- `site/.well-known/ai-catalog.json` und `site/.well-known/poppy.json`, `site/llms.txt`: Teil der Startseite.
+- Die Server Card liefert der MCP-Server selbst unter `/mcp/server-card`; `agents/server-card.json` ist die geprüfte Kopie.
+- **Nichts Totes ankündigen:** Startseite und MCP-Server gehen über [`deploy/`](../deploy/README.md) gemeinsam live.
+  Die Dateien verweisen also nie auf einen Endpunkt, der nicht antwortet.
+- Caddy liefert `ai-catalog.json` mit `application/ai-catalog+json` und beide Dateien mit `Access-Control-Allow-Origin: *`.
 
 ## MCP-Server
 
 **Stand:** v0.1 gebaut in [`mcp/`](../mcp/README.md), mit Tests und Dockerfile, noch nicht im Netz.
 
-- **Endpunkt:** `https://flocksserver.de/mcp`, Streamable HTTP, zustandslos, ohne Anmeldung.
+- **Endpunkt:** `https://tt.flocksserver.de/mcp`, Streamable HTTP, zustandslos, ohne Anmeldung.
 - **Server Card:** `GET /mcp/server-card` mit `Content-Type: application/mcp-server-card+json` und
   `Access-Control-Allow-Origin: *`.
 - **Technik:** Node.js mit dem offiziellen MCP-SDK v2 (`@modelcontextprotocol/server`), ein Docker-Container hinter Caddy.
@@ -84,10 +82,10 @@ Dafür müssen Match Generator und Drill Designer Parameter in der URL verstehen
 
 1. **Jetzt:** `llms.txt` liegt in der Startseite, die übrigen Dateien sind vorbereitet und validiert
    (Server Card gegen `schema.json` der MCP-Erweiterung, Katalog-Einträge gegen das ARD-Schema).
-2. **Neuer Server steht:** TT-Hub auf `flocksserver.de`, damit `llms.txt` live ist.
+2. **Adresse entschieden:** `tt.flocksserver.de`; Deploy-Paket (Caddy + MCP per Docker Compose) in `deploy/`.
 3. **MCP-Server v0.1** in `mcp/`: **erledigt.** Turnier- und Drill-Tools, Ressourcen, Prompts,
    20 Tests (Engines und End-to-End mit dem MCP-Client des SDK), Docker-Image, CI-Workflow (Tests plus Docker-Build mit Smoke-Test).
-4. **Live schalten:** `ai-catalog.json` und `poppy.json` nach `site/.well-known/`, Server Card unter `/mcp/server-card`.
+4. **Live schalten:** sobald der Server steht, `deploy/` dort starten und den DNS-Eintrag von `tt.flocksserver.de` auf ihn zeigen lassen.
    Optional Eintrag in der offiziellen MCP-Registry (`server.json`).
 5. **Danach:** Deep-Links in die Web-Apps, WebMCP beobachten, A2A nur mit eigenem Agenten,
    Regel-Tools nach Zustimmung des TTVN.

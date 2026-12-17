@@ -1,0 +1,32 @@
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# MCP server (Streamable HTTP) and its server card
+	handle /mcp /mcp/* {
+		reverse_proxy mcp:8080
+	}
+
+	# Agent discovery
+	@catalog path /.well-known/ai-catalog.json
+	header @catalog Content-Type "application/ai-catalog+json"
+	@discovery path /.well-known/ai-catalog.json /.well-known/poppy.json /llms.txt
+	header @discovery {
+		Access-Control-Allow-Origin "*"
+		Cache-Control "public, max-age=3600"
+	}
+	@llms path /llms.txt
+	header @llms Content-Type "text/markdown; charset=utf-8"
+
+	handle {
+		root * /srv/site
+		file_server
+	}
+}

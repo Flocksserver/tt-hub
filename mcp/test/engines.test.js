@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { checkDrill, drillExamples, renderDrill, serialize } from '../src/engines/drill.js';
-import { plan, sheets, TournamentError } from '../src/engines/tournament.js';
+import { LIMITS, plan, sheets, TournamentError } from '../src/engines/tournament.js';
 
 test('22 players, 6 rounds of doubles: perfect, one table plays a single', async () => {
   const r = await plan({ type: 'doubles', players: 22, rounds: 6, tables: 6 });
@@ -64,4 +64,18 @@ test('every example drill renders without errors', () => {
 test('serializer escapes text and attributes', () => {
   const el = { tagName: 't', attrs: { a: '"<&>' }, children: [], textContent: '<b> & c' };
   assert.equal(serialize(el), '<t a="&quot;&lt;&amp;&gt;">&lt;b&gt; &amp; c</t>');
+});
+
+test('too many parallel tournament calls are queued, then refused', async () => {
+  const saved = { workers: LIMITS.workers, queue: LIMITS.queue };
+  Object.assign(LIMITS, { workers: 1, queue: 1 });
+  try {
+    const p = { type: 'doubles', players: 16, rounds: 4, tables: 4 };
+    const results = await Promise.allSettled([plan(p), plan(p), plan(p)]);
+    assert.deepEqual(results.map((r) => r.status), ['fulfilled', 'fulfilled', 'rejected']);
+    assert.match(results[2].reason.message, /busy/);
+    assert.equal((await plan(p)).rounds.length, 4, 'slots are released again');
+  } finally {
+    Object.assign(LIMITS, saved);
+  }
 });

@@ -1,0 +1,46 @@
+# TT-Hub on one server: Caddy (HTTPS, static site) + the MCP server.
+#   cp .env.example .env && docker compose up -d --build
+name: tt-hub
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-tt.flocksserver.de}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../site:/srv/site:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - mcp
+    security_opt:
+      - no-new-privileges:true
+
+  mcp:
+    build: ../mcp
+    restart: unless-stopped
+    environment:
+      PUBLIC_URL: https://${DOMAIN:-tt.flocksserver.de}/mcp
+      ALLOWED_HOSTS: ${DOMAIN:-tt.flocksserver.de}
+      TOURNAMENT_WORKERS: ${TOURNAMENT_WORKERS:-2}
+    expose:
+      - "8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    cpus: 2
+
+volumes:
+  caddy_data:
+  caddy_config:

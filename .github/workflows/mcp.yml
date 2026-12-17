@@ -1,11 +1,11 @@
-name: MCP server
+name: MCP server and deploy
 
 on:
   push:
     branches: [ main ]
-    paths: [ 'mcp/**', 'agents/**', '.github/workflows/mcp.yml' ]
+    paths: [ 'mcp/**', 'agents/**', 'deploy/**', 'site/**', '.github/workflows/mcp.yml' ]
   pull_request:
-    paths: [ 'mcp/**', 'agents/**', '.github/workflows/mcp.yml' ]
+    paths: [ 'mcp/**', 'agents/**', 'deploy/**', 'site/**', '.github/workflows/mcp.yml' ]
   workflow_dispatch:
 
 permissions:
@@ -37,17 +37,40 @@ jobs:
       - run: npm ci
       - run: npm test
 
-  docker:
+  deploy:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy
+    env:
+      SITE_ADDRESS: ':80'
+      DOMAIN: localhost
     steps:
       - uses: actions/checkout@v7
-      - name: Build image
-        run: docker build -t tt-hub-mcp mcp
-      - name: Smoke test
+      - name: Start Caddy and MCP server
         run: |
-          docker run -d --name mcp -p 8080:8080 tt-hub-mcp
-          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8080/health && break; sleep 1; done
-          curl -fs http://localhost:8080/mcp/server-card
-          curl -fs http://localhost:8080/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+          docker compose config --quiet
+          docker compose up -d --build --wait --wait-timeout 120 || { docker compose logs; exit 1; }
+      - name: Smoke test through Caddy
+        run: |
+          set -e
+          for i in $(seq 1 30); do curl -fs -o /dev/null http://localhost/ && break; sleep 1; done
+          check() { # path, expected content type prefix
+            ct=$(curl -fsS -o /dev/null -w '%{content_type}' "http://localhost$1")
+            echo "$1 -> $ct"
+            case "$ct" in "$2"*) ;; *) echo "expected $2"; exit 1;; esac
+          }
+          check / text/html
+          check /shell/tt-shell.js text/javascript
+          check /llms.txt text/markdown
+          check /.well-known/ai-catalog.json application/ai-catalog+json
+          check /.well-known/poppy.json application/json
+          check /mcp/server-card application/mcp-server-card+json
+          curl -fsSI http://localhost/.well-known/poppy.json | grep -i '^access-control-allow-origin: \*'
+          curl -fsSI http://localhost/ | grep -i '^x-content-type-options: nosniff'
+          curl -fsS http://localhost/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
             -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' | grep -q '"serverInfo"'
-          docker logs mcp
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: evil.example' http://localhost/mcp/server-card)" != 200
+      - name: Logs
+        if: always()
+        run: docker compose logs
