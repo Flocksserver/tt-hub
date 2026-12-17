@@ -45,6 +45,9 @@ test('tournament_plan returns structured rounds and a readable summary', async (
   assert.equal(r.structuredContent.rounds.length, 5);
   assert.equal(r.structuredContent.statistics.repeatedEncounters, 0);
   assert.match(r.content[0].text, /Perfect: nobody meets anybody twice/);
+  assert.equal(r.structuredContent.appUrl,
+    'https://ttc-match-generator.flocksserver.de/?type=doubles&players=16&rounds=5&tables=4&uneven=all_play&distribute=fill&lang=en');
+  assert.ok(r.content[0].text.includes(r.structuredContent.appUrl));
 });
 
 test('tournament_plan rejects invalid input', async () => {
@@ -66,6 +69,7 @@ test('drill_render returns an SVG image', async () => {
   const img = r.content.find((c) => c.type === 'image');
   assert.equal(img.mimeType, 'image/svg+xml');
   assert.match(Buffer.from(img.data, 'base64').toString(), /^<svg/);
+  assert.ok(r.content[1].text.includes('https://flocksserver.github.io/tt-exercises-vis/?a=FHT+from+FH+to+middle&b=Block+to+BH&lang=en'));
 });
 
 test('drill_render reports notation errors as tool errors', async () => {
