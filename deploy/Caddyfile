@@ -29,6 +29,9 @@
 	}
 	@llms path /llms.txt
 	header @llms Content-Type "text/markdown; charset=utf-8"
+	# Web app of /spielbetrieb/: the service worker must always be revalidated
+	header /spielbetrieb/manifest.webmanifest Content-Type "application/manifest+json"
+	header /spielbetrieb/sw.js Cache-Control "no-cache"
 	# Deadline calendars of /spielbetrieb/, subscribable (webcal) and re-fetched daily by calendar apps
 	@ics path /spielbetrieb/ics/*.ics
 	header @ics {
