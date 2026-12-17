@@ -10,7 +10,8 @@
 	}
 
 	# MCP server (Streamable HTTP) and its server card
-	handle /mcp /mcp/* {
+	@mcp path /mcp /mcp/*
+	handle @mcp {
 		reverse_proxy mcp:8080
 	}
 
