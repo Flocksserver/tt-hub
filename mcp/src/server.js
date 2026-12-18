@@ -4,7 +4,8 @@ import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { checkDrill, drillExamples, drillNotation, renderDrill } from './engines/drill.js';
 import { LIMITS, TournamentError, plan, sheets } from './engines/tournament.js';
-import { drillDesignerUrl, matchGeneratorUrl } from './links.js';
+import { LIVE_PAGE, drillDesignerUrl, liveDrawingUrl, matchGeneratorUrl } from './links.js';
+import { LIVE_TTL_MS, normalizeCode, spokenCode } from './live.js';
 import { GLOSSARY_URL, RULES_URL, SCOPE, SPIELBETRIEB_URL, lookupTerms, rulesText, upcomingDeadlines } from './spielbetrieb.js';
 
 export const SERVER_INFO = { name: 'tt-hub', title: 'TT-Hub', version: '0.1.0' };
@@ -12,8 +13,9 @@ export const SERVER_INFO = { name: 'tt-hub', title: 'TT-Hub', version: '0.1.0' }
 const INSTRUCTIONS = `Table tennis tools for clubs (TT-Hub by flocksserver).
 - Social tournaments (club championships, fun tournaments): tournament_plan builds rounds where partners and opponents change every round and nobody meets anybody twice where possible; tournament_sheets prints route cards (one per player) or referee sheets as PDF. Both use the same engine as https://tt.flocksserver.de/turnier/.
 - Training drills: drill_render draws a drill written in the coaching shorthand of the Drill Designer (https://tt.flocksserver.de/training/) as an SVG table diagram, drill_check only validates it. Read tt-hub://drills/notation/en (or /de) for the grammar before writing drills.
+- Live drawing (for voice conversations): when the user describes a drill while talking, call drill_live_start once, tell the user the six-digit code and where to open it, then call drill_live_update after every change with the whole drill so far; the page redraws at once.
 - League play rules (German WO/AB, Lower Saxony): rules_text returns the wording of a paragraph (e.g. WO H 2.1.2) together with the AB of the TTVN on it, rules_glossary explains terms, league_deadlines lists the deadlines of the season. Quote paragraphs with their reference and link. The AB and all deadlines apply only in Lower Saxony (Niedersachsen); say so when you answer. Point to the original text in the WO/AB(C) app for anything binding.
-Everything is computed on request and nothing is stored.`;
+Everything is computed on request and nothing is stored, except live drawings: kept in memory, without names, for a few hours.`;
 
 const language = z.enum(['de', 'en']).default('de').describe('Language of names, labels and messages');
 
@@ -137,7 +139,20 @@ function drillText(result, language) {
   return lines.join('\n');
 }
 
-export function createServer() {
+/** The drill as the Drill Designer takes it (see tt-exercises-vis src/js/link.js). */
+function designerDrill(p) {
+  const drill = p.sequence
+    ? { mode: 'sequence', seqA: p.sequence.a, seqB: p.multiball ? '' : p.sequence.b, multiball: p.multiball }
+    : { mode: 'table', rows: p.rows.map((r) => ({ a: r.a, b: p.multiball ? '' : r.b })), multiball: p.multiball };
+  if (p.title) drill.title = p.title;
+  return drill;
+}
+
+/**
+ * The MCP server. `live` is the store of live drawings (live.js); without it, as over stdio,
+ * where no page could follow the drawing, the live tools are not offered.
+ */
+export function createServer({ live } = {}) {
   const server = new McpServer(SERVER_INFO, { instructions: INSTRUCTIONS });
 
   server.registerTool('tournament_plan', {
@@ -211,6 +226,54 @@ export function createServer() {
     const text = result.valid ? 'The drill is valid.' : drillText({ ...result, warnings: [] }, p.language);
     return { content: [{ type: 'text', text }], structuredContent: result };
   });
+
+  if (live) {
+    const hours = LIVE_TTL_MS / 3_600_000;
+    server.registerTool('drill_live_start', {
+      title: 'Start a live drawing',
+      description: 'Starts a live drawing for a voice conversation: returns a six-digit code. The user opens tt.flocksserver.de/live on a phone, tablet or laptop and types the code; every drill_live_update then redraws the drill there at once. Start one per conversation and keep the code.',
+      inputSchema: z.object({ language }),
+      outputSchema: z.object({
+        code: z.string().describe('Six digits, pass it to drill_live_update'),
+        spoken: z.string().describe('The code the way to say it, e.g. "482 917"'),
+        page: z.string().describe('Where to enter the code'),
+        url: z.string().describe('Opens the live drawing directly'),
+        expiresAfterHours: z.number().describe('Hours without update after which the code expires'),
+      }),
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    }, async (p) => {
+      const { code } = live.start();
+      const result = { code, spoken: spokenCode(code), page: LIVE_PAGE, url: liveDrawingUrl(code, p.language), expiresAfterHours: hours };
+      const page = LIVE_PAGE.replace(/^https:\/\//, '').replace(/\/$/, '');
+      const text = `Live drawing started. Code: ${result.spoken}.
+Tell the user: open ${page} and enter the code ${result.spoken} (say the digits one by one: ${code.split('').join(' ')}), or open ${result.url}.
+Then call drill_live_update with code "${code}" after every change, always with the whole drill so far. The code expires ${hours} hours after the last update.`;
+      return { content: [{ type: 'text', text }], structuredContent: result };
+    });
+
+    server.registerTool('drill_live_update', {
+      title: 'Update a live drawing',
+      description: 'Redraws the drill of a live drawing (see drill_live_start) for everybody who has its code open. Send the whole drill so far, not only the new step, in the Drill Designer shorthand; a drill with errors is not sent and the errors are returned. Give either rows or sequence.',
+      inputSchema: z.object({
+        code: z.string().max(20).describe('The six-digit code from drill_live_start'),
+        ...drillInput,
+        title: z.string().trim().max(80).optional().describe('Optional title of the drill, e.g. "Falkenberg"'),
+      }),
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    }, async (p) => {
+      const code = normalizeCode(p.code);
+      if (!code) return fail(`"${p.code}" is not a live code; it has six digits, e.g. "482917". Start one with drill_live_start.`);
+      if (!p.rows === !p.sequence) return fail('Give either rows or sequence.');
+      const result = renderDrill(p);
+      if (result.errors.length) return fail(`Not sent, the page still shows the previous drill.\n${drillText(result, p.language)}`);
+      const state = live.update(code, designerDrill(p));
+      if (!state) return fail(`No live drawing with code ${spokenCode(code)}: it expired (${hours} hours without update) or the server restarted. Start a new one with drill_live_start and tell the user the new code.`);
+      const watching = state.viewers
+        ? `${state.viewers} ${state.viewers === 1 ? 'page shows' : 'pages show'} it now.`
+        : `Nobody has opened it yet: ${LIVE_PAGE} with code ${spokenCode(code)}.`;
+      return { content: [{ type: 'text', text: `Live drawing ${spokenCode(code)} updated (version ${state.version}). ${watching}\n${drillText(result, p.language)}` }] };
+    });
+  }
 
   server.registerTool('rules_text', {
     title: 'Read a paragraph of the league rules',

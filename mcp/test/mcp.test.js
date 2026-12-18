@@ -28,7 +28,7 @@ test('negotiates a protocol version the server card lists', () => {
 
 test('lists the tools, resources and prompts', async () => {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ['drill_check', 'drill_render', 'league_deadlines', 'rules_glossary', 'rules_text', 'tournament_plan', 'tournament_sheets']);
+  assert.deepEqual(tools, ['drill_check', 'drill_live_start', 'drill_live_update', 'drill_render', 'league_deadlines', 'rules_glossary', 'rules_text', 'tournament_plan', 'tournament_sheets']);
   const resources = (await client.listResources()).resources.map((r) => r.uri).sort();
   assert.deepEqual(resources, [
     'tt-hub://drills/examples/de', 'tt-hub://drills/examples/en',
@@ -143,4 +143,78 @@ test('rules_text returns the wording with the AB on it and falls back to the enc
   assert.equal(near.structuredContent.exact, false);
   const none = await client.callTool({ name: 'rules_text', arguments: { ref: 'XY 1' } });
   assert.ok(none.isError);
+});
+
+/** Reads Server-Sent Events of a GET until `count` events of `name` arrived. */
+function readEvents(url, name, count) {
+  return new Promise((resolve, reject) => {
+    const events = [];
+    const req = http.get(url, (res) => {
+      if (res.statusCode !== 200) { reject(new Error(`status ${res.statusCode}`)); return; }
+      let buf = '';
+      res.setEncoding('utf8');
+      res.on('data', (chunk) => {
+        buf += chunk;
+        let i;
+        while ((i = buf.indexOf('\n\n')) >= 0) {
+          const block = buf.slice(0, i);
+          buf = buf.slice(i + 2);
+          const ev = /^event: (.+)$/m.exec(block);
+          const data = /^data: (.+)$/m.exec(block);
+          if (ev && ev[1] === name) events.push(JSON.parse(data[1]));
+          if (events.length === count) { req.destroy(); resolve(events); return; }
+        }
+      });
+    });
+    req.on('error', (e) => { if (events.length < count) reject(e); });
+  });
+}
+
+test('live drawing: start, follow the event stream, update', async () => {
+  const start = await client.callTool({ name: 'drill_live_start', arguments: { language: 'de' } });
+  assert.ok(!start.isError, JSON.stringify(start.content));
+  const { code, spoken, url } = start.structuredContent;
+  assert.match(code, /^\d{6}$/);
+  assert.equal(spoken, `${code.slice(0, 3)} ${code.slice(3)}`);
+  assert.equal(url, `https://tt.flocksserver.de/training/?live=${code}&lang=de`);
+  assert.match(start.content[0].text, /tt\.flocksserver\.de\/live/);
+
+  const before = await (await fetch(`${base}/mcp/live/${code}`)).json();
+  assert.equal(before.version, 0);
+  assert.equal(before.drill, null);
+
+  // the first event is the current state, the second the update
+  const stream = readEvents(`${base}/mcp/live/${code}/events`, 'drill', 2);
+  await new Promise((r) => setTimeout(r, 100));
+  const up = await client.callTool({ name: 'drill_live_update', arguments: { code: spoken, rows: [{ a: 'VHT aus VH in Mitte', b: 'Block in RH' }], title: 'Test' } });
+  assert.ok(!up.isError, JSON.stringify(up.content));
+  assert.match(up.content[0].text, /\(version 1\)\. 1 page shows it now/);
+  const [first, second] = await stream;
+  assert.equal(first.version, 0);
+  assert.deepEqual(second.drill, { mode: 'table', rows: [{ a: 'VHT aus VH in Mitte', b: 'Block in RH' }], multiball: false, title: 'Test' });
+
+  const seq = await client.callTool({ name: 'drill_live_update', arguments: { code, sequence: { a: 'VH Mitte RH' }, multiball: true } });
+  assert.ok(!seq.isError, JSON.stringify(seq.content));
+  const after = await (await fetch(`${base}/mcp/live/${code}`)).json();
+  assert.deepEqual(after.drill, { mode: 'sequence', seqA: 'VH Mitte RH', seqB: '', multiball: true });
+  assert.equal(after.version, 2);
+});
+
+test('live drawing: errors are not sent, unknown codes are refused', async () => {
+  const { structuredContent: { code } } = await client.callTool({ name: 'drill_live_start', arguments: {} });
+  const bad = await client.callTool({ name: 'drill_live_update', arguments: { code, rows: [{ a: 'VHT aus VH in Nirgendwo' }] } });
+  assert.equal(bad.isError, true);
+  assert.match(bad.content[0].text, /Not sent/);
+  assert.equal((await (await fetch(`${base}/mcp/live/${code}`)).json()).version, 0);
+
+  const other = code === '999999' ? '999998' : '999999';
+  const unknown = await client.callTool({ name: 'drill_live_update', arguments: { code: other, rows: [{ a: 'VHT aus VH in Mitte' }] } });
+  assert.equal(unknown.isError, true);
+  assert.match(unknown.content[0].text, /drill_live_start/);
+  const notACode = await client.callTool({ name: 'drill_live_update', arguments: { code: 'abc', rows: [{ a: 'VHT aus VH in Mitte' }] } });
+  assert.match(notACode.content[0].text, /six digits/);
+
+  assert.equal((await fetch(`${base}/mcp/live/${other}`)).status, 404);
+  assert.equal((await fetch(`${base}/mcp/live/${other}/events`)).status, 404);
+  assert.equal((await fetch(`${base}/mcp/live/${code}`, { method: 'POST' })).status, 405);
 });

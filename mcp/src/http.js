@@ -2,6 +2,7 @@
 //
 //   POST/GET/DELETE /mcp        MCP endpoint
 //   GET /mcp/server-card        MCP Server Card (SEP-2127)
+//   GET /mcp/live/<code>[/events]  live drawings for the Drill Designer (live.js)
 //   GET /health                 liveness
 //
 // Environment:
@@ -13,6 +14,7 @@ import { createServer as createHttpServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { hostHeaderValidation, NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node';
 import { createServer, SERVER_INFO } from './server.js';
+import { handleLiveRequest, liveStore } from './live.js';
 
 // What NodeStreamableHTTPServerTransport accepts (SDK 2.5); 2026-07-28 is rejected by it.
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26'];
@@ -44,6 +46,7 @@ export function startHttpServer({
   publicUrl = process.env.PUBLIC_URL,
   allowedHosts = process.env.ALLOWED_HOSTS,
   log = console.log,
+  live = liveStore,
 } = {}) {
   const url = publicUrl || `http://localhost:${port}/mcp`;
   const hosts = allowedHosts
@@ -67,6 +70,7 @@ export function startHttpServer({
       res.writeHead(204).end();
       return;
     }
+    if (handleLiveRequest(req, res, path, live)) return;
     if (path === '/mcp/server-card' && req.method === 'GET') {
       res.writeHead(200, { 'Content-Type': 'application/mcp-server-card+json', 'Cache-Control': 'public, max-age=3600' }).end(card);
       return;
@@ -76,7 +80,7 @@ export function startHttpServer({
       return;
     }
     try {
-      const server = createServer();
+      const server = createServer({ live });
       const transport = new NodeStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
       res.on('close', () => {
         transport.close();

@@ -57,7 +57,7 @@ Die Server Card beschreibt ihn. llms.txt erklärt die Werkzeuge in Textform für
 
 ### Tools
 
-Alle Tools haben `readOnlyHint: true`, weil sie nichts verändern.
+Alle Tools außer den beiden Live-Tools haben `readOnlyHint: true`, weil sie nichts verändern.
 
 | Tool | Eingabe | Ausgabe |
 |---|---|---|
@@ -65,6 +65,8 @@ Alle Tools haben `readOnlyHint: true`, weil sie nichts verändern.
 | `tournament_sheets` | wie `tournament_plan`, zusätzlich `sheet` (`route_cards`/`referee_sheets`) | PDF als eingebettete Ressource (`application/pdf`) |
 | `drill_render` | `rows` (`[{a, b?}]`) **oder** `sequence` (`{a, b?}`), `multiball`, `language` | SVG-Grafik (`image/svg+xml`) plus Hinweise (z. B. Plausibilität) |
 | `drill_check` | wie `drill_render` | Fehler je Zeile mit Vorschlag („meinten Sie ‚Mitte‘?“), ohne Grafik |
+| `drill_live_start` | optional `language` | Sechsstelliger Code (zum Ansagen, z. B. „482 917“) und Link; die Seite tt.flocksserver.de/live nimmt den Code entgegen |
+| `drill_live_update` | `code` plus wie `drill_render`, optional `title` | Zeichnet die ganze Übung auf jeder Seite neu, die den Code offen hat (Server-Sent Events); fehlerhafte Übungen werden nicht geschickt |
 | `rules_text` | `ref` (Fundstelle, z. B. `WO H 2.1.2`, `H 2.1.2`, `AB A 14 j`) | Wortlaut der Ziffer mit Unterziffern und den AB des TTVN dazu, je Block mit Link ins Regelwerk; AB als „nur Niedersachsen“ markiert, bei unbekannter Ziffer die übergeordnete |
 | `rules_glossary` | `query` (Begriff, Alias oder Fundstelle), optional `origin` (`WO`/`AB`), `limit` | Kurze Erklärung, Aliase, Fundstellen, verwandte Begriffe, Link ins Glossar; AB-Begriffe als „nur Niedersachsen“ markiert |
 | `league_deadlines` | optional `group` (`verein`/`verband`/`veranstalter`/`hinweis`), `from` (Datum), `days` | Fristen im Zeitraum mit Fundstelle und den Kalender-Abos; gilt nur für Niedersachsen |
@@ -94,3 +96,15 @@ Alle Tools haben `readOnlyHint: true`, weil sie nichts verändern.
    Optional Eintrag in der offiziellen MCP-Registry (`server.json`).
 5. **Danach:** Deep-Links in die Web-Apps, WebMCP beobachten, A2A nur mit eigenem Agenten,
    Regel-Tools nach Zustimmung des TTVN.
+
+## Live-Zeichnen
+
+Für Sprachgespräche: Der Assistent ruft einmal `drill_live_start` auf und sagt den Code an. Der Nutzer öffnet
+tt.flocksserver.de/live auf Handy, Tablet oder Laptop und tippt ihn ein; das öffnet den Übungsdesigner mit `?live=CODE`.
+Nach jedem Satz schickt der Assistent mit `drill_live_update` die ganze bisherige Übung, die Seite zeichnet sofort neu.
+
+- Codes haben sechs Ziffern, weil man sie leicht ansagen und auf dem Handy eintippen kann.
+- Eine Live-Zeichnung liegt nur im Arbeitsspeicher des MCP-Dienstes, enthält nur die Übung (keine Namen) und
+  verfällt 4 Stunden nach der letzten Änderung, spätestens beim nächsten Deploy. Höchstens 1000 gleichzeitig.
+- Die Seite liest `GET /mcp/live/<code>` (Stand, 404 bei unbekanntem Code) und `GET /mcp/live/<code>/events`
+  (Server-Sent Events `drill` und `end`). Über stdio gibt es die Live-Tools nicht, weil keine Seite folgen könnte.

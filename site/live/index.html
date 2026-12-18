@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live-Zeichnen: Code eingeben – TT-Hub</title>
+  <meta name="description" content="Code vom Assistenten eingeben und zusehen, wie die Tischtennis-Übung live gezeichnet wird, während du sie beschreibst.">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shell/tokens.css">
+  <link rel="stylesheet" href="../shell/ui.css">
+  <link rel="stylesheet" href="live.css">
+  <script type="module" src="../shell/tt-shell.js"></script>
+</head>
+<body data-pillar="training">
+  <tt-header active="training"></tt-header>
+
+  <main class="tt-main tt-wrap live">
+    <section class="tt-card live-card">
+      <span class="tt-tag"><span data-l="de">Live-Zeichnen</span><span data-l="en">Live drawing</span></span>
+      <h1><span data-l="de">Code eingeben</span><span data-l="en">Enter the code</span></h1>
+      <p class="muted"><span data-l="de">Beschreib deinem Assistenten eine Übung – er nennt dir einen Code mit sechs Ziffern. Hier eingeben, und die Übung wird gezeichnet, während du sprichst.</span><span data-l="en">Describe a drill to your assistant – it tells you a six-digit code. Enter it here and the drill is drawn while you talk.</span></p>
+      <form id="liveForm" novalidate>
+        <label class="tt-label" for="code"><span data-l="de">Code</span><span data-l="en">Code</span></label>
+        <input id="code" class="tt-input code-input" name="code" type="text" inputmode="numeric" autocomplete="off"
+               pattern="[0-9 ]*" maxlength="7" placeholder="000 000" aria-describedby="liveMsg" autofocus>
+        <p id="liveMsg" class="live-msg" role="status" aria-live="polite"></p>
+        <button class="tt-btn tt-btn--primary" type="submit"><span data-l="de">Live ansehen</span><span data-l="en">Watch live</span></button>
+      </form>
+    </section>
+    <p class="muted live-how"><span data-l="de">Dein Assistent braucht dafür den MCP-Server von TT-Hub</span><span data-l="en">Your assistant needs the TT-Hub MCP server for this</span>
+      (<a href="../#ki">flocksserver.de/mcp</a>).</p>
+  </main>
+
+  <tt-footer compact></tt-footer>
+  <script type="module" src="live.js"></script>
+</body>
+</html>
