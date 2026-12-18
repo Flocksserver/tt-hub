@@ -42,6 +42,9 @@
 	# The tools, copied into TOOLS_DIR by their own CI. They take the shell (header, footer,
 	# design tokens) from the hub, so every page shows the same, current version.
 	redir /training /training/ 308
+	# Short address of a live drawing (said by voice assistants): the code entry of the Drill Designer
+	@live path /live /live/
+	redir @live /training/?live={query.code} 302
 	redir /turnier /turnier/ 308
 	handle /training/shell/* {
 		uri strip_prefix /training
