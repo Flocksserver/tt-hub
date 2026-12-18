@@ -60,3 +60,20 @@ test('waiting for a viewer resolves when a page subscribes, or after the timeout
   assert.ok(Date.now() - t0 < 1000);
   assert.equal(await store.waitForViewer('123', 10), null);
 });
+
+test('the log has timings and sizes, not the drill', () => {
+  let t = 0;
+  const lines = [];
+  const store = createLiveStore({ now: () => t, log: (l) => lines.push(l) });
+  const { code } = store.start();
+  t = 2500;
+  store.subscribe(code, () => {});
+  t = 4000;
+  store.update(code, { mode: 'table', rows: [{ a: 'VHT aus VH in Mitte', b: '' }] }, 'add');
+  assert.deepEqual(lines, [
+    `live ${code} start (1 open)`,
+    `live ${code} page opened +2.5s after start`,
+    `live ${code} v1 add 1 rows +4.0s (4.0s since start) 1 viewers`,
+  ]);
+  assert.ok(!lines.join().includes('VHT'));
+});

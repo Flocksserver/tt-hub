@@ -188,7 +188,7 @@ test('live drawing: start, follow the event stream, update', async () => {
   await new Promise((r) => setTimeout(r, 100));
   const up = await client.callTool({ name: 'drill_live_update', arguments: { code: spoken, rows: [{ a: 'VHT aus VH in Mitte', b: 'Block in RH' }], title: 'Test' } });
   assert.ok(!up.isError, JSON.stringify(up.content));
-  assert.match(up.content[0].text, /\(version 1\)\. 1 page shows it now/);
+  assert.equal(up.content[0].text, 'Shown (1 step).');
   const [first, second] = await stream;
   assert.equal(first.version, 0);
   assert.deepEqual(second.drill, { mode: 'table', rows: [{ a: 'VHT aus VH in Mitte', b: 'Block in RH' }], multiball: false, title: 'Test' });
@@ -196,7 +196,7 @@ test('live drawing: start, follow the event stream, update', async () => {
   const seq = await client.callTool({ name: 'drill_live_update', arguments: { code, sequence: { a: 'VH Mitte RH' }, multiball: true } });
   assert.ok(!seq.isError, JSON.stringify(seq.content));
   const after = await (await fetch(`${base}/mcp/live/${code}`)).json();
-  assert.deepEqual(after.drill, { mode: 'sequence', seqA: 'VH Mitte RH', seqB: '', multiball: true });
+  assert.deepEqual(after.drill, { mode: 'sequence', seqA: 'VH Mitte RH', seqB: '', multiball: true, title: 'Test' }); // the title is kept
   assert.equal(after.version, 2);
 });
 
@@ -252,4 +252,43 @@ test('live drawing: a longer session is reminded once of the coffee link', async
   }
   const reminded = texts.map((t, i) => (t.includes('buymeacoffee.com/flocksservK') ? i + 1 : 0)).filter(Boolean);
   assert.deepEqual(reminded, [12]);
+});
+
+test('live drawing: steps are added, corrected and undone without resending the drill', async () => {
+  const { structuredContent: { code } } = await client.callTool({ name: 'drill_live_start', arguments: {} });
+  const call = (args) => client.callTool({ name: 'drill_live_update', arguments: { code, ...args } });
+  const drill = async () => (await (await fetch(`${base}/mcp/live/${code}`)).json()).drill;
+
+  const first = await call({ add_rows: [{ a: 'Aufschlag kurz in RH', b: 'Schupf in RH' }], title: 'Eröffnung' });
+  assert.match(first.content[0].text, /^Saved \(1 step\), but nobody has opened it yet: code \d{3} \d{3} at tt\.flocksserver\.de\/live\/\.$/);
+  await call({ add_rows: [{ a: 'VHT aus RH in Mitte', b: 'Block in VH' }, { a: 'VHT aus VH in RH' }] });
+  assert.deepEqual((await drill()).rows.map((r) => r.a), ['Aufschlag kurz in RH', 'VHT aus RH in Mitte', 'VHT aus VH in RH']);
+  await call({ replace_last_row: { a: 'VHT aus VH in Mitte', b: 'frei' } });
+  assert.deepEqual((await drill()).rows.at(-1), { a: 'VHT aus VH in Mitte', b: 'frei' });
+  await call({ remove_last_rows: 2 });
+  const d = await drill();
+  assert.deepEqual(d, { mode: 'table', rows: [{ a: 'Aufschlag kurz in RH', b: 'Schupf in RH' }], multiball: false, title: 'Eröffnung' });
+
+  const bad = await call({ replace_last_row: { a: 'VHT in Nirgendwo' } });
+  assert.equal(bad.isError, true);
+  assert.equal((await drill()).rows.length, 1);
+  const two = await call({ add_rows: [{ a: 'VHT in RH' }], remove_last_rows: 1 });
+  assert.match(two.content[0].text, /only one of/);
+  const nothing = await call({});
+  assert.match(nothing.content[0].text, /Nothing to change/);
+
+  await call({ sequence: { a: 'VH Mitte RH' } });
+  const seqAdd = await call({ add_rows: [{ a: 'VHT in RH' }] });
+  assert.match(seqAdd.content[0].text, /is a sequence/);
+  await call({ multiball: true });
+  assert.deepEqual(await drill(), { mode: 'sequence', seqA: 'VH Mitte RH', seqB: '', multiball: true, title: 'Eröffnung' });
+});
+
+test('the request log names the JSON-RPC method and tool, never arguments', async () => {
+  const { rpcSummary } = await import('../src/http.js');
+  assert.equal(rpcSummary({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'drill_live_update', arguments: { code: '123456' } } }), ' tools/call drill_live_update');
+  assert.equal(rpcSummary({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { clientInfo: { name: 'Some Client' } } }), ' initialize Some_Client');
+  assert.equal(rpcSummary([{ jsonrpc: '2.0', method: 'notifications/initialized' }, { jsonrpc: '2.0', id: 2, result: {} }]), ' notifications/initialized,response');
+  const r = await fetch(`${base}/mcp`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body: '{nope' });
+  assert.equal(r.status, 400);
 });
