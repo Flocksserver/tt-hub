@@ -16,7 +16,7 @@ The tools run in the browser. Everything is computed client-side; nothing is sto
 
 ## For agents
 
-- [MCP server](https://tt.flocksserver.de/mcp): Streamable HTTP, no sign-in. Tools `tournament_plan`, `tournament_sheets` (PDF), `drill_render` (SVG), `drill_check`, `drill_live_start` and `drill_live_update` (a drill drawn live while the user talks, opened with a six-digit code at https://tt.flocksserver.de/live/), `rules_text`, `rules_glossary` and `league_deadlines` (Lower Saxony); resources with the drill notation and examples. Same engines as the web apps; computed on request, nothing stored except live drawings (in memory, a few hours).
+- [MCP server](https://tt.flocksserver.de/mcp): Streamable HTTP, no sign-in. Tools `tournament_plan`, `tournament_sheets` (PDF), `drill_render` (SVG), `drill_check`, `drill_live_start`, `drill_live_status` and `drill_live_update` (a drill drawn live while the user talks, opened with a six-digit code at https://tt.flocksserver.de/live/), `rules_text`, `rules_glossary` and `league_deadlines` (Lower Saxony); resources with the drill notation and examples. Same engines as the web apps; computed on request, nothing stored except live drawings (in memory, a few hours).
 - [MCP Server Card](https://tt.flocksserver.de/mcp/server-card): Machine-readable description of the server.
 
 ## Docs
