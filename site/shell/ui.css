@@ -105,6 +105,12 @@ textarea.tt-input { resize: vertical; }
   .tt-btn--primary:hover { transform: none; }
 }
 
+/* Pages: the footer sits at the bottom of the window when the content is shorter. Sticky with
+   top: 100dvh can only move it down within the body, which is at least one window high, so it
+   never covers content and simply follows it on long pages. */
+body:not(.tt-app) { min-height: 100dvh; }
+body:not(.tt-app) > tt-footer { position: sticky; top: 100dvh; }
+
 /* App frame for tools: header and compact footer fixed, the content scrolls in between.
    <body class="tt-app"> <tt-header> <div class="tt-app-content">…</div> <tt-footer compact> */
 body.tt-app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
