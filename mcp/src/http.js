@@ -40,6 +40,36 @@ const CORS = {
   'Access-Control-Expose-Headers': 'Mcp-Session-Id',
 };
 
+const MAX_BODY = 1024 * 1024;
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > MAX_BODY) { reject(new Error('too large')); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+/**
+ * What a JSON-RPC message asks for, for the request log: the method, the tool and the client
+ * name, never arguments (" initialize claude-ai", " tools/call drill_live_update").
+ */
+export function rpcSummary(body) {
+  const one = (m) => {
+    if (!m || typeof m.method !== 'string') return 'response';
+    if (m.method === 'tools/call') return `tools/call ${String(m.params?.name ?? '').slice(0, 40)}`;
+    if (m.method === 'initialize') return `initialize ${String(m.params?.clientInfo?.name ?? '?').replace(/\s+/g, '_').slice(0, 40)}`;
+    return m.method.slice(0, 40);
+  };
+  return ` ${(Array.isArray(body) ? body : [body]).map(one).join(',')}`;
+}
+
 export function startHttpServer({
   port = Number(process.env.PORT || 8080),
   host = process.env.HOST || '127.0.0.1',
@@ -54,10 +84,12 @@ export function startHttpServer({
     : [...new Set([new URL(url).hostname, 'localhost', '127.0.0.1'])];
   const validateHost = hostHeaderValidation(hosts);
   const card = JSON.stringify(serverCard(url), null, 2);
+  live.log = log;
 
   const httpServer = createHttpServer(async (req, res) => {
     const started = Date.now();
-    res.on('finish', () => log(`${req.method} ${req.url} ${res.statusCode} ${Date.now() - started}ms`));
+    let rpc = '';
+    res.on('finish', () => log(`${req.method} ${req.url} ${res.statusCode} ${Date.now() - started}ms${rpc}`));
     const path = new URL(req.url, 'http://x').pathname;
 
     if (path === '/health') {
@@ -79,6 +111,17 @@ export function startHttpServer({
       res.writeHead(404, { 'Content-Type': 'text/plain' }).end('not found');
       return;
     }
+    let body;
+    if (req.method === 'POST') {
+      try {
+        body = JSON.parse(await readBody(req));
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' })
+          .end(JSON.stringify({ jsonrpc: '2.0', error: { code: -32700, message: 'Parse error' }, id: null }));
+        return;
+      }
+      rpc = rpcSummary(body);
+    }
     try {
       const server = createServer({ live });
       const transport = new NodeStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
@@ -87,7 +130,7 @@ export function startHttpServer({
         server.close();
       });
       await server.connect(transport);
-      await transport.handleRequest(req, res);
+      await transport.handleRequest(req, res, body);
     } catch (e) {
       log(`error: ${e && e.stack ? e.stack : e}`);
       if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain' }).end('internal error');

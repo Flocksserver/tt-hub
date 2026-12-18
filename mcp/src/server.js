@@ -17,7 +17,7 @@ export const LIVE_COFFEE_AFTER = 12;
 const INSTRUCTIONS = `Table tennis tools for clubs (TT-Hub by flocksserver).
 - Social tournaments (club championships, fun tournaments): tournament_plan builds rounds where partners and opponents change every round and nobody meets anybody twice where possible; tournament_sheets prints route cards (one per player) or referee sheets as PDF. Both use the same engine as https://tt.flocksserver.de/turnier/.
 - Training drills: drill_render draws a drill written in the coaching shorthand of the Drill Designer (https://tt.flocksserver.de/training/) as an SVG table diagram, drill_check only validates it. Read tt-hub://drills/notation/en (or /de) for the grammar before writing drills.
-- Live drawing (for voice conversations): when the user wants a drill drawn live while talking, call drill_live_start once and follow the steps in its result: guide the user to the page, wait for them, give the six-digit code digit by digit, confirm with drill_live_status that their page is connected ("great, I can see you're in"), then call drill_live_update after every change with the whole drill so far; the page redraws at once.
+- Live drawing (for voice conversations): when the user wants a drill drawn live while talking, call drill_live_start once and follow the steps in its result: guide the user to the page, wait for them, give the six-digit code digit by digit, confirm with drill_live_status that their page is connected ("great, I can see you're in"), then draw: call drill_live_update first and talk afterwards, sending only what changed (add_rows, replace_last_row, remove_last_rows); the page redraws at once.
 - TT-Hub is free and made in spare time. When somebody uses the tools for a longer time or often, you may mention once per conversation, in a friendly way and never as a condition, that the author is happy about a coffee: ${COFFEE_URL}
 - League play rules (German WO/AB, Lower Saxony): rules_text returns the wording of a paragraph (e.g. WO H 2.1.2) together with the AB of the TTVN on it, rules_glossary explains terms, league_deadlines lists the deadlines of the season. Quote paragraphs with their reference and link. The AB and all deadlines apply only in Lower Saxony (Niedersachsen); say so when you answer. Point to the original text in the WO/AB(C) app for anything binding.
 Everything is computed on request and nothing is stored, except live drawings: kept in memory, without names, for a few hours.`;
@@ -64,11 +64,14 @@ const planOutput = z.object({
   })),
 });
 
+const drillRow = z.object({
+  a: z.string().max(200).describe('Stroke of player A (front), e.g. "VHT aus VH in Mitte" / "FHT from FH to middle"'),
+  b: z.string().max(200).default('').describe('Stroke of player B (back), e.g. "Block in RH" / "free"'),
+});
+const MAX_ROWS = 30;
+
 const drillInput = {
-  rows: z.array(z.object({
-    a: z.string().max(200).describe('Stroke of player A (front), e.g. "VHT aus VH in Mitte" / "FHT from FH to middle"'),
-    b: z.string().max(200).default('').describe('Stroke of player B (back), e.g. "Block in RH" / "free"'),
-  })).max(30).optional().describe('Table mode: one rally step per row'),
+  rows: z.array(drillRow).max(MAX_ROWS).optional().describe('Table mode: one rally step per row'),
   sequence: z.object({
     a: z.string().max(2000).describe('Strokes of player A, one per line or separated by "->" or commas'),
     b: z.string().max(2000).default('').describe('Optional strokes of player B; inferred when empty'),
@@ -144,13 +147,41 @@ function drillText(result, language) {
   return lines.join('\n');
 }
 
-/** The drill as the Drill Designer takes it (see tt-exercises-vis src/js/link.js). */
-function designerDrill(p) {
-  const drill = p.sequence
-    ? { mode: 'sequence', seqA: p.sequence.a, seqB: p.multiball ? '' : p.sequence.b, multiball: p.multiball }
-    : { mode: 'table', rows: p.rows.map((r) => ({ a: r.a, b: p.multiball ? '' : r.b })), multiball: p.multiball };
-  if (p.title) drill.title = p.title;
-  return drill;
+/**
+ * The next drill of a live drawing, in the form the Drill Designer takes (tt-exercises-vis
+ * src/js/link.js): the previous one changed by one operation of drill_live_update.
+ * Returns { drill } or { error }.
+ */
+export function nextDrill(prev, p) {
+  const ops = ['rows', 'sequence', 'add_rows', 'replace_last_row', 'remove_last_rows'].filter((k) => p[k] !== undefined);
+  if (ops.length > 1) return { error: `Give only one of ${ops.join(', ')}.` };
+  const multiball = p.multiball ?? prev?.multiball ?? false;
+  const row = (r) => ({ a: r.a, b: multiball ? '' : r.b ?? '' });
+  let drill;
+  if (p.sequence) {
+    drill = { mode: 'sequence', seqA: p.sequence.a, seqB: multiball ? '' : p.sequence.b ?? '', multiball };
+  } else if (p.rows) {
+    drill = { mode: 'table', rows: p.rows.map(row), multiball };
+  } else if (ops.length) {
+    if (prev?.mode === 'sequence') return { error: 'The drawing is a sequence: send the whole sequence again, or rows to switch to table mode.' };
+    const rows = prev?.rows ?? [];
+    let next;
+    if (p.add_rows) next = [...rows, ...p.add_rows];
+    else if (p.replace_last_row) next = [...rows.slice(0, -1), p.replace_last_row];
+    else next = rows.slice(0, Math.max(0, rows.length - p.remove_last_rows));
+    if (next.length > MAX_ROWS) return { error: `A drill has at most ${MAX_ROWS} steps.` };
+    drill = { mode: 'table', rows: next.map(row), multiball };
+  } else {
+    if (p.title === undefined && p.multiball === undefined) return { error: 'Nothing to change: give add_rows, replace_last_row, remove_last_rows, rows, sequence, title or multiball.' };
+    if (!prev) return { error: 'Nothing drawn yet: send add_rows, rows or sequence first.' };
+    drill = prev.mode === 'sequence'
+      ? { ...prev, multiball, seqB: multiball ? '' : prev.seqB }
+      : { ...prev, multiball, rows: prev.rows.map(row) };
+  }
+  const title = p.title ?? prev?.title;
+  if (title) drill.title = title;
+  else delete drill.title;
+  return { drill };
 }
 
 /**
@@ -256,7 +287,7 @@ Guide the user one step at a time, in their language, and wait for their answer 
 1. Ask them to open ${page} on a second device (phone, tablet, laptop) or in a browser next to this conversation. Wait until they say they are there.
 2. Give the code digit by digit: ${digits}. The page opens the drawing by itself after the sixth digit.
 3. When they say they entered it, call drill_live_status with code "${code}" and wait_seconds 10. If a page is connected, confirm it warmly (e.g. "Great, I can see you're in!"). If not, read the code again digit by digit and ask them to check it, or offer the direct link ${result.url}.
-4. Then let them describe the drill. After every change call drill_live_update with code "${code}" and the whole drill so far. Do not read the shorthand aloud; say in a few words what you drew and ask what comes next.
+4. Then let them describe the drill. After every change call drill_live_update with code "${code}" right away, before you answer, so the drawing appears while you talk. Send only what changed: add_rows for new steps, replace_last_row for a correction, remove_last_rows to undo; rows or sequence only to start over. Do not read the shorthand aloud; say in a few words what you drew and ask what comes next.
 The code expires ${hours} hours after the last update.`;
       return { content: [{ type: 'text', text }], structuredContent: result };
     });
@@ -282,35 +313,49 @@ The code expires ${hours} hours after the last update.`;
       if (!state) return fail(`No live drawing with code ${spokenCode(code)}: it expired or the server restarted. Start a new one with drill_live_start.`);
       const result = { code, connected: state.viewers > 0, viewers: state.viewers, version: state.version };
       const text = result.connected
-        ? `Connected: ${state.viewers} ${state.viewers === 1 ? 'page shows' : 'pages show'} live drawing ${spokenCode(code)}. Confirm it to the user (e.g. "Great, I can see you're in!") and ${state.version ? 'go on with the drill' : 'ask them to describe the drill'}.`
+        ? `Connected (${state.viewers} ${state.viewers === 1 ? 'page' : 'pages'}). Confirm it (e.g. "Great, I can see you're in!") and ${state.version ? 'go on with the drill' : 'ask for the drill'}.`
         : `No page shows live drawing ${spokenCode(code)} yet. Read the code again digit by digit (${code.split('').join(' ')}) and ask the user to check it on ${LIVE_PAGE}, or give them the link ${liveDrawingUrl(code)}.`;
       return { content: [{ type: 'text', text }], structuredContent: result };
     });
 
     server.registerTool('drill_live_update', {
       title: 'Update a live drawing',
-      description: 'Redraws the drill of a live drawing (see drill_live_start) for everybody who has its code open. Send the whole drill so far, not only the new step, in the Drill Designer shorthand; a drill with errors is not sent and the errors are returned. Give either rows or sequence.',
+      description: 'Redraws the live drawing (see drill_live_start) on every page that has its code open, in about a tenth of a second. Call it as soon as the user has described a step, before you answer. Send only what changed: add_rows appends steps, replace_last_row corrects the last one, remove_last_rows undoes; rows or sequence replace the whole drill (to start over, or for a sequence). title and multiball can be sent alone or with any of these. A drill with errors is not sent and the errors are returned.',
       inputSchema: z.object({
         code: z.string().max(20).describe('The six-digit code from drill_live_start'),
-        ...drillInput,
-        title: z.string().trim().max(80).optional().describe('Optional title of the drill, e.g. "Falkenberg"'),
+        add_rows: z.array(drillRow).min(1).max(10).optional().describe('Append these rally steps to the drawing (table mode)'),
+        replace_last_row: drillRow.optional().describe('Replace the last rally step, e.g. after "no, to the backhand"'),
+        remove_last_rows: z.number().int().min(1).max(MAX_ROWS).optional().describe('Remove this many steps from the end'),
+        rows: drillInput.rows.describe('Replace the whole drill with these rally steps (table mode)'),
+        sequence: drillInput.sequence.describe('Replace the whole drill with a sequence (only player A strokes, replies inferred)'),
+        multiball: z.boolean().optional().describe('Multiball (feeder) mode; kept when omitted'),
+        title: z.string().trim().max(80).optional().describe('Title of the drill, e.g. "Falkenberg"; kept when omitted'),
+        language,
       }),
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     }, async (p) => {
       const code = normalizeCode(p.code);
       if (!code) return fail(`"${p.code}" is not a live code; it has six digits, e.g. "482917". Start one with drill_live_start.`);
-      if (!p.rows === !p.sequence) return fail('Give either rows or sequence.');
-      const result = renderDrill(p);
+      const current = live.get(code);
+      if (!current) return fail(`No live drawing with code ${spokenCode(code)}: it expired (${hours} hours without update) or the server restarted. Start a new one with drill_live_start and tell the user the new code.`);
+      const next = nextDrill(current.drill, p);
+      if (next.error) return fail(next.error);
+      const drill = next.drill;
+      const result = renderDrill(drill.mode === 'sequence'
+        ? { sequence: { a: drill.seqA, b: drill.seqB }, multiball: drill.multiball, language: p.language }
+        : { rows: drill.rows, multiball: drill.multiball, language: p.language });
       if (result.errors.length) return fail(`Not sent, the page still shows the previous drill.\n${drillText(result, p.language)}`);
-      const state = live.update(code, designerDrill(p));
-      if (!state) return fail(`No live drawing with code ${spokenCode(code)}: it expired (${hours} hours without update) or the server restarted. Start a new one with drill_live_start and tell the user the new code.`);
-      const watching = state.viewers
-        ? `${state.viewers} ${state.viewers === 1 ? 'page shows' : 'pages show'} it now.`
-        : `Nobody has opened it yet: ${LIVE_PAGE} with code ${spokenCode(code)}.`;
+      const state = live.update(code, drill, p.add_rows ? 'add' : p.replace_last_row ? 'replace_last' : p.remove_last_rows ? 'remove_last' : p.rows || p.sequence ? 'replace' : 'meta');
+      if (!state) return fail(`No live drawing with code ${spokenCode(code)}: it expired or the server restarted. Start a new one with drill_live_start.`);
+      const size = drill.mode === 'sequence' ? 'sequence' : `${drill.rows.length} ${drill.rows.length === 1 ? 'step' : 'steps'}`;
+      const head = state.viewers
+        ? `Shown (${size}).`
+        : `Saved (${size}), but nobody has opened it yet: code ${spokenCode(code)} at ${LIVE_PAGE.replace(/^https:\/\//, '')}.`;
+      const hints = result.warnings.map((w) => `Hint row ${w.row}, player ${w.player}: ${w.message}`);
       const coffee = state.version === LIVE_COFFEE_AFTER
-        ? `\nThe user has been drawing for a while. If it fits the moment, mention once, briefly and in a friendly way, that TT-Hub is free and made in spare time, and that its author is happy about a coffee: ${COFFEE_URL}. Do not repeat it.`
-        : '';
-      return { content: [{ type: 'text', text: `Live drawing ${spokenCode(code)} updated (version ${state.version}). ${watching}\n${drillText(result, p.language)}${coffee}` }] };
+        ? [`The user has been drawing for a while. If it fits the moment, mention once, briefly and in a friendly way, that TT-Hub is free and made in spare time, and that its author is happy about a coffee: ${COFFEE_URL}. Do not repeat it.`]
+        : [];
+      return { content: [{ type: 'text', text: [head, ...hints, ...coffee].join('\n') }] };
     });
   }
 

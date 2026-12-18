@@ -23,7 +23,7 @@ export function spokenCode(code) {
   return `${code.slice(0, 3)} ${code.slice(3)}`;
 }
 
-export function createLiveStore({ now = () => Date.now(), ttlMs = LIVE_TTL_MS, max = LIVE_MAX } = {}) {
+export function createLiveStore({ now = () => Date.now(), ttlMs = LIVE_TTL_MS, max = LIVE_MAX, log = () => {} } = {}) {
   const lives = new Map();
   const joinWaiters = new Map(); // code → Set of callbacks for the next page that opens it
 
@@ -44,7 +44,9 @@ export function createLiveStore({ now = () => Date.now(), ttlMs = LIVE_TTL_MS, m
     return { code, version: live.version, drill: live.drill, updated: new Date(live.updated).toISOString(), viewers: live.listeners.size };
   }
 
-  return {
+  const store = {
+    log,
+
     /** A new live drawing; the oldest one makes room when there are too many. */
     start() {
       expire();
@@ -55,7 +57,8 @@ export function createLiveStore({ now = () => Date.now(), ttlMs = LIVE_TTL_MS, m
       let code;
       do code = String(randomInt(100000, 1000000)); while (lives.has(code));
       const t = now();
-      lives.set(code, { drill: null, version: 0, updated: t, expires: t + ttlMs, listeners: new Set() });
+      lives.set(code, { drill: null, version: 0, started: t, updated: t, expires: t + ttlMs, listeners: new Set() });
+      store.log(`live ${code} start (${lives.size} open)`);
       return snapshot(code, lives.get(code));
     },
 
@@ -67,12 +70,15 @@ export function createLiveStore({ now = () => Date.now(), ttlMs = LIVE_TTL_MS, m
     },
 
     /** Replaces the drill and tells every viewer; null for an unknown or expired code. */
-    update(code, drill) {
+    update(code, drill, op = 'replace') {
       expire();
       const c = normalizeCode(code);
       const live = lives.get(c);
       if (!live) return null;
       const t = now();
+      // timing only, no content: how long the assistant takes between two updates
+      const steps = drill?.mode === 'table' ? `${drill.rows.length} rows` : drill?.mode ?? 'empty';
+      store.log(`live ${c} v${live.version + 1} ${op} ${steps} +${((t - live.updated) / 1000).toFixed(1)}s (${((t - live.started) / 1000).toFixed(1)}s since start) ${live.listeners.size} viewers`);
       live.drill = drill;
       live.version += 1;
       live.updated = t;
@@ -89,6 +95,7 @@ export function createLiveStore({ now = () => Date.now(), ttlMs = LIVE_TTL_MS, m
       const live = lives.get(c);
       if (!live) return null;
       live.listeners.add(listener);
+      store.log(`live ${c} page opened +${((now() - live.started) / 1000).toFixed(1)}s after start`);
       const waiters = joinWaiters.get(c);
       if (waiters) {
         joinWaiters.delete(c);
@@ -122,6 +129,7 @@ export function createLiveStore({ now = () => Date.now(), ttlMs = LIVE_TTL_MS, m
       return lives.size;
     },
   };
+  return store;
 }
 
 /** The store of this process, shared by all MCP requests and the event streams. */
