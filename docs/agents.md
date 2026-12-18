@@ -66,6 +66,7 @@ Alle Tools außer den beiden Live-Tools haben `readOnlyHint: true`, weil sie nic
 | `drill_render` | `rows` (`[{a, b?}]`) **oder** `sequence` (`{a, b?}`), `multiball`, `language` | SVG-Grafik (`image/svg+xml`) plus Hinweise (z. B. Plausibilität) |
 | `drill_check` | wie `drill_render` | Fehler je Zeile mit Vorschlag („meinten Sie ‚Mitte‘?“), ohne Grafik |
 | `drill_live_start` | optional `language` | Sechsstelliger Code (zum Ansagen, z. B. „482 917“) und Link; die Seite tt.flocksserver.de/live nimmt den Code entgegen |
+| `drill_live_status` | `code`, optional `wait_seconds` (bis 20) | Ob eine Seite die Live-Zeichnung zeigt, etwa um „ich sehe, du bist drin“ zu bestätigen; wartet auf Wunsch, bis sich eine verbindet |
 | `drill_live_update` | `code` plus wie `drill_render`, optional `title` | Zeichnet die ganze Übung auf jeder Seite neu, die den Code offen hat (Server-Sent Events); fehlerhafte Übungen werden nicht geschickt |
 | `rules_text` | `ref` (Fundstelle, z. B. `WO H 2.1.2`, `H 2.1.2`, `AB A 14 j`) | Wortlaut der Ziffer mit Unterziffern und den AB des TTVN dazu, je Block mit Link ins Regelwerk; AB als „nur Niedersachsen“ markiert, bei unbekannter Ziffer die übergeordnete |
 | `rules_glossary` | `query` (Begriff, Alias oder Fundstelle), optional `origin` (`WO`/`AB`), `limit` | Kurze Erklärung, Aliase, Fundstellen, verwandte Begriffe, Link ins Glossar; AB-Begriffe als „nur Niedersachsen“ markiert |
@@ -99,9 +100,18 @@ Alle Tools außer den beiden Live-Tools haben `readOnlyHint: true`, weil sie nic
 
 ## Live-Zeichnen
 
-Für Sprachgespräche: Der Assistent ruft einmal `drill_live_start` auf und sagt den Code an. Der Nutzer öffnet
-tt.flocksserver.de/live auf Handy, Tablet oder Laptop und tippt ihn ein; das öffnet den Übungsdesigner mit `?live=CODE`.
-Nach jedem Satz schickt der Assistent mit `drill_live_update` die ganze bisherige Übung, die Seite zeichnet sofort neu.
+Für Sprachgespräche, wenn der Nutzer sagt, die Übung soll live gemalt werden. Das Ergebnis von `drill_live_start`
+gibt dem Assistenten den Ablauf vor, Schritt für Schritt mit Warten auf die Antwort:
+
+1. „Öffne tt.flocksserver.de/live auf deinem Handy, Tablet oder Laptop.“ – warten, bis der Nutzer da ist.
+2. Den Code Ziffer für Ziffer ansagen; nach der sechsten Ziffer öffnet die Seite den Übungsdesigner mit `?live=CODE`.
+3. „Hab ich eingegeben“ → `drill_live_status` (mit `wait_seconds`) → „Super, ich sehe, du bist drin!“, sonst den Code
+   noch einmal ansagen oder den direkten Link geben.
+4. Nach jedem Satz schickt der Assistent mit `drill_live_update` die ganze bisherige Übung, die Seite zeichnet sofort neu.
+
+Nach 12 Änderungen einer Live-Zeichnung bekommt der Assistent einmal den Hinweis, dass TT-Hub kostenlos ist und
+sich der Autor über einen Kaffee freut (buymeacoffee.com/flocksservK); die Server-Anweisungen erlauben ihm das
+auch sonst bei längerer oder häufiger Nutzung, einmal je Gespräch und nie als Bedingung.
 
 - Codes haben sechs Ziffern, weil man sie leicht ansagen und auf dem Handy eintippen kann.
 - Eine Live-Zeichnung liegt nur im Arbeitsspeicher des MCP-Dienstes, enthält nur die Übung (keine Namen) und

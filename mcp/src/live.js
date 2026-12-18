@@ -25,6 +25,7 @@ export function spokenCode(code) {
 
 export function createLiveStore({ now = () => Date.now(), ttlMs = LIVE_TTL_MS, max = LIVE_MAX } = {}) {
   const lives = new Map();
+  const joinWaiters = new Map(); // code → Set of callbacks for the next page that opens it
 
   function expire() {
     const t = now();
@@ -88,7 +89,33 @@ export function createLiveStore({ now = () => Date.now(), ttlMs = LIVE_TTL_MS, m
       const live = lives.get(c);
       if (!live) return null;
       live.listeners.add(listener);
+      const waiters = joinWaiters.get(c);
+      if (waiters) {
+        joinWaiters.delete(c);
+        for (const done of waiters) done();
+      }
       return () => live.listeners.delete(listener);
+    },
+
+    /**
+     * Resolves with the state as soon as a page shows the live drawing, or after ms;
+     * null for an unknown code.
+     */
+    async waitForViewer(code, ms) {
+      const c = normalizeCode(code);
+      const state = this.get(c);
+      if (!state || state.viewers > 0 || ms <= 0) return state;
+      await new Promise((resolve) => {
+        const timer = setTimeout(finish, ms);
+        function finish() {
+          clearTimeout(timer);
+          joinWaiters.get(c)?.delete(finish);
+          resolve();
+        }
+        if (!joinWaiters.has(c)) joinWaiters.set(c, new Set());
+        joinWaiters.get(c).add(finish);
+      });
+      return this.get(c);
     },
 
     get size() {

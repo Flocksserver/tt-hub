@@ -17,6 +17,7 @@ It is public, needs no sign-in and stores nothing. The engines are the same code
 | `drill_render` | Drill in shorthand → SVG diagram, plus hints |
 | `drill_check` | Validates a drill; returns errors with suggestions (structured output) |
 | `drill_live_start` | Starts a live drawing: a six-digit code to say, opened at tt.flocksserver.de/live (HTTP only) |
+| `drill_live_status` | Whether a page shows the live drawing (optionally waits for one to connect) |
 | `drill_live_update` | Redraws the drill of a live drawing at once on every page that follows it (HTTP only) |
 | `rules_text` | Wording of a paragraph ("WO H 2.1.2", "AB A 14 j") with its sub-units and the AB of the TTVN on it, with links (structured output) |
 | `rules_glossary` | Explains a term of the WO (DTTB) / AB of the TTVN with paragraphs and related terms; AB terms apply in Lower Saxony only (structured output) |

@@ -47,3 +47,16 @@ test('the oldest live drawing makes room when there are too many', () => {
   assert.equal(store.get(b), null);
   assert.ok(store.get(a) && store.get(c));
 });
+
+test('waiting for a viewer resolves when a page subscribes, or after the timeout', async () => {
+  const store = createLiveStore();
+  const { code } = store.start();
+  assert.equal((await store.waitForViewer(code, 0)).viewers, 0);
+  assert.equal((await store.waitForViewer(code, 20)).viewers, 0);
+  const waiting = store.waitForViewer(code, 5000);
+  setTimeout(() => store.subscribe(code, () => {}), 10);
+  const t0 = Date.now();
+  assert.equal((await waiting).viewers, 1);
+  assert.ok(Date.now() - t0 < 1000);
+  assert.equal(await store.waitForViewer('123', 10), null);
+});

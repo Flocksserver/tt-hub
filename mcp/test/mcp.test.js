@@ -28,7 +28,7 @@ test('negotiates a protocol version the server card lists', () => {
 
 test('lists the tools, resources and prompts', async () => {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ['drill_check', 'drill_live_start', 'drill_live_update', 'drill_render', 'league_deadlines', 'rules_glossary', 'rules_text', 'tournament_plan', 'tournament_sheets']);
+  assert.deepEqual(tools, ['drill_check', 'drill_live_start', 'drill_live_status', 'drill_live_update', 'drill_render', 'league_deadlines', 'rules_glossary', 'rules_text', 'tournament_plan', 'tournament_sheets']);
   const resources = (await client.listResources()).resources.map((r) => r.uri).sort();
   assert.deepEqual(resources, [
     'tt-hub://drills/examples/de', 'tt-hub://drills/examples/en',
@@ -217,4 +217,39 @@ test('live drawing: errors are not sent, unknown codes are refused', async () =>
   assert.equal((await fetch(`${base}/mcp/live/${other}`)).status, 404);
   assert.equal((await fetch(`${base}/mcp/live/${other}/events`)).status, 404);
   assert.equal((await fetch(`${base}/mcp/live/${code}`, { method: 'POST' })).status, 405);
+});
+
+test('live drawing: the start guides the user, the status sees the page connect', async () => {
+  const start = await client.callTool({ name: 'drill_live_start', arguments: { language: 'de' } });
+  const { code } = start.structuredContent;
+  const text = start.content[0].text;
+  assert.match(text, /open tt\.flocksserver\.de\/live/);
+  assert.ok(text.includes(code.split('').join(' ')), 'code digit by digit');
+  assert.match(text, /drill_live_status/);
+
+  const none = await client.callTool({ name: 'drill_live_status', arguments: { code } });
+  assert.equal(none.structuredContent.connected, false);
+  assert.match(none.content[0].text, /No page shows/);
+
+  // the page connects while the assistant waits
+  const waiting = client.callTool({ name: 'drill_live_status', arguments: { code, wait_seconds: 5 } });
+  await new Promise((r) => setTimeout(r, 200));
+  const stream = readEvents(`${base}/mcp/live/${code}/events`, 'drill', 1);
+  const t0 = Date.now();
+  const seen = await waiting;
+  assert.ok(Date.now() - t0 < 2000, 'returns as soon as the page connects');
+  assert.equal(seen.structuredContent.connected, true);
+  assert.match(seen.content[0].text, /I can see you're in/);
+  await stream;
+});
+
+test('live drawing: a longer session is reminded once of the coffee link', async () => {
+  const { structuredContent: { code } } = await client.callTool({ name: 'drill_live_start', arguments: {} });
+  const texts = [];
+  for (let i = 0; i < 13; i++) {
+    const r = await client.callTool({ name: 'drill_live_update', arguments: { code, rows: [{ a: 'VHT aus VH in Mitte' }] } });
+    texts.push(r.content[0].text);
+  }
+  const reminded = texts.map((t, i) => (t.includes('buymeacoffee.com/flocksservK') ? i + 1 : 0)).filter(Boolean);
+  assert.deepEqual(reminded, [12]);
 });
