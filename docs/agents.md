@@ -104,7 +104,8 @@ Für Sprachgespräche, wenn der Nutzer sagt, die Übung soll live gemalt werden.
 gibt dem Assistenten den Ablauf vor, Schritt für Schritt mit Warten auf die Antwort:
 
 1. „Öffne tt.flocksserver.de/live auf deinem Handy, Tablet oder Laptop.“ – warten, bis der Nutzer da ist.
-2. Den Code Ziffer für Ziffer ansagen; nach der sechsten Ziffer öffnet die Seite den Übungsdesigner mit `?live=CODE`.
+2. Den Code Ziffer für Ziffer ansagen. tt.flocksserver.de/live leitet auf die Code-Eingabe des Übungsdesigners
+   (`/training/?live=`); nach der sechsten Ziffer zeigt er die Live-Zeichnung als reine Anzeige mit Export.
 3. „Hab ich eingegeben“ → `drill_live_status` (mit `wait_seconds`) → „Super, ich sehe, du bist drin!“, sonst den Code
    noch einmal ansagen oder den direkten Link geben.
 4. Nach jedem Satz schickt der Assistent mit `drill_live_update` die ganze bisherige Übung, die Seite zeichnet sofort neu.
