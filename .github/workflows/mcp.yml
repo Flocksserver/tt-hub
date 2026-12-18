@@ -58,6 +58,7 @@ jobs:
           mkdir -p tools/training tools/turnier
           echo '<title>training</title>' > tools/training/index.html
           echo '<title>turnier</title>' > tools/turnier/index.html
+          echo '<title>ytplayer</title>' > homepage/ytplayer.html
           docker compose up -d --build --wait --wait-timeout 120 || { docker compose logs; exit 1; }
       - name: Smoke test through Caddy
         run: |
@@ -79,7 +80,11 @@ jobs:
           curl -fsS http://localhost/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
             -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' | grep -q '"serverInfo"'
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: evil.example' http://localhost/mcp/server-card)" != 200
-          curl -fsS -H 'Host: homepage.localhost' http://localhost/ | grep -q 'HOMEPAGE_DIR'
+          # the old homepage: start page and blog lead to the hub for now, its other files stay
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: homepage.localhost' http://localhost/)" = 302
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: homepage.localhost' http://localhost/2015/06/post.html)" = 302
+          curl -s -o /dev/null -w '%{redirect_url}\n' -H 'Host: homepage.localhost' http://localhost/blog.html | grep -qx 'https://localhost/'
+          curl -fsS -H 'Host: homepage.localhost' http://localhost/ytplayer.html | grep -q ytplayer
           curl -fsS -H 'Host: homepage.localhost' http://localhost/.well-known/poppy.json | grep -q '"type": "mcp"'
           curl -fsS -H 'Host: homepage.localhost' http://localhost/llms.txt >/dev/null
           test "$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: mg.localhost' 'http://localhost/?type=doubles&players=8')" = 'https://localhost/turnier/?type=doubles&players=8'
