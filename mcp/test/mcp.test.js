@@ -269,6 +269,12 @@ test('live drawing: steps are added, corrected and undone without resending the 
   const d = await drill();
   assert.deepEqual(d, { mode: 'table', rows: [{ a: 'Aufschlag kurz in RH', b: 'Schupf in RH' }], multiball: false, title: 'Eröffnung' });
 
+  const hinted = await call({ add_rows: [{ a: 'VHT aus VH in RH', b: 'Block in RH' }] });
+  assert.match(hinted.content[0].text, /^Saved \(2 steps\).*\nHint row 2, player A: /);
+  const quiet = await call({ add_rows: [{ a: 'VHT in Mitte' }] });
+  assert.doesNotMatch(quiet.content[0].text, /Hint/, 'hints of earlier steps are not repeated');
+  await call({ remove_last_rows: 2 });
+
   const bad = await call({ replace_last_row: { a: 'VHT in Nirgendwo' } });
   assert.equal(bad.isError, true);
   assert.equal((await drill()).rows.length, 1);
