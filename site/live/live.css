@@ -1,0 +1,7 @@
+.live { max-width: 520px; padding-top: var(--tt-s6); }
+.live-card h1 { margin: var(--tt-s2) 0 var(--tt-s3); }
+.code-input { font-size: 2rem; font-variant-numeric: tabular-nums; letter-spacing: .12em; text-align: center; min-height: 64px; }
+.live-msg { min-height: 1.5em; margin: var(--tt-s2) 0 var(--tt-s3); font-size: var(--tt-text-sm); color: var(--tt-muted); }
+.live-msg.is-error { color: var(--tt-danger); }
+.live-card .tt-btn { width: 100%; }
+.live-how { font-size: var(--tt-text-sm); text-align: center; margin-top: var(--tt-s4); }
