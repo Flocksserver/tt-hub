@@ -298,3 +298,21 @@ test('the request log names the JSON-RPC method and tool, never arguments', asyn
   const r = await fetch(`${base}/mcp`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body: '{nope' });
   assert.equal(r.status, 400);
 });
+
+test('the discovery files cover every tool', async () => {
+  // tool prefix → what its description must mention; a new kind of tool needs an entry here
+  const topics = { tournament: /tournament/, drill_live: /live/, drill: /drill/, rules_text: /rules/, rules_glossary: /glossary/, league: /deadlines/ };
+  const read = (f) => fs.readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
+  const llms = read('site/llms.txt');
+  const descriptions = {
+    'poppy.json': JSON.parse(read('site/.well-known/poppy.json')).apis[0].description,
+    'ai-catalog.json': JSON.parse(read('site/.well-known/ai-catalog.json')).entries[0].description,
+    'server card': serverCard('https://tt.flocksserver.de/mcp').description,
+  };
+  for (const { name } of (await client.listTools()).tools) {
+    assert.ok(llms.includes(`\`${name}\``), `llms.txt names ${name}`);
+    const topic = Object.keys(topics).find((t) => name.startsWith(t));
+    assert.ok(topic, `no topic for ${name}`);
+    for (const [file, text] of Object.entries(descriptions)) assert.match(text, topics[topic], `${file} covers ${name}`);
+  }
+});

@@ -9,13 +9,17 @@
       "displayName": "TT-Hub MCP server",
       "type": "application/mcp-server-card+json",
       "url": "https://tt.flocksserver.de/mcp/server-card",
-      "description": "Public, no-auth MCP server with table tennis tools: generate fair social tournament schedules and printable sheets, render training drills from shorthand notation.",
-      "tags": ["table tennis", "tischtennis", "tournament", "training", "drills"],
+      "description": "Public, no-auth MCP server with table tennis tools: generate fair social tournament schedules and printable sheets, render training drills from shorthand notation, draw a drill live on a web page while the user talks, and look up the German league rules (WO/AB) with glossary and deadlines (AB and deadlines: Lower Saxony only).",
+      "tags": ["table tennis", "tischtennis", "tournament", "training", "drills", "live drawing", "rules", "Wettspielordnung", "Niedersachsen"],
       "representativeQueries": [
         "plan a doubles tournament for 22 players with 6 rounds where nobody partners twice",
         "print referee sheets for a club tournament",
         "draw a table tennis drill: forehand topspin from forehand to middle, block to backhand",
-        "Schleifchenturnier mit 16 Leuten auf 4 Tischen auslosen"
+        "Schleifchenturnier mit 16 Leuten auf 4 Tischen auslosen",
+        "Zeichne die Übung live mit, während ich sie dir beschreibe",
+        "Was steht in der Wettspielordnung unter WO H 2.1.2?",
+        "Was bedeutet Sperrvermerk im Tischtennis?",
+        "Welche Fristen gelten für Vereine im TTVN in Niedersachsen?"
       ]
     },
     {

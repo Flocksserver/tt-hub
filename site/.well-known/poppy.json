@@ -9,7 +9,7 @@
     {
       "type": "mcp",
       "url": "https://tt.flocksserver.de/mcp",
-      "description": "Public table tennis tools without sign-in: tournament schedules and sheets, drill diagrams."
+      "description": "Public table tennis tools without sign-in: fair tournament schedules with printable sheets, drill diagrams, live drawing of a drill while the user talks, and the German league rules (WO/AB) with glossary and deadlines (AB and deadlines: Lower Saxony only)."
     }
   ]
 }
