@@ -13,7 +13,8 @@
 
 	import security
 
-	# MCP server (Streamable HTTP) and its server card
+	# MCP server (Streamable HTTP) and its server card, also at the older path some scanners read
+	rewrite /.well-known/mcp/server-card.json /mcp/server-card
 	@mcp path /mcp /mcp/*
 	handle @mcp {
 		reverse_proxy mcp:8080
@@ -99,6 +100,7 @@
 
 	# Agents told to "look at flocksserver.de" find all of TT-Hub's agent standards here too:
 	# the MCP server and its server card (as the hub host, which stays the canonical address)
+	rewrite /.well-known/mcp/server-card.json /mcp/server-card
 	@hubmcp path /mcp /mcp/*
 	handle @hubmcp {
 		reverse_proxy mcp:8080 {

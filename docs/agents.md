@@ -31,6 +31,7 @@ Die Server Card beschreibt ihn. llms.txt erklärt die Werkzeuge in Textform für
 - **Domain:** `tt.flocksserver.de`. `/.well-known/…` funktioniert nur an der Wurzel einer Domain, die Subdomain erfüllt das.
 - `site/.well-known/ai-catalog.json` und `site/.well-known/poppy.json`, `site/llms.txt`: Teil der Startseite.
 - Die Server Card liefert der MCP-Server selbst unter `/mcp/server-card`; `agents/server-card.json` ist die geprüfte Kopie.
+  Caddy gibt dieselbe Karte auch unter dem älteren Pfad `/.well-known/mcp/server-card.json` aus, den manche Scanner noch lesen.
 - **Nichts Totes ankündigen:** Startseite und MCP-Server gehen über [`deploy/`](../deploy/README.md) gemeinsam live.
   Die Dateien verweisen also nie auf einen Endpunkt, der nicht antwortet.
 - Caddy liefert `ai-catalog.json` mit `application/ai-catalog+json` und beide Dateien mit `Access-Control-Allow-Origin: *`.

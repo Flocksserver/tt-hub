@@ -75,6 +75,7 @@ jobs:
           check /.well-known/ai-catalog.json application/ai-catalog+json
           check /.well-known/poppy.json application/json
           check /mcp/server-card application/mcp-server-card+json
+          check /.well-known/mcp/server-card.json application/mcp-server-card+json
           curl -fsSI http://localhost/.well-known/poppy.json | grep -i '^access-control-allow-origin: \*'
           curl -fsSI http://localhost/ | grep -i '^x-content-type-options: nosniff'
           curl -fsS http://localhost/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
@@ -110,6 +111,7 @@ jobs:
           cmp <(curl -fsS http://localhost/training/shell/tt-shell.js) ../site/shell/tt-shell.js
           cmp <(curl -fsS http://localhost/turnier/shell/tokens.css) ../site/shell/tokens.css
           curl -fsS -H 'Host: homepage.localhost' http://localhost/mcp/server-card | grep -q '"name"'
+          curl -fsS -H 'Host: homepage.localhost' http://localhost/.well-known/mcp/server-card.json | grep -q '"name"'
           test "$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: www.homepage.localhost' http://localhost/x)" = https://flocksserver.de/x
       - name: Logs
         if: always()
