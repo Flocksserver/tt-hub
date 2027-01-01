@@ -23,7 +23,7 @@
 	# Agent discovery
 	@catalog path /.well-known/ai-catalog.json
 	header @catalog Content-Type "application/ai-catalog+json"
-	@discovery path /.well-known/ai-catalog.json /.well-known/poppy.json /llms.txt
+	@discovery path /.well-known/ai-catalog.json /.well-known/poppy.json /llms.txt /robots.txt
 	header @discovery {
 		Access-Control-Allow-Origin "*"
 		Cache-Control "public, max-age=3600"
@@ -109,7 +109,7 @@
 	}
 
 	# and the discovery files
-	@hubdiscovery path /.well-known/ai-catalog.json /.well-known/poppy.json /llms.txt
+	@hubdiscovery path /.well-known/ai-catalog.json /.well-known/poppy.json /llms.txt /robots.txt
 	handle @hubdiscovery {
 		header Access-Control-Allow-Origin "*"
 		header Cache-Control "public, max-age=3600"
