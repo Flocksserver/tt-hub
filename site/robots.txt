@@ -1,0 +1,7 @@
+# TT-Hub: Was KI-Agenten hier finden, steht in https://tt.flocksserver.de/llms.txt
+# What AI agents find here: https://tt.flocksserver.de/llms.txt
+# Poppy: https://tt.flocksserver.de/.well-known/poppy.json
+# AI Catalog: https://tt.flocksserver.de/.well-known/ai-catalog.json
+# MCP: https://tt.flocksserver.de/mcp
+User-agent: *
+Allow: /
